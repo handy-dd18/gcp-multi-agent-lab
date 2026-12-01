@@ -267,6 +267,7 @@ dependencies = [
     { name = "aiosqlite" },
     { name = "google-adk", extra = ["a2a", "db"] },
     { name = "google-cloud-firestore" },
+    { name = "pyyaml" },
     { name = "uvicorn" },
 ]
 
@@ -282,6 +283,7 @@ requires-dist = [
     { name = "aiosqlite", specifier = ">=0.20" },
     { name = "google-adk", extras = ["a2a", "db"], specifier = ">=2.14" },
     { name = "google-cloud-firestore", specifier = ">=2.19" },
+    { name = "pyyaml", specifier = ">=6" },
     { name = "uvicorn", specifier = ">=0.30" },
 ]
 

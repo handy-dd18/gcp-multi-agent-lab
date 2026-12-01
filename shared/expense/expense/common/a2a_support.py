@@ -10,6 +10,11 @@ from google.adk.a2a.converters.request_converter import convert_a2a_request_to_a
 from google.adk.agents import BaseAgent
 from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
 from starlette.applications import Starlette
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.requests import Request
+from starlette.responses import PlainTextResponse
+
+from . import faults
 
 ROLES = ("orchestrator", "policy_agent", "status_agent")
 ORCHESTRATION_MODES = ("remote", "sub_agents")
@@ -33,6 +38,8 @@ def specialist_url(name: str) -> str:
     return os.environ.get(URL_ENV[name], DEFAULT_URLS[name]).rstrip("/")
 
 
+A2A_TIMEOUT_ENV = "A2A_TIMEOUT_SECONDS"
+DEFAULT_A2A_TIMEOUT = 600.0  # ADK default; shorten it for experiments
 USER_ID_KEY = "user_id"
 TRUST_CALLER_USER_ID_ENV = "TRUST_CALLER_USER_ID"
 
@@ -47,7 +54,10 @@ def remote_specialist(name: str, url: str | None = None) -> RemoteA2aAgent:
     so that the orchestrator's tool names do not depend on the mode."""
     base = url or specialist_url(name)
     return RemoteA2aAgent(
-        name=name, agent_card=base + AGENT_CARD_PATH, a2a_request_meta_provider=user_id_meta
+        name=name,
+        agent_card=base + AGENT_CARD_PATH,
+        a2a_request_meta_provider=user_id_meta,
+        timeout=float(os.environ.get(A2A_TIMEOUT_ENV, DEFAULT_A2A_TIMEOUT)),
     )
 
 
@@ -112,7 +122,7 @@ def build_a2a_app(role: str, host: str, port: int) -> Starlette:
             config = A2aAgentExecutorConfig(request_converter=trusting_request_converter)
             return A2aAgentExecutor(runner=r, config=config)
 
-    return to_a2a(
+    app = to_a2a(
         agent,
         host=host,
         port=port,
@@ -120,3 +130,15 @@ def build_a2a_app(role: str, host: str, port: int) -> Starlette:
         task_store=build_task_store(),
         agent_executor_factory=factory,
     )
+    app.add_middleware(BaseHTTPMiddleware, dispatch=_inject_a2a_server_fault)
+    return app
+
+
+async def _inject_a2a_server_fault(request: Request, call_next: Any) -> Any:
+    """Fault point `a2a_server`: delay or fail A2A calls, not the agent card fetch."""
+    if request.method == "POST":
+        try:
+            await faults.ainject(faults.POINT_A2A_SERVER)
+        except faults.InjectedFault as exc:
+            return PlainTextResponse(str(exc), status_code=503)
+    return await call_next(request)

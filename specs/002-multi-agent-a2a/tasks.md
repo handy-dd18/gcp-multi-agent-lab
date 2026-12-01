@@ -37,8 +37,9 @@
 - [x] T-10 `user_id` を A2A 呼び出しに載せ、専門エージェントのセッションに反映する（STA-02）
   - 完了条件：専門エージェント側の `user_id` を記録するテストが通る（U-9 の結果を書く）
   - 結果：既定では伝わらない（`A2A_USER_<context_id>` として実行される）。メタデータ経由で伝えるには、サーバー側で明示的に信頼する設定が要る。詳細は design.md 7 章
-- [ ] T-11 `experiments` の CLI を実装する：`run`、`report`（FLT-02、COST-04）
+- [x] T-11 `experiments` の CLI を実装する：`run`、`report`（FLT-02、COST-04）
   - 完了条件：予測と実測を並べた表が出力される。呼び出し回数の上限が効く
+  - 結果：`uv run python -m experiments.cli [--article DIR] run <シナリオ>` と `report`（`shared/expense` で実行）。上限は `EXPERIMENT_MAX_CALLS`（既定 30）。ローカルのシナリオは `specialist_down`、`model_429`、`session_store_unavailable`、`a2a_timeout`。`auth_denied` はクラウド（T-22）。UC-1〜3 を対象とし、UC-4、5 は T-13、T-15 で足す。実行には、`predictions/<シナリオ>.yaml` が先に要る
 - [ ] T-38 記事ごとの Terraform フォルダ（`articles/*/infra/`）を作る（記事 1、2、4）（CLD-06）
   - 完了条件：各フォルダで `terraform validate` が通る。他の記事のリソースを含まない。001 の `infra/terraform` との関係を、design.md に書く。各記事の確認の直前に、そのフォルダだけを作る
 - [ ] T-35 コミット履歴全体に、識別子と認証情報が含まれていないことを確認する（PUB-05）
