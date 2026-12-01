@@ -4,7 +4,7 @@
 AGENT     ?= sample_agent
 AGENT_DIR := agents/$(AGENT)
 # Every Python project in the repo; setup, lint, fmt and test cover all of them.
-PROJECT_DIRS := agents/sample_agent agents/expense
+PROJECT_DIRS := agents/sample_agent shared/expense
 TF_DIR    := infra/terraform
 IMAGE     ?= $(AGENT):local
 ADC       ?= $(HOME)/.config/gcloud/application_default_credentials.json

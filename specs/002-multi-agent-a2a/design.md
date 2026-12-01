@@ -49,10 +49,16 @@
 
 三つのエージェントは、同じ共通コードを使い、同じ版で動かしたい。そのため、一つの uv プロジェクトに三つのエージェントを入れ、同じコンテナイメージを三回デプロイする（[ADR-0005](../../docs/adr/0005-single-project-three-roles.md)）。
 
+リポジトリは、層（アプリ、構築、仕様）ではなく、記事で分ける。全記事で共通のアプリケーションだけを `shared/` に置く。
+
 ```text
-agents/
-├── sample_agent/            # 001（変更しない）
-└── expense/                 # 002
+articles/
+├── 01-base-and-state/       # 記事 1：README、tasks.md、predictions/、infra/
+├── 02-split-unit/           # 記事 2
+├── 03-fault-injection/      # 記事 3
+└── 04-permissions-tracing/  # 記事 4
+shared/
+└── expense/                 # 全記事で共通のアプリケーション
     ├── pyproject.toml / uv.lock
     ├── Dockerfile           # AGENT_ROLE で役割を切り替える
     ├── expense/
@@ -63,9 +69,11 @@ agents/
     │   └── data/            # 架空の規程と申請データ
     ├── server/              # コンテナ契約（001 を再利用）と A2A サーバー
     ├── experiments/         # 障害注入、予測の記録、比較表の生成（CLI）
-    ├── predictions/         # 実行前に書く予測（Git で管理する）
     └── tests/
+agents/sample_agent/         # 001（変更しない）。infra/terraform と specs/001 も同じ
 ```
+
+記事の予測は、各記事の `predictions/` に書く（Git で管理する）。
 
 `results/` は Git の管理から外す（REQ-PUB-02）。記事に載せる値は `experiments report` が識別子を置換して出力する。
 
@@ -179,15 +187,15 @@ REQ-STA-01 は、同じシナリオを保存先ごとに実行する。操作は
 
 ### 記事ごとのフォルダ（REQ-CLD-06）
 
-この検証の目的は、構築そのものではなく、構築を通して ADK と GCP のエージェントの仕組みを理解し、記事に書くことである。そのため、構築の仕組みは軽くする。記事ごとにフォルダを分け、フォルダごとに Terraform の状態を持つ。作成と削除は、そのフォルダで `terraform apply` と `terraform destroy` を実行するだけにする。専用のコマンドや段階の切り替えは作らない。
+この検証の目的は、構築そのものではなく、構築を通して ADK と GCP のエージェントの仕組みを理解し、記事に書くことである。そのため、構築の仕組みは軽くする。記事ごとのフォルダ（`articles/<番号>-<slug>/infra/`）を分け、フォルダごとに Terraform の状態を持つ。作成と削除は、そのフォルダで `terraform apply` と `terraform destroy` を実行するだけにする。専用のコマンドや段階の切り替えは作らない。
 
 | フォルダ | 記事 | 作るもの |
 | --- | --- | --- |
-| `infra/article-1/` | 1 | エージェント 1 つのデプロイ、マネージドの Sessions / Memory Bank |
-| `infra/article-2/` | 2、3 | 三つのデプロイ。必要なときだけ一時リソース（8 章） |
-| `infra/article-4/` | 4 | エージェント単位のサービスアカウント、トレース、（使えれば）Agent Gateway |
+| `articles/01-base-and-state/infra/` | 1 | エージェント 1 つのデプロイ、マネージドの Sessions / Memory Bank |
+| `articles/02-split-unit/infra/` | 2、3 | 三つのデプロイ。必要なときだけ一時リソース（8 章） |
+| `articles/04-permissions-tracing/infra/` | 4 | エージェント単位のサービスアカウント、トレース、（使えれば）Agent Gateway |
 
-アプリケーションのコードは、記事に関係なく共通である。記事ごとの違いは、どのリソースを作るかだけにする。記事が増えて管理しにくくなったら、記事ごとのリポジトリへの分割を検討する。
+アプリケーションのコードは、記事に関係なく共通である。記事ごとの違いは、どのリソースを作るかだけにする。記事が増えて管理しにくくなったら、記事ごとのリポジトリへの分割を検討する（`articles/<フォルダ>` と、必要なら `shared/` の複製を移す）。記事の `tasks.md` は、記事ごとのタスクを持つ。
 
 - **デプロイ**：001 の方式を継承する。同じイメージを、`AGENT_ROLE` を変えて三回デプロイする。
 - **サービスアカウント**：`infra/terraform/iam.tf` を、エージェント単位の `for_each` にする。001 の `structure.md` の方針に沿う。

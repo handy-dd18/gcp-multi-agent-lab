@@ -17,10 +17,14 @@
 ## 構成
 
 ```text
-agents/sample_agent/   ADK エージェント、コンテナ用サーバー、Dockerfile、デプロイ CLI
-infra/terraform/       API 有効化、ランタイム用サービスアカウント、IAM、任意の AR / Secret / 予算
+agents/sample_agent/   001：ADK エージェント、コンテナ用サーバー、Dockerfile、デプロイ CLI
+infra/terraform/       001：API 有効化、ランタイム用サービスアカウント、IAM、任意の AR / Secret / 予算
+shared/expense/        002：全記事で共通のマルチエージェント（orchestrator、専門エージェント 2 つ）
+articles/              002：記事ごとのフォルダ（タスク、予測、その記事のクラウドのリソース）
 specs/                 要件・設計・タスク
 ```
+
+002 は、リポジトリを層ではなく記事で分けています。各記事のフォルダに、理解したいこと、タスク、実行前の予測、その記事のためのクラウドのリソースがあります。
 
 詳細は [specs/steering/structure.md](specs/steering/structure.md) を参照してください。
 
