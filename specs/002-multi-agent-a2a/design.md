@@ -124,6 +124,8 @@ REQ-STA-01 は、同じシナリオを保存先ごとに実行する。操作は
 
 注入点を、コードの数か所に置く。注入するかどうかは、実行時に fault ファイル（`FAULT_FILE`）を読んで決める（[ADR-0006](../../docs/adr/0006-fault-injection-by-file.md)）。注入はファイルの書き込み、復旧はファイルの削除である。コードの再デプロイは要らない。
 
+注入点は `model`、`session_store`、`task_store`、`a2a_server` の四つで、種類は `error`、`rate_limit`、`delay`（秒数を指定）である。確率（`probability`）も指定できる。未知の点や種類は、書き込みの時点で拒否する（`expense/common/faults.py`）。モデルの `rate_limit` は HTTP 429、`error` は HTTP 503 として返す（`StubLlm`）。
+
 | シナリオ | ローカルでの注入 | クラウドでの注入 |
 | --- | --- | --- |
 | `specialist_down` | 専門エージェントのプロセスを停止する | 専門エージェントの Agent Runtime リソースを削除、または呼び出し権限を外す |

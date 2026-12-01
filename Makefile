@@ -3,6 +3,8 @@
 
 AGENT     ?= sample_agent
 AGENT_DIR := agents/$(AGENT)
+# Every Python project in the repo; setup, lint, fmt and test cover all of them.
+PROJECT_DIRS := agents/sample_agent agents/expense
 TF_DIR    := infra/terraform
 IMAGE     ?= $(AGENT):local
 ADC       ?= $(HOME)/.config/gcloud/application_default_credentials.json
@@ -18,17 +20,17 @@ auth: ## Local auth with gcloud (user login + ADC)
 	gcloud auth login
 	gcloud auth application-default login
 
-setup: ## Install Python deps (uv)
-	cd $(AGENT_DIR) && uv sync
+setup: ## Install Python deps (uv), all projects
+	for d in $(PROJECT_DIRS); do (cd $$d && uv sync) || exit 1; done
 
-lint: ## Lint (ruff)
-	cd $(AGENT_DIR) && uv run ruff check . && uv run ruff format --check .
+lint: ## Lint (ruff), all projects
+	for d in $(PROJECT_DIRS); do (cd $$d && uv run ruff check . && uv run ruff format --check .) || exit 1; done
 
-fmt: ## Format (ruff)
-	cd $(AGENT_DIR) && uv run ruff check --fix . && uv run ruff format .
+fmt: ## Format (ruff), all projects
+	for d in $(PROJECT_DIRS); do (cd $$d && uv run ruff check --fix . && uv run ruff format .) || exit 1; done
 
-test: ## Unit tests (no GCP access)
-	cd $(AGENT_DIR) && uv run pytest -q
+test: ## Unit tests (no GCP access), all projects
+	for d in $(PROJECT_DIRS); do (cd $$d && uv run pytest -q) || exit 1; done
 
 check: lint test ## Lint + test + terraform validate
 	cd $(TF_DIR) && terraform fmt -check && terraform init -backend=false -input=false >/dev/null && terraform validate

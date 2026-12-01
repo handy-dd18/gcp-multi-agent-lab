@@ -8,12 +8,14 @@
 
 - [ ] T-01 `agents/expense` の uv プロジェクトと、共通コードの骨組みを作る（ARC-01、QA-02）
   - 完了条件：`make check` が通る
-- [ ] T-02 架空の規程と申請データを作る（ARC-04）
+  - 状況：`make lint test` は成功（両プロジェクト）。`terraform validate` は作業環境に Terraform がないため未実行。開発機で `make check` を確認してからチェックする
+- [x] T-02 架空の規程と申請データを作る（ARC-04）
   - 完了条件：`expense/data/` に、規程が数件、申請が数件ある。識別子を含まない
-- [ ] T-03 `StubLlm` を実装する（LOC-02）
+- [x] T-03 `StubLlm` を実装する（LOC-02）
   - 完了条件：同じ入力に同じ出力を返すテストが通る。429 を返せる
-- [ ] T-04 `faults.py` を実装する（FLT-01、03）
+- [x] T-04 `faults.py` を実装する（FLT-01、03）
   - 完了条件：`FAULT_FILE` が未設定のとき何もしないテストと、書き込み・削除で注入・復旧するテストが通る
+  - 注入点は `model`、`session_store`、`task_store`、`a2a_server` の四つ。種類は `error`、`rate_limit`、`delay`
 
 ## ローカル実装
 

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "APP-0001",
+    "applicant": "user-a",
+    "title": "大阪出張の交通費",
+    "amount": 18420,
+    "status": "承認待ち",
+    "note": ""
+  },
+  {
+    "id": "APP-0002",
+    "applicant": "user-a",
+    "title": "顧客との会食",
+    "amount": 23000,
+    "status": "差戻し",
+    "note": "参加者の所属が未記入"
+  },
+  {
+    "id": "APP-0003",
+    "applicant": "user-b",
+    "title": "名古屋出張の宿泊費",
+    "amount": 13500,
+    "status": "承認済み",
+    "note": ""
+  },
+  {
+    "id": "APP-0004",
+    "applicant": "user-b",
+    "title": "書籍購入",
+    "amount": 4180,
+    "status": "支払済み",
+    "note": ""
+  }
+]

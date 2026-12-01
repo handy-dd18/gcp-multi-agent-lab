@@ -1,0 +1,31 @@
+[project]
+name = "expense"
+version = "0.1.0"
+description = "Multi-agent verification lab (orchestrator + two specialist agents) for expense inquiries"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "google-adk>=2.14",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
