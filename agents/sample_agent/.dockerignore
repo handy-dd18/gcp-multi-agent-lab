@@ -1,0 +1,7 @@
+*
+!pyproject.toml
+!uv.lock
+!sample_agent/
+!server/
+**/__pycache__
+**/*.pyc

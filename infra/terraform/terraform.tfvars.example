@@ -1,0 +1,13 @@
+project_id = "your-project-id"
+region     = "us-central1"
+env_name   = "dev"
+
+# deployer_members = ["user:you@example.com"]
+
+# Optional features (all off = lowest cost)
+enable_artifact_registry = false
+enable_mcp_secret        = false
+
+# Budget alert (recommended). Find the ID with: gcloud billing accounts list
+# billing_account_id = "XXXXXX-XXXXXX-XXXXXX"
+# budget_amount  = 3000

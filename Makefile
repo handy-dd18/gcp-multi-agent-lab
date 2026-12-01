@@ -1,0 +1,78 @@
+# Entry points for local development and deployment.
+# Auth is local gcloud login (ADC); see README "認証".
+
+AGENT     ?= sample_agent
+AGENT_DIR := agents/$(AGENT)
+TF_DIR    := infra/terraform
+IMAGE     ?= $(AGENT):local
+ADC       ?= $(HOME)/.config/gcloud/application_default_credentials.json
+
+.DEFAULT_GOAL := help
+.PHONY: help auth setup lint fmt test check web docker-build docker-run \
+        tf-init tf-plan tf-apply deploy deploy-dry-run deploy-image query list delete clean
+
+help: ## Show targets
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n",$$1,$$2}'
+
+auth: ## Local auth with gcloud (user login + ADC)
+	gcloud auth login
+	gcloud auth application-default login
+
+setup: ## Install Python deps (uv)
+	cd $(AGENT_DIR) && uv sync
+
+lint: ## Lint (ruff)
+	cd $(AGENT_DIR) && uv run ruff check . && uv run ruff format --check .
+
+fmt: ## Format (ruff)
+	cd $(AGENT_DIR) && uv run ruff check --fix . && uv run ruff format .
+
+test: ## Unit tests (no GCP access)
+	cd $(AGENT_DIR) && uv run pytest -q
+
+check: lint test ## Lint + test + terraform validate
+	cd $(TF_DIR) && terraform fmt -check && terraform init -backend=false -input=false >/dev/null && terraform validate
+
+web: ## Run ADK dev UI locally (calls Gemini with your ADC)
+	cd $(AGENT_DIR) && uv run adk web .
+
+docker-build: ## Build the container image locally
+	docker build -t $(IMAGE) $(AGENT_DIR)
+
+docker-run: docker-build ## Run the container locally on :8080 with your ADC
+	docker run --rm -p 8080:8080 --user $$(id -u):$$(id -g) \
+	  --env-file $(AGENT_DIR)/.env \
+	  -e GOOGLE_APPLICATION_CREDENTIALS=/tmp/adc.json \
+	  -v $(ADC):/tmp/adc.json:ro \
+	  $(IMAGE)
+
+tf-init: ## terraform init
+	cd $(TF_DIR) && terraform init
+
+tf-plan: ## terraform plan
+	cd $(TF_DIR) && terraform plan
+
+tf-apply: ## terraform apply
+	cd $(TF_DIR) && terraform apply
+
+deploy-dry-run: ## Print the Agent Runtime config without deploying
+	cd $(AGENT_DIR) && uv run python -m deploy.cli deploy --dry-run
+
+deploy: ## Create/update Agent Runtime (built from the local Dockerfile)
+	cd $(AGENT_DIR) && uv run python -m deploy.cli deploy
+
+deploy-image: ## Create/update Agent Runtime from IMAGE_URI (pre-built image)
+	cd $(AGENT_DIR) && uv run python -m deploy.cli deploy --mode image
+
+query: ## Query the deployed agent: make query MSG="今何時？"
+	cd $(AGENT_DIR) && uv run python -m deploy.cli query "$(MSG)"
+
+list: ## List Agent Runtime resources
+	cd $(AGENT_DIR) && uv run python -m deploy.cli list
+
+delete: ## Delete the deployed Agent Runtime
+	cd $(AGENT_DIR) && uv run python -m deploy.cli delete
+
+clean: ## Remove caches
+	find . -name __pycache__ -not -path '*/.venv/*' -prune -exec rm -rf {} +
+	rm -rf $(AGENT_DIR)/.pytest_cache $(AGENT_DIR)/.ruff_cache
