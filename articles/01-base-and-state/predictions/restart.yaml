@@ -1,0 +1,32 @@
+# T-12：再起動の前後で、セッションとタスクが残るか。
+# 実測の前に書く予測。確信度は、書いた時点の自己評価（高：実装を読んで確認した、中：推測を含む）。
+# 再起動 = A2A サーバーのプロセスを止めて、同じ設定で起動し直すこと。
+scenario: restart
+items:
+  R-1:
+    question: SESSION_BACKEND=memory のとき、再起動後に同じ session_id のセッションが残るか
+    prediction: lost
+    confidence: 高
+  R-2:
+    question: SESSION_BACKEND=sqlite のとき、再起動後にセッションの状態とイベントが残るか
+    prediction: kept
+    confidence: 高
+  R-3:
+    question: TASK_STORE=memory のとき、再起動後にタスクを ID で取得できるか
+    prediction: lost
+    confidence: 高
+  R-4:
+    question: TASK_STORE=sqlite のとき、再起動後にタスクを ID で取得できるか
+    prediction: kept
+    confidence: 高
+  R-5:
+    question: memory で再起動した後、再起動前の context_id のまま続きを送ると、エラーになるか
+    prediction: no_error_history_empty   # エラーにならず、履歴のない新しいセッションとして続く
+    confidence: 中   # セッションが無いときに作成し直す実装だと推測している。エラーになる可能性もある
+  R-6:
+    question: sqlite で再起動した後、再起動前の context_id のまま続きを送ると、履歴が引き継がれるか
+    prediction: history_continues   # 再起動前のイベントに、新しいイベントが追加される
+    confidence: 中
+not_measured:
+  - firestore（エミュレータが要る。U-13）
+  - managed / memory_bank（クラウド。T-20）
