@@ -11,10 +11,10 @@
                             └─▶ status_agent   （申請状況の確認）
 
 リモート方式      ：orchestrator ──A2A──▶ 各専門エージェント（別プロセス・別デプロイ）
-サブエージェント方式：orchestrator の sub_agents として同一プロセスで呼ぶ
+サブエージェント方式：同一プロセスの専門エージェントを AgentTool として呼ぶ
 ```
 
-呼び出し方式は `ORCHESTRATION_MODE=remote|sub_agents` で切り替える（REQ-ARC-02、03）。
+呼び出し方式は `ORCHESTRATION_MODE=remote|sub_agents` で切り替える（REQ-ARC-02、03）。どちらの方式でも、専門エージェントは `AgentTool` で包んで orchestrator のツールにする（[ADR-0008](../../docs/adr/0008-specialists-as-agent-tools.md)）。
 
 ### ユースケース
 

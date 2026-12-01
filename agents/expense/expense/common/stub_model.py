@@ -34,16 +34,29 @@ class CallTool:
 
 
 @dataclass(frozen=True)
+class CallTools:
+    """Call several tools in one model turn (parallel function calls)."""
+
+    calls: tuple[CallTool, ...]
+
+
+@dataclass(frozen=True)
 class Say:
     text: str
 
 
 @dataclass(frozen=True)
 class Rule:
-    """The first rule with a keyword found in the user text decides the action."""
+    """The first matching rule decides the action. A rule matches when any keyword is in the
+    user text, or when all of them are, if `require_all` is set."""
 
     keywords: tuple[str, ...]
-    action: CallTool | Say
+    action: CallTool | CallTools | Say
+    require_all: bool = False
+
+    def matches(self, text: str) -> bool:
+        check = all if self.require_all else any
+        return check(keyword in text for keyword in self.keywords)
 
 
 DEFAULT_REPLY = "[stub] 対応できる内容が見つかりません。"
@@ -118,14 +131,23 @@ class StubLlm(BaseLlm):
             return
 
         text = _text_of(last)
-        action: CallTool | Say = self.default
+        action: CallTool | CallTools | Say = self.default
         for rule in self.rules:
-            if any(keyword in text for keyword in rule.keywords):
+            if rule.matches(text):
                 action = rule.action
                 break
 
-        if isinstance(action, CallTool):
-            call = types.FunctionCall(name=action.name, args=_resolve_args(action, text))
-            yield _response(types.Part(function_call=call))
+        if isinstance(action, CallTool | CallTools):
+            calls = action.calls if isinstance(action, CallTools) else (action,)
+            yield _response(
+                *(
+                    types.Part(
+                        function_call=types.FunctionCall(
+                            name=call.name, args=_resolve_args(call, text)
+                        )
+                    )
+                    for call in calls
+                )
+            )
         else:
             yield _response(types.Part(text=action.text))

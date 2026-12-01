@@ -21,7 +21,7 @@
 
 - [x] T-05 policy_agent と status_agent を実装する（ARC-01）
   - 完了条件：スタブモデルで、それぞれ UC-1、UC-2 に答えるテストが通る
-- [ ] T-06 orchestrator を、サブエージェント方式で実装する（ARC-03）
+- [x] T-06 orchestrator を、サブエージェント方式で実装する（ARC-03）
   - 完了条件：スタブモデルで、UC-1〜3 に答えるテストが通る
 - [ ] T-07 専門エージェントを A2A サーバーとして公開し、orchestrator をリモート方式にする（ARC-02、LOC-01）
   - 完了条件：ローカルで三つのプロセスを起動し、UC-1〜3 に答える。`ORCHESTRATION_MODE` で方式を切り替えられる
