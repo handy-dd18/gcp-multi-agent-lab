@@ -4,7 +4,8 @@ version = "0.1.0"
 description = "Multi-agent verification lab (orchestrator + two specialist agents) for expense inquiries"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-  "google-adk>=2.14",
+  "google-adk[a2a]>=2.14",
+  "uvicorn>=0.30",
 ]
 
 [dependency-groups]
