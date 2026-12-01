@@ -19,7 +19,7 @@
 
 ## ローカル実装
 
-- [ ] T-05 policy_agent と status_agent を実装する（ARC-01）
+- [x] T-05 policy_agent と status_agent を実装する（ARC-01）
   - 完了条件：スタブモデルで、それぞれ UC-1、UC-2 に答えるテストが通る
 - [ ] T-06 orchestrator を、サブエージェント方式で実装する（ARC-03）
   - 完了条件：スタブモデルで、UC-1〜3 に答えるテストが通る
