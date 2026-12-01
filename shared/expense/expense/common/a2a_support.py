@@ -63,5 +63,15 @@ def build_role_agent(role: str) -> BaseAgent:
 
 def build_a2a_app(role: str, host: str, port: int) -> Starlette:
     from google.adk.a2a.utils.agent_to_a2a import to_a2a
+    from google.adk.runners import Runner
 
-    return to_a2a(build_role_agent(role), host=host, port=port)
+    from .state import build_memory_service, build_session_service
+
+    agent = build_role_agent(role)
+    runner = Runner(
+        app_name=role,
+        agent=agent,
+        session_service=build_session_service(),
+        memory_service=build_memory_service(),
+    )
+    return to_a2a(agent, host=host, port=port, runner=runner)

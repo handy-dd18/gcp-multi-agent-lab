@@ -28,8 +28,9 @@
 - [x] T-07 専門エージェントを A2A サーバーとして公開し、orchestrator をリモート方式にする（ARC-02、LOC-01）
   - 完了条件：ローカルで三つのプロセスを起動し、UC-1〜3 に答える。`ORCHESTRATION_MODE` で方式を切り替えられる
   - 結果：三つのプロセスで UC-1 に答える。UC-3 は、`user_id` が A2A で届かず、申請の部分が空になる（`tests/test_a2a_processes.py` の `xfail`）。T-10 で直す。`google-adk` は、`a2a` extra の追加で 2.14.1 から 2.15.1 に上がった
-- [ ] T-08 状態の保存先の切り替えを実装する：`memory`、`sqlite`、`firestore`（LOC-03、STA-01）
+- [x] T-08 状態の保存先の切り替えを実装する：`memory`、`sqlite`、`firestore`（LOC-03、STA-01）
   - 完了条件：保存先ごとに、セッションの保存と読み出しのテストが通る
+  - 結果：`memory`（再起動で消える）と `sqlite`（残る）は通った。`firestore` のテストは、エミュレータがないため skip される（`FIRESTORE_EMULATOR_HOST` を設定すると動く。U-13）。`managed` は T-20。`session_store` の障害注入は、保存先を包むラッパーで行う
 - [ ] T-09 A2A タスクストアの切り替えを実装する：`memory`、`sqlite`、自作の `firestore`（LOC-04）
   - 完了条件：自作の `save` / `get` / `list` / `delete` のテストが通る（QA-01）
 - [ ] T-10 `user_id` を A2A 呼び出しに載せ、専門エージェントのセッションに反映する（STA-02）
