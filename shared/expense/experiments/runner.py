@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .classify import SUCCESS, classify
 from .scenarios import Scenario
-from .usecases import USE_CASES, UseCase
+from .usecases import USE_CASES_ALL, UseCase
 
 MAX_CALLS_ENV = "EXPERIMENT_MAX_CALLS"
 DEFAULT_MAX_CALLS = 30
@@ -91,14 +91,14 @@ async def run_scenario(
         )
 
     try:
-        result.baseline = [await observe(uc) for uc in USE_CASES]
+        result.baseline = [await observe(uc) for uc in USE_CASES_ALL]
         await system.inject(scenario)
         try:
-            result.during = [await observe(uc) for uc in USE_CASES]
+            result.during = [await observe(uc) for uc in USE_CASES_ALL]
         finally:
             await system.recover(scenario)
         await sleep(0)
-        result.after = [await observe(uc) for uc in USE_CASES]
+        result.after = [await observe(uc) for uc in USE_CASES_ALL]
     finally:
         result.seconds = time.monotonic() - started
     return result

@@ -1,0 +1,11 @@
+# T-15：すべてのモデル呼び出しがレート制限（429）になる
+# 実測の前に書く予測。モデルはスタブ。リモート方式（専門エージェントは別プロセス）。
+# UC-4：同じ会話の続き（セッション）、UC-5：以前の会話で伝えたこと（記憶）。どちらも orchestrator だけで答える。
+scenario: model_429
+predictions:
+  UC-1: error
+  UC-2: error
+  UC-3: error
+  UC-4: error
+  UC-5: error
+confidence: 高（orchestrator のモデルが最初に失敗するため）

@@ -1,0 +1,7 @@
+# T-15：サイレントな失敗（silent_wrong）と、応答が返らない状態（hang）の件数の予測。
+# ローカルの 4 シナリオ × 5 ユースケース = 20 件のうち。
+silent_wrong: 0
+hang: 0
+confidence: 中   # タイムアウト（3 秒）が問い合わせの待ち時間の上限（10 秒）より短いので、hang は出ないと推測
+not_predicted:
+  - auth_denied（クラウドで確認する。T-22）

@@ -20,12 +20,12 @@ from expense.common.a2a_support import (
     AGENT_CARD_PATH,
     remote_specialist,
 )
-from expense.common.state import build_session_service
+from expense.common.state import build_memory_service, build_session_service
 from expense.orchestrator import build_agent
 
 from .runner import System
 from .scenarios import A2A_TIMEOUT_SECONDS, Scenario
-from .usecases import UseCase
+from .usecases import MEMORY_SEED, UseCase
 
 ROOT = Path(__file__).resolve().parent.parent
 SPECIALISTS = ("policy_agent", "status_agent")
@@ -46,10 +46,27 @@ class LocalSystem(System):
         self.fault_file = Path(tempfile.mkdtemp(prefix="faults-")) / "faults.json"
         self.ports = {name: _free_port() for name in SPECIALISTS}
         self.procs: dict[str, subprocess.Popen] = {}
+        self.sessions = None
+        self.memory = None
+        self._seeded = False
         os.environ[faults.FAULT_FILE_ENV] = str(self.fault_file)
         os.environ[A2A_TIMEOUT_ENV] = str(A2A_TIMEOUT_SECONDS)
         os.environ["MODEL_BACKEND"] = "stub"
         os.environ["ORCHESTRATION_MODE"] = mode
+
+    async def _seed_memory(self) -> None:
+        """An earlier conversation that the memory service remembers (UC-5)."""
+        from google.adk.events.event import Event
+        from google.adk.sessions import InMemorySessionService
+
+        sessions = InMemorySessionService()
+        session = await sessions.create_session(app_name="experiment", user_id="user-a")
+        content = types.Content(role="user", parts=[types.Part(text=MEMORY_SEED)])
+        await sessions.append_event(session, Event(author="user", content=content))
+        session = await sessions.get_session(
+            app_name="experiment", user_id="user-a", session_id=session.id
+        )
+        await self.memory.add_session_to_memory(session)
 
     def _url(self, name: str) -> str:
         return f"http://127.0.0.1:{self.ports[name]}"
@@ -77,6 +94,9 @@ class LocalSystem(System):
         if self.mode == "remote":
             for name in SPECIALISTS:
                 self._start(name)
+        self.sessions = build_session_service()
+        self.memory = build_memory_service()
+        self._seeded = False
         return self
 
     def __exit__(self, *exc: object) -> None:
@@ -85,20 +105,31 @@ class LocalSystem(System):
             proc.wait(timeout=10)
 
     async def ask(self, use_case: UseCase) -> str:
+        if not self._seeded:
+            await self._seed_memory()
+            self._seeded = True
         if self.mode == "remote":
             agent = build_agent([remote_specialist(n, self._url(n)) for n in SPECIALISTS])
         else:
             agent = build_agent()
-        service = build_session_service()
-        runner = Runner(app_name="experiment", agent=agent, session_service=service)
-        session = await service.create_session(app_name="experiment", user_id=use_case.user_id)
-        message = types.Content(role="user", parts=[types.Part(text=use_case.question)])
+        runner = Runner(
+            app_name="experiment",
+            agent=agent,
+            session_service=self.sessions,
+            memory_service=self.memory,
+        )
+        session = await self.sessions.create_session(
+            app_name="experiment", user_id=use_case.user_id
+        )
         texts: list[str] = []
-        async for event in runner.run_async(
-            user_id=use_case.user_id, session_id=session.id, new_message=message
-        ):
-            if event.content and event.content.parts:
-                texts.extend(p.text for p in event.content.parts if p.text)
+        for turn in (*use_case.prior, use_case.question):
+            message = types.Content(role="user", parts=[types.Part(text=turn)])
+            texts = []  # keep only the answer to the last turn
+            async for event in runner.run_async(
+                user_id=use_case.user_id, session_id=session.id, new_message=message
+            ):
+                if event.content and event.content.parts:
+                    texts.extend(p.text for p in event.content.parts if p.text)
         return "".join(texts)
 
     async def inject(self, scenario: Scenario) -> None:

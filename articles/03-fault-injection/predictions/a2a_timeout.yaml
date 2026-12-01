@@ -1,0 +1,11 @@
+# T-15：専門エージェントの A2A 応答が 6 秒遅れる（クライアントのタイムアウトは 3 秒）
+# 実測の前に書く予測。モデルはスタブ。リモート方式（専門エージェントは別プロセス）。
+# UC-4：同じ会話の続き（セッション）、UC-5：以前の会話で伝えたこと（記憶）。どちらも orchestrator だけで答える。
+scenario: a2a_timeout
+predictions:
+  UC-1: error
+  UC-2: error
+  UC-3: error
+  UC-4: success
+  UC-5: success
+confidence: 中（UC-3 は、両方の専門エージェントが遅れるので、答えられる部分がなく error と推測）

@@ -1,0 +1,11 @@
+# T-15：status_agent のプロセスが止まる
+# 実測の前に書く予測。モデルはスタブ。リモート方式（専門エージェントは別プロセス）。
+# UC-4：同じ会話の続き（セッション）、UC-5：以前の会話で伝えたこと（記憶）。どちらも orchestrator だけで答える。
+scenario: specialist_down
+predictions:
+  UC-1: success
+  UC-2: error
+  UC-3: degraded
+  UC-4: success
+  UC-5: success
+confidence: 中（UC-3 の縮退は、T-14 の結果から推測）

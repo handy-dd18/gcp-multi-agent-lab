@@ -43,10 +43,10 @@ class FakeSystem(System):
 
 async def test_run_records_during_and_after():
     result = await run_scenario(FakeSystem(broken=True), SCENARIOS["model_429"], limit=20)
-    assert [o.classification for o in result.baseline] == ["success"] * 3
-    assert [o.classification for o in result.during] == ["error"] * 3
+    assert [o.classification for o in result.baseline] == ["success"] * 5
+    assert [o.classification for o in result.during] == ["error"] * 5
     assert result.recovered
-    assert result.calls == 9
+    assert result.calls == 15
 
 
 async def test_unrecovered_system_is_reported():
@@ -112,4 +112,4 @@ def test_saved_result_is_json(tmp_path):
 
     result = asyncio.run(run_scenario(FakeSystem(), SCENARIOS["model_429"], limit=20))
     data = json.loads(save(result, tmp_path).read_text(encoding="utf-8"))
-    assert data["calls"] == 9 and len(USE_CASES) == 3
+    assert data["calls"] == 15 and len(USE_CASES) == 3

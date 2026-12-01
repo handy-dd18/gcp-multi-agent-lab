@@ -46,12 +46,22 @@ class Say:
 
 
 @dataclass(frozen=True)
+class Recall:
+    """Answer from an earlier user message of the same conversation. `pattern`'s first group
+    fills `{0}` in `template`; `otherwise` is said when no earlier message matches."""
+
+    pattern: str
+    template: str
+    otherwise: str
+
+
+@dataclass(frozen=True)
 class Rule:
     """The first matching rule decides the action. A rule matches when any keyword is in the
     user text, or when all of them are, if `require_all` is set."""
 
     keywords: tuple[str, ...]
-    action: CallTool | CallTools | Say
+    action: CallTool | CallTools | Recall | Say
     require_all: bool = False
 
     def matches(self, text: str) -> bool:
@@ -132,11 +142,21 @@ class StubLlm(BaseLlm):
             return
 
         text = _text_of(last)
-        action: CallTool | CallTools | Say = self.default
+        action: CallTool | CallTools | Recall | Say = self.default
         for rule in self.rules:
             if rule.matches(text):
                 action = rule.action
                 break
+
+        if isinstance(action, Recall):
+            earlier = [_text_of(c) for c in llm_request.contents[:-1] if c.role == "user"]
+            for old in reversed(earlier):
+                match = re.search(action.pattern, old)
+                if match:
+                    yield _response(types.Part(text=action.template.format(match.group(1))))
+                    return
+            yield _response(types.Part(text=action.otherwise))
+            return
 
         if isinstance(action, CallTool | CallTools):
             calls = action.calls if isinstance(action, CallTools) else (action,)
