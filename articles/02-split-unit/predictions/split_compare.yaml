@@ -1,0 +1,37 @@
+# T-14：専門エージェントを同一プロセスで呼ぶ（sub_agents）場合と、A2A で呼ぶ（remote）場合の比較。
+# 実測の前に書く予測。確信度は、書いた時点の自己評価。
+# モデルはスタブ。応答の分類は success / degraded / error / silent_wrong / hang（design 6 章）。
+# 障害は、status_agent のモデル呼び出しだけに注入する（どちらの方式でも同じ障害）。
+scenario: split_compare
+conditions:
+  specialist_error: status_agent のモデル呼び出しが、エラー（503）になる
+  specialist_slow: status_agent のモデル呼び出しが、6 秒遅れる（A2A のタイムアウトは 3 秒、問い合わせの待ち時間の上限は 10 秒）
+items:
+  L-1:
+    question: 障害がないとき、UC-1 の応答時間（中央値）はどちらが短いか、差はどのくらいか
+    prediction: "sub_agents は 0.05 秒未満、remote は 0.05 秒以上 1 秒未満"
+    confidence: 中   # remote は、問い合わせのたびにエージェントカードを取りに行くので、遅いと推測している
+  E-1:
+    question: specialist_error のとき、UC-1 の分類
+    prediction: {sub_agents: success, remote: success}
+    confidence: 高
+  E-2:
+    question: specialist_error のとき、UC-2 の分類
+    prediction: {sub_agents: error, remote: error}
+    confidence: 中
+  E-3:
+    question: specialist_error のとき、UC-3 の分類（規程の部分は答えられる）
+    prediction: {sub_agents: error, remote: degraded}
+    confidence: 中   # 同一プロセスでは、子の例外が呼び出し全体を失敗させ、A2A では、エラーがツールの結果として返ると推測している
+  S-1:
+    question: specialist_slow のとき、UC-2 の分類と所要時間
+    prediction: {sub_agents: "success（約 6 秒）", remote: "error（約 3 秒でタイムアウト）"}
+    confidence: 中   # 同一プロセスの呼び出しにはタイムアウトがないと推測している
+  S-2:
+    question: specialist_slow のとき、UC-3 の分類
+    prediction: {sub_agents: "success（約 6 秒）", remote: degraded}
+    confidence: 低
+  D-1:
+    question: 専門エージェントのプロセスが止まったとき（remote のみ。sub_agents は、同じプロセスなので、片方だけ止められない）、UC-1 は答えられるか
+    prediction: {remote: success}
+    confidence: 高
