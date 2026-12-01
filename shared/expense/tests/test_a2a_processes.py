@@ -47,10 +47,9 @@ def wait_ready(url: str, proc: subprocess.Popen, timeout: float = 30.0) -> None:
     raise TimeoutError(url)
 
 
-@pytest.fixture(scope="module")
-def urls() -> Iterator[dict[str, str]]:
+def launch(env: dict[str, str]) -> Iterator[dict[str, str]]:
     ports = {"policy_agent": free_port(), "status_agent": free_port()}
-    procs = [start(name, port, {}) for name, port in ports.items()]
+    procs = [start(name, port, env) for name, port in ports.items()]
     result = {name: f"http://127.0.0.1:{port}" for name, port in ports.items()}
     try:
         for name, proc in zip(ports, procs, strict=True):
@@ -62,15 +61,23 @@ def urls() -> Iterator[dict[str, str]]:
             proc.wait(timeout=10)
 
 
+@pytest.fixture(scope="module")
+def urls() -> Iterator[dict[str, str]]:
+    """Specialists that trust the caller's user_id (REQ-STA-02)."""
+    yield from launch({"TRUST_CALLER_USER_ID": "true"})
+
+
+@pytest.fixture(scope="module")
+def untrusting_urls() -> Iterator[dict[str, str]]:
+    """Specialists in the default configuration: ADK ignores an unauthenticated user_id."""
+    yield from launch({})
+
+
 async def test_uc1_over_a2a(urls):
     agent = build_agent([remote_specialist(n, u) for n, u in urls.items()])
     assert "POL-002" in await ask(agent, "宿泊費の上限を教えて")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="user_id is not carried over A2A (U-9); fixed in T-10",
-)
 async def test_uc3_over_a2a(urls):
     agent = build_agent([remote_specialist(n, u) for n, u in urls.items()])
     answer = await ask(agent, "交通費の規程と、私の申請の状況を教えて")
@@ -96,6 +103,20 @@ def test_orchestration_mode_switches_specialists(monkeypatch):
     assert set(remote) == set(local) == {"policy_agent", "status_agent"}
     assert all(t is RemoteA2aAgent for t in remote.values())
     assert not any(t is RemoteA2aAgent for t in local.values())
+
+
+async def test_default_server_ignores_the_callers_user_id(untrusting_urls):
+    """U-9: without TRUST_CALLER_USER_ID, status_agent runs as A2A_USER_<context_id>."""
+    agent = build_agent([remote_specialist(n, u) for n, u in untrusting_urls.items()])
+    answer = await ask(agent, "私の申請の状況を教えて")
+    assert "APP-0001" not in answer
+    assert '\\"applications\\": []' in answer
+
+
+async def test_other_users_application_stays_hidden_over_a2a(urls):
+    agent = build_agent([remote_specialist(n, u) for n, u in urls.items()])
+    answer = await ask(agent, "APP-0001 の状況は？", user_id="user-b")
+    assert "承認待ち" not in answer
 
 
 async def test_orchestrator_process_in_remote_mode(urls):

@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import os
+from typing import Any
 
+from google.adk.a2a import _compat
+from google.adk.a2a.converters.request_converter import convert_a2a_request_to_agent_run_request
 from google.adk.agents import BaseAgent
 from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
 from starlette.applications import Starlette
@@ -30,11 +33,37 @@ def specialist_url(name: str) -> str:
     return os.environ.get(URL_ENV[name], DEFAULT_URLS[name]).rstrip("/")
 
 
+USER_ID_KEY = "user_id"
+TRUST_CALLER_USER_ID_ENV = "TRUST_CALLER_USER_ID"
+
+
+def user_id_meta(context: Any, message: Any) -> dict[str, Any]:
+    """Client side: attach the end user's id to every A2A request (REQ-STA-02)."""
+    return {USER_ID_KEY: context.user_id}
+
+
 def remote_specialist(name: str, url: str | None = None) -> RemoteA2aAgent:
     """A client for a specialist published over A2A. Its name must equal the local agent's,
     so that the orchestrator's tool names do not depend on the mode."""
     base = url or specialist_url(name)
-    return RemoteA2aAgent(name=name, agent_card=base + AGENT_CARD_PATH)
+    return RemoteA2aAgent(
+        name=name, agent_card=base + AGENT_CARD_PATH, a2a_request_meta_provider=user_id_meta
+    )
+
+
+def trusting_request_converter(request: Any, part_converter: Any) -> Any:
+    """Server side: use the caller's user_id from the request metadata.
+
+    ADK ignores a user name that the A2A server did not authenticate, and runs the request as
+    A2A_USER_<context_id> instead. This converter takes the id from the metadata, so it is a
+    claim by the caller. It is enabled only by TRUST_CALLER_USER_ID=true, for a server that
+    only an authenticated orchestrator can reach.
+    """
+    run_request = convert_a2a_request_to_agent_run_request(request, part_converter)
+    claimed = (_compat.meta_to_dict(request.metadata) or {}).get(USER_ID_KEY)
+    if claimed:
+        run_request.user_id = str(claimed)
+    return run_request
 
 
 def build_role_agent(role: str) -> BaseAgent:
@@ -62,6 +91,8 @@ def build_role_agent(role: str) -> BaseAgent:
 
 
 def build_a2a_app(role: str, host: str, port: int) -> Starlette:
+    from google.adk.a2a.executor.a2a_agent_executor import A2aAgentExecutor
+    from google.adk.a2a.executor.config import A2aAgentExecutorConfig
     from google.adk.a2a.utils.agent_to_a2a import to_a2a
     from google.adk.runners import Runner
 
@@ -74,4 +105,18 @@ def build_a2a_app(role: str, host: str, port: int) -> Starlette:
         session_service=build_session_service(),
         memory_service=build_memory_service(),
     )
-    return to_a2a(agent, host=host, port=port, runner=runner, task_store=build_task_store())
+    factory = None
+    if os.environ.get(TRUST_CALLER_USER_ID_ENV, "").lower() == "true":
+
+        def factory(r: Runner) -> A2aAgentExecutor:
+            config = A2aAgentExecutorConfig(request_converter=trusting_request_converter)
+            return A2aAgentExecutor(runner=r, config=config)
+
+    return to_a2a(
+        agent,
+        host=host,
+        port=port,
+        runner=runner,
+        task_store=build_task_store(),
+        agent_executor_factory=factory,
+    )

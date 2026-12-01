@@ -17,7 +17,12 @@ def main() -> None:
         raise SystemExit(f"AGENT_ROLE must be one of {ROLES}")
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", DEFAULT_PORTS[role]))
-    uvicorn.run(build_a2a_app(role, host, port), host=host, port=port, log_level="warning")
+    uvicorn.run(
+        build_a2a_app(role, host, port),
+        host=host,
+        port=port,
+        log_level=os.environ.get("LOG_LEVEL", "warning"),
+    )
 
 
 if __name__ == "__main__":
