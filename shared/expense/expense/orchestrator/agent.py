@@ -21,11 +21,12 @@ def stub_model() -> StubLlm:
     to_policy = CallTool(policy_agent.NAME, from_text={"request": r"(.+)"})
     to_status = CallTool(status_agent.NAME, from_text={"request": r"(.+)"})
     return StubLlm(
+        owner=NAME,
         rules=[
             Rule(("規程", "申請"), CallTools((to_policy, to_status)), require_all=True),
             Rule(("申請", "APP-", "状況"), to_status),
             Rule(("",), to_policy),
-        ]
+        ],
     )
 
 

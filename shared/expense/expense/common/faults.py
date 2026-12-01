@@ -55,6 +55,7 @@ class Fault:
     seconds: float = 0.0
     probability: float = 1.0
     message: str = ""
+    target: str | None = None  # None: every caller of the point; otherwise one agent's name
 
     def __post_init__(self) -> None:
         if self.point not in POINTS:
@@ -104,9 +105,18 @@ def clear(path: str | os.PathLike[str]) -> None:
     Path(path).unlink(missing_ok=True)
 
 
-def _selected(point: str, path: str | os.PathLike[str] | None, rng: random.Random | None) -> list:
+def _selected(
+    point: str,
+    path: str | os.PathLike[str] | None,
+    rng: random.Random | None,
+    target: str | None = None,
+) -> list:
     draw = (rng or random).random
-    return [f for f in load_faults(path) if f.point == point and draw() < f.probability]
+    return [
+        f
+        for f in load_faults(path)
+        if f.point == point and f.target in (None, target) and draw() < f.probability
+    ]
 
 
 def _raise_for(fault: Fault) -> None:
@@ -121,9 +131,10 @@ def inject(
     *,
     path: str | os.PathLike[str] | None = None,
     rng: random.Random | None = None,
+    target: str | None = None,
 ) -> None:
     """Apply the faults for `point` in synchronous code."""
-    for fault in _selected(point, path, rng):
+    for fault in _selected(point, path, rng, target):
         if fault.kind == "delay":
             time.sleep(fault.seconds)
         else:
@@ -135,9 +146,10 @@ async def ainject(
     *,
     path: str | os.PathLike[str] | None = None,
     rng: random.Random | None = None,
+    target: str | None = None,
 ) -> None:
     """Apply the faults for `point` in asynchronous code."""
-    for fault in _selected(point, path, rng):
+    for fault in _selected(point, path, rng, target):
         if fault.kind == "delay":
             await asyncio.sleep(fault.seconds)
         else:

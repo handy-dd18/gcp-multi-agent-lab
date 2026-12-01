@@ -38,14 +38,18 @@ def _free_port() -> int:
 
 
 class LocalSystem(System):
-    def __init__(self) -> None:
+    """mode="remote": specialists are separate A2A processes. mode="sub_agents": they run
+    inside this process."""
+
+    def __init__(self, mode: str = "remote") -> None:
+        self.mode = mode
         self.fault_file = Path(tempfile.mkdtemp(prefix="faults-")) / "faults.json"
         self.ports = {name: _free_port() for name in SPECIALISTS}
         self.procs: dict[str, subprocess.Popen] = {}
         os.environ[faults.FAULT_FILE_ENV] = str(self.fault_file)
         os.environ[A2A_TIMEOUT_ENV] = str(A2A_TIMEOUT_SECONDS)
         os.environ["MODEL_BACKEND"] = "stub"
-        os.environ["ORCHESTRATION_MODE"] = "remote"
+        os.environ["ORCHESTRATION_MODE"] = mode
 
     def _url(self, name: str) -> str:
         return f"http://127.0.0.1:{self.ports[name]}"
@@ -70,8 +74,9 @@ class LocalSystem(System):
         raise TimeoutError(f"{name} did not start")
 
     def __enter__(self) -> LocalSystem:
-        for name in SPECIALISTS:
-            self._start(name)
+        if self.mode == "remote":
+            for name in SPECIALISTS:
+                self._start(name)
         return self
 
     def __exit__(self, *exc: object) -> None:
@@ -80,7 +85,10 @@ class LocalSystem(System):
             proc.wait(timeout=10)
 
     async def ask(self, use_case: UseCase) -> str:
-        agent = build_agent([remote_specialist(n, self._url(n)) for n in SPECIALISTS])
+        if self.mode == "remote":
+            agent = build_agent([remote_specialist(n, self._url(n)) for n in SPECIALISTS])
+        else:
+            agent = build_agent()
         service = build_session_service()
         runner = Runner(app_name="experiment", agent=agent, session_service=service)
         session = await service.create_session(app_name="experiment", user_id=use_case.user_id)
@@ -96,12 +104,12 @@ class LocalSystem(System):
     async def inject(self, scenario: Scenario) -> None:
         if scenario.faults:
             faults.activate(self.fault_file, list(scenario.faults))
-        if scenario.kills:
+        if scenario.kills and self.mode == "remote":
             proc = self.procs[scenario.kills]
             proc.terminate()
             proc.wait(timeout=10)
 
     async def recover(self, scenario: Scenario) -> None:
         faults.clear(self.fault_file)
-        if scenario.kills:
+        if scenario.kills and self.mode == "remote":
             self._start(scenario.kills)

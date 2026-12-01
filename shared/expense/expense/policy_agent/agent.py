@@ -31,12 +31,13 @@ def search_policies_tool(query: str) -> dict[str, Any]:
 
 def stub_model() -> StubLlm:
     return StubLlm(
+        owner=NAME,
         rules=[
             Rule(
                 keywords=("",),
                 action=CallTool("search_policies_tool", from_text={"query": r"(.+)"}),
             )
-        ]
+        ],
     )
 
 

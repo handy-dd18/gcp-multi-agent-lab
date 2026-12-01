@@ -118,3 +118,11 @@ def test_faults_round_trip_through_the_file(fault_file):
     ]
     faults.activate(fault_file, original)
     assert faults.load_faults() == original
+
+
+async def test_fault_with_a_target_hits_only_that_agent(fault_file):
+    faults.activate(fault_file, [Fault(faults.POINT_MODEL, "error", target="status_agent")])
+    await faults.ainject(faults.POINT_MODEL, target="policy_agent")  # not hit
+    await faults.ainject(faults.POINT_MODEL)  # no target: not hit
+    with pytest.raises(faults.InjectedFault):
+        await faults.ainject(faults.POINT_MODEL, target="status_agent")

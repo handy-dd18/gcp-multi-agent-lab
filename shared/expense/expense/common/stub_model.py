@@ -107,6 +107,7 @@ def _response(*parts: types.Part) -> LlmResponse:
 
 class StubLlm(BaseLlm):
     model: str = "stub"
+    owner: str = ""  # the agent that uses this stub; a fault with a target matches it
     rules: list[Rule] = Field(default_factory=list)
     default: Say = Say(DEFAULT_REPLY)
 
@@ -118,7 +119,7 @@ class StubLlm(BaseLlm):
         self, llm_request: LlmRequest, stream: bool = False
     ) -> AsyncGenerator[LlmResponse]:
         try:
-            await faults.ainject(faults.POINT_MODEL)
+            await faults.ainject(faults.POINT_MODEL, target=self.owner or None)
         except faults.InjectedRateLimit as exc:
             raise _rate_limit_error(str(exc)) from exc
         except faults.InjectedFault as exc:

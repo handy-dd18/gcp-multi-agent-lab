@@ -44,6 +44,7 @@ def list_my_applications_tool(tool_context: ToolContext) -> dict[str, Any]:
 
 def stub_model() -> StubLlm:
     return StubLlm(
+        owner=NAME,
         rules=[
             Rule(
                 keywords=("APP-",),
@@ -52,7 +53,7 @@ def stub_model() -> StubLlm:
                 ),
             ),
             Rule(keywords=("",), action=CallTool("list_my_applications_tool")),
-        ]
+        ],
     )
 
 
