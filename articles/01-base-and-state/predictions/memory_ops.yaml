@@ -1,0 +1,28 @@
+# T-13：記憶（Memory）の四つの操作。ADK の InMemoryMemoryService（MEMORY_BACKEND=memory）で測る。
+# 実測の前に書く予測。確信度は、書いた時点の自己評価。
+# 覚えさせる会話：user「大阪出張のとき、宿泊先の領収書は会社名の宛名でもらうようにしている」
+scenario: memory_ops
+items:
+  M-1:
+    question: 会話の中の言葉（「領収書の宛名」）で検索すると、その会話が見つかるか
+    prediction: found
+    confidence: 中   # 日本語でも動くと推測している。英単語だけで照合する実装の可能性もある
+  M-2:
+    question: 共通の言葉がない言い換え（「レシートの名義はどうしていたか」）で検索しても、見つかるか
+    prediction: not_found
+    confidence: 中   # キーワード照合なら見つからない。意味で照合するのはマネージドの Memory Bank
+  M-3:
+    question: 別の user_id で、同じ言葉で検索すると、見つかるか
+    prediction: not_found
+    confidence: 高
+  M-4:
+    question: 別のエージェント（別の app_name）から、同じ user_id と同じ言葉で検索すると、見つかるか
+    prediction: not_found
+    confidence: 中   # 記憶は app_name ごとに分かれていると推測している
+  M-5:
+    question: サービスを作り直したあと（再起動）、同じ言葉で検索すると、見つかるか
+    prediction: not_found
+    confidence: 高
+not_measured:
+  - firestore（エミュレータが要る。U-13）
+  - memory_bank（クラウド。T-20。M-2 の言い換えが見つかるかが焦点）
