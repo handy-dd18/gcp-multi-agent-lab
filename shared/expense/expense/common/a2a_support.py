@@ -131,7 +131,30 @@ def build_a2a_app(role: str, host: str, port: int) -> Starlette:
         agent_executor_factory=factory,
     )
     app.add_middleware(BaseHTTPMiddleware, dispatch=_inject_a2a_server_fault)
+    if os.environ.get(DEBUG_ROUTES_ENV, "").lower() == "true":
+        app.add_route("/_debug/session", _session_debug_route(role, runner), methods=["GET"])
     return app
+
+
+DEBUG_ROUTES_ENV = "EXPENSE_DEBUG_ROUTES"
+
+
+def _session_debug_route(role: str, runner: Any) -> Any:
+    """Lab only: report how many events a session holds, to observe what a restart kept."""
+
+    async def route(request: Request) -> Any:
+        from starlette.responses import JSONResponse
+
+        session = await runner.session_service.get_session(
+            app_name=role,
+            user_id=request.query_params["user_id"],
+            session_id=request.query_params["session_id"],
+        )
+        return JSONResponse(
+            {"found": session is not None, "events": len(session.events or []) if session else 0}
+        )
+
+    return route
 
 
 async def _inject_a2a_server_fault(request: Request, call_next: Any) -> Any:
