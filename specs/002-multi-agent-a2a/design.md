@@ -93,15 +93,13 @@ agents/sample_agent/         # 001（変更しない）。infra/terraform と sp
 | A2A タスク | `TASK_STORE` | `memory` | `InMemoryTaskStore`（`to_a2a` の既定） |
 | | | `sqlite` | `DatabaseTaskStore`（SQLite） |
 | | | `sql` | `DatabaseTaskStore`（一時リソースの PostgreSQL） |
-| | | `firestore` | 自作の `FirestoreTaskStore` |
 
-### 自作の FirestoreTaskStore
+### Firestore 版のタスクストアは作らない
 
-- `a2a_pb2.Task` を `google.protobuf.json_format` で辞書に変換して保存し、読み出すときに戻す。
-- `save` はタスク ID をキーにした上書きとする。
-- `list` は `context_id` と状態での絞り込み、ページングを実装する。仕様の範囲を、テストで固定する。
-- 所有者（呼び出し元のユーザー）を保存し、`get` と `list` で他のユーザーのタスクを返さない。`DatabaseTaskStore` の `owner_resolver` と同じ考え方にする。
-- ストリーミングの再購読が別インスタンスでも動くかは、タスクストアだけでは決まらない（`QueueManager` が別にある）。U-8 で確かめる。
+a2a-sdk に Firestore 版のタスクストアはない。自作すると、実装、テスト、エミュレータでの確認に手間がかかり、検証の目的（公式の部品で、状態の置き場所による違いを理解する）から外れる。そのため、公式の `DatabaseTaskStore` だけを使う（[ADR-0009](../../docs/adr/0009-no-custom-firestore-task-store.md)）。
+
+- ストリーミングの再購読が別インスタンスでも動くかは、タスクストアだけでは決まらない（`QueueManager` が別にある）。U-8 で、DB 版のタスクストアを使って確かめる。
+- タスクの所有者は、`DatabaseTaskStore` の `owner_resolver` が扱う。
 
 ### 記憶の検証の組み合わせ
 
@@ -232,7 +230,7 @@ REQ-STA-01 は、同じシナリオを保存先ごとに実行する。操作は
 | ID | 事項 | 影響 | 確認方法 | 結果 |
 | --- | --- | --- | --- | --- |
 | U-7 | カスタムコンテナの Agent Runtime で A2A を公開する方法と、タスクストアの差し替え | 公開できない場合は、方式を選び直す | 実際にデプロイして A2A のエージェントカードを取得する | 未 |
-| U-8 | Firestore 版タスクストアで、ストリーミングの再購読が別インスタンスでも動くか | 動かない場合は、`QueueManager` の永続化も要る | 二つのサーバープロセスで、一方で開始した購読をもう一方から再開する | 未 |
+| U-8 | DB 版（SQLite、PostgreSQL 互換）のタスクストアで、ストリーミングの再購読が別インスタンスでも動くか | 動かない場合は、`QueueManager` の永続化も要る | 二つのサーバープロセスで、一方で開始した購読をもう一方から再開する | 未 |
 | U-9 | `user_id` が A2A 呼び出しを越えて伝わるか | 伝わらない場合は、メタデータの受け渡しを実装する | 専門エージェント側のセッションの `user_id` を記録する | 未 |
 | U-10 | Agent Gateway が、このプロジェクトで使えるか | 使えない場合は、記事に載せない | コンソールと公式ドキュメントで確認する | 未 |
 | U-11 | 個人の Google アカウントで、GE App を作成して登録できるか | 作れない場合は、GE App の確認を終える | 無料トライアルの開始画面で確認する | 未 |

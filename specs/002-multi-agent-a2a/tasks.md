@@ -31,8 +31,9 @@
 - [x] T-08 状態の保存先の切り替えを実装する：`memory`、`sqlite`、`firestore`（LOC-03、STA-01）
   - 完了条件：保存先ごとに、セッションの保存と読み出しのテストが通る
   - 結果：`memory`（再起動で消える）と `sqlite`（残る）は通った。`firestore` のテストは、エミュレータがないため skip される（`FIRESTORE_EMULATOR_HOST` を設定すると動く。U-13）。`managed` は T-20。`session_store` の障害注入は、保存先を包むラッパーで行う
-- [ ] T-09 A2A タスクストアの切り替えを実装する：`memory`、`sqlite`、自作の `firestore`（LOC-04）
-  - 完了条件：自作の `save` / `get` / `list` / `delete` のテストが通る（QA-01）
+- [x] T-09 A2A タスクストアの切り替えを実装する：`memory`、`sqlite`、`sql`（PostgreSQL 互換）（LOC-04）
+  - 完了条件：`memory` と `sqlite` で、タスクの保存と読み出し、再起動後の残り方のテストが通る（QA-01）。`sql` は T-24 で確かめる
+  - 結果：`memory`（再起動で消える）と `sqlite`（残る）の保存・読み出し・削除が通った。`task_store` の障害注入はラッパーで行う。Firestore 版は作らない（ADR-0009）
 - [ ] T-10 `user_id` を A2A 呼び出しに載せ、専門エージェントのセッションに反映する（STA-02）
   - 完了条件：専門エージェント側の `user_id` を記録するテストが通る（U-9 の結果を書く）
 - [ ] T-11 `experiments` の CLI を実装する：`run`、`report`（FLT-02、COST-04）

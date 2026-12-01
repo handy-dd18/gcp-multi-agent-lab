@@ -2,6 +2,7 @@
 
 SESSION_BACKEND: memory | sqlite | firestore | managed
 MEMORY_BACKEND:  memory | firestore | memory_bank
+TASK_STORE:      memory | sqlite | sql (A2A task store; there is no Firestore version, ADR-0009)
 `managed` and `memory_bank` need Agent Platform and are added in T-20.
 """
 
@@ -11,6 +12,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from a2a.server.tasks import InMemoryTaskStore, TaskStore
 from google.adk.events.event import Event
 from google.adk.memory import BaseMemoryService, InMemoryMemoryService
 from google.adk.sessions import BaseSessionService, InMemorySessionService
@@ -112,3 +114,53 @@ def build_memory_service() -> BaseMemoryService:
 
         return FirestoreMemoryService(client=_firestore_client())
     raise StateConfigError("MEMORY_BACKEND=memory_bank is added in T-20 (cloud check)")
+
+
+TASK_STORES = ("memory", "sqlite", "sql")
+DEFAULT_TASK_SQLITE_PATH = "state/tasks.db"
+
+
+class FaultyTaskStore(TaskStore):
+    """Wraps a task store and injects faults at the `task_store` point."""
+
+    def __init__(self, inner: TaskStore) -> None:
+        self.inner = inner
+
+    async def save(self, task: Any, context: Any = None) -> None:
+        await faults.ainject(faults.POINT_TASK_STORE)
+        await self.inner.save(task, context)
+
+    async def get(self, task_id: str, context: Any = None) -> Any:
+        await faults.ainject(faults.POINT_TASK_STORE)
+        return await self.inner.get(task_id, context)
+
+    async def list(self, params: Any, context: Any = None) -> Any:
+        await faults.ainject(faults.POINT_TASK_STORE)
+        return await self.inner.list(params, context)
+
+    async def delete(self, task_id: str, context: Any = None) -> None:
+        await faults.ainject(faults.POINT_TASK_STORE)
+        await self.inner.delete(task_id, context)
+
+
+def build_task_store(*, with_faults: bool = True) -> TaskStore:
+    """TASK_STORE: memory | sqlite | sql. `sql` reads TASK_DB_URL (a SQLAlchemy async URL,
+    for example postgresql+asyncpg://...); its driver is installed for T-24."""
+    backend = _choice("TASK_STORE", TASK_STORES)
+    store: TaskStore
+    if backend == "memory":
+        store = InMemoryTaskStore()
+    else:
+        from a2a.server.tasks import DatabaseTaskStore
+        from sqlalchemy.ext.asyncio import create_async_engine
+
+        if backend == "sqlite":
+            path = Path(os.environ.get("TASK_SQLITE_PATH", DEFAULT_TASK_SQLITE_PATH)).resolve()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            url = f"sqlite+aiosqlite:///{path}"
+        else:
+            url = os.environ.get("TASK_DB_URL", "")
+            if not url:
+                raise StateConfigError("TASK_STORE=sql needs TASK_DB_URL")
+        store = DatabaseTaskStore(create_async_engine(url))
+    return FaultyTaskStore(store) if with_faults else store
