@@ -1,0 +1,5 @@
+[
+  {"user_id": "user-a", "department": "sales"},
+  {"user_id": "user-b", "department": "accounting"},
+  {"user_id": "user-exec", "department": "exec"}
+]

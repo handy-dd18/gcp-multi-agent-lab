@@ -5,8 +5,9 @@
 
 ## ローカル
 
-- [ ] T-39 自作の規程文書と、部署の対応表を作る（RAG-02、04）
+- [x] T-39 自作の規程文書と、部署の対応表を作る（RAG-02、04）
   - 完了条件：`expense/data/policy_docs/` に、古い版と新しい版、紛らわしい二つ、役員限定、表が見出しから離れた文書がある。`users.json` がある。識別子を含まない。既存の `policies.json` の内容を移す
+  - 結果：文書 9 件（`travel` 第 1、2 版、`lodging`、`entertainment`、`meeting`、`receipts`、`deadline`、`exec_travel`、`long_rules`）と `users.json`（3 ユーザー）。読み込みは `expense/rag/documents.py`（`load_documents`、`department_of`、`Document.readable_by`）。部署が決まらないときは、制限のない文書だけを読めるようにした。`long_rules` の表は、見出しから 543 文字の位置にある。`policies.json` は、T-40 で `policy_agent` の検索を置き換えるまで残す
 - [ ] T-40 `Retriever` と `local` の検索を実装し、`policy_agent` を置き換える（RAG-01、03）
   - 完了条件：スタブモデルで UC-1 が、根拠の文書 ID、版、題名を付けて答えるテストが通る。日本語の質問で、期待の文書が上位に出る
 - [ ] T-41 部署による絞り込みを、検索の段階で行う（RAG-04）
