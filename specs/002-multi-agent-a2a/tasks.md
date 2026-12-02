@@ -8,6 +8,7 @@
 | 2 | [articles/02-split-unit/tasks.md](../../articles/02-split-unit/tasks.md) | T-14、16、19、21、24、25、27〜29、31 |
 | 3 | [articles/03-fault-injection/tasks.md](../../articles/03-fault-injection/tasks.md) | T-15、17、32 |
 | 4 | [articles/04-permissions-tracing/tasks.md](../../articles/04-permissions-tracing/tasks.md) | T-22、23、26、33 |
+| 5 | [articles/05-rag/tasks.md](../../articles/05-rag/tasks.md) | T-39〜T-49 |
 
 順序は、費用の少ないものから並べる。ローカル確認が終わってから、同じ項目のクラウド確認に進む（REQ-COST-05）。T-27〜29（GE App）は、他のクラウド確認がすべて終わってから始める。
 
