@@ -8,7 +8,7 @@
 
 | 記事 | 区分 | 主なコード | 作成済みの範囲 | 未作成・未確認 |
 | --- | --- | --- | --- | --- |
-| 1 状態の置き場所 | 作成中 | `agents/sample_agent/`、`shared/expense/experiments/`（`restart`、`memory_ops`、`firestore_ops`）、`articles/01-base-and-state/` | ローカル（メモリ、SQLite、Firestore エミュレータ）。Memory Bank の埋め込みモデルの比較 | Agent Runtime の再起動と再デプロイの確認、費用の記録 |
+| 1 状態の置き場所 | 作成中 | `agents/sample_agent/`、`shared/expense/experiments/`（`restart`、`memory_ops`、`firestore_ops`）、`articles/01-base-and-state/` | ローカル（メモリ、SQLite、Firestore エミュレータ）。クラウド（Sessions / Memory Bank、埋め込みモデルの比較） | 費用の記録、実環境の Firestore |
 | 2 分割単位 | 作成中 | `shared/expense/expense/`、`shared/expense/server/`、`experiments/split_compare.py` | ローカル（サブエージェントと A2A の比較） | Agent Runtime へのデプロイ、DB のタスクストア、一時リソースの作成と削除 |
 | 3 障害注入 | 作成中 | `expense/common/faults.py`、`experiments/`（`scenarios`、`runner`、`classify`） | ローカル（スタブモデル） | 実モデルでの確認、認証の拒否（クラウド） |
 | 4 権限の分離とトレース | 未着手 | なし（`articles/04-permissions-tracing/` は計画だけ） | なし | すべて |

@@ -118,7 +118,7 @@ Agent Runtime のコンテナ契約に合わせ、次のルートを実装する
 | 値 | 実装 | 費用 | 制約 |
 | --- | --- | --- | --- |
 | `memory`（既定） | `InMemorySessionService` / `InMemoryMemoryService` | 追加費用なし | インスタンスが 0 台に縮退する、または再起動すると会話履歴が消える。`max_instances` が 2 以上だと、別インスタンスに振られたリクエストからセッションが見えない |
-| `managed` | `AdkApp` の既定の動作。ランタイムに `GOOGLE_CLOUD_AGENT_ENGINE_ID` があれば Agent Platform Sessions / Memory Bank を使う | Sessions / Memory Bank の料金が別にかかる | カスタムコンテナで当該環境変数が注入されるかは未検証（8 章） |
+| `managed` | `AdkApp` の既定の動作。ランタイムに `GOOGLE_CLOUD_AGENT_ENGINE_ID` があれば Agent Platform Sessions / Memory Bank を使う | Sessions / Memory Bank の料金が別にかかる | カスタムコンテナにも当該環境変数が注入される（8 章の U-2） |
 
 検証の初期段階では、単発の問い合わせとツール呼び出しの確認が中心になるので `memory` を既定にした。複数ターンの会話を検証するとき、または GE App と連携するときは `managed` に切り替える。
 
@@ -223,7 +223,7 @@ GE App に Agent Runtime 上の ADK エージェントを登録すると、GE Ap
 | ID | 事項 | 影響 | 確認方法 |
 | --- | --- | --- | --- |
 | U-1 | ソースデプロイ（`image_spec`）で、ビルドにプロジェクト側の Cloud Build API が必要か | 不要なら `cloudbuild.googleapis.com` の有効化を外せる | API を無効にした状態でデプロイを試す |
-| U-2 | カスタムコンテナに `GOOGLE_CLOUD_AGENT_ENGINE_ID` が注入されるか | 注入されない場合、`SESSION_BACKEND=managed` でも in-memory になる。その場合は `VertexAiSessionService` を明示的に組み立てる | コンテナ内でログに出力する |
+| U-2 | カスタムコンテナに `GOOGLE_CLOUD_AGENT_ENGINE_ID` が注入されるか | 確認済み（2026-12-04）：`SESSION_BACKEND=managed` で、`VertexAiSessionService` と `VertexAiMemoryBankService` が使われた | 起動ログのサービスのクラス名 |
 | U-3 | ランタイム用 SA を指定したとき、サービスエージェント側に追加のロール（`iam.serviceAccountTokenCreator` など）が必要か | 必要ならデプロイが権限エラーで失敗する | デプロイのエラー内容を見て Terraform に追加する |
 | U-4 | `min_instances=0` のときのコールドスタート時間 | 初回応答が遅い場合、`min_instances=1` との費用差を比較する | `deploy.cli query` の所要時間を計測する |
 | U-5 | カスタムコンテナのエージェントを GE App に登録できるか | 登録できない場合、GE App 連携では `adk deploy` によるマネージドデプロイを使う | 後続の仕様 002 で確認する |

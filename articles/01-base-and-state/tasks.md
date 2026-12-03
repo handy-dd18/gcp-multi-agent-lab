@@ -3,21 +3,27 @@
 結果は `results/` に保存する（REQ-PUB-02）。実行の前に、予測を `predictions/` に書いてコミットする。
 クラウド確認の前に、`make tmp-check` で一時リソースが残っていないことを確かめる。記事は、`zenn-content` で、ブランチ `article/gcp-multi-agent-01-base-and-state` を作成してから書く。
 
-- [ ] T-12 保存先ごとに、再起動の前後で、セッションとタスクが残るかを確かめる（LOC-05）
+- [x] T-12 保存先ごとに、再起動の前後で、セッションとタスクが残るかを確かめる（LOC-05）
   - 完了条件：保存先ごとの結果の表がある
-  - 状況：`memory` と `sqlite` は実測済み。予測 6 件（`predictions/restart.yaml`、コミット `6b06896`）は、すべて一致した。`firestore` は U-13（エミュレータ）、`managed` は T-20 の後に埋める。実行：`shared/expense` で `uv run python -m experiments.restart run`、表は `report`
+  - 状況：`memory` と `sqlite` は実測済み。予測 6 件（`predictions/restart.yaml`、コミット `6b06896`）は、すべて一致した。`firestore`（T-18）と `managed`（T-20）も実測済み。実行：`shared/expense` で `uv run python -m experiments.restart run`、表は `report`
   - 観測：`memory` は再起動でセッションのイベントが 4 件から 0 件になり、タスクも取得できなくなった。同じ `context_id` で続きを送ってもエラーにならず、履歴のない新しいセッションとして続いた。`sqlite` は 4 件が残り、続きを送ると 8 件になった
   - 所感：予測が全部当たったので、この項目だけでは記事の「予想が外れた」材料にならない
-- [ ] T-13 記憶の四つの操作（再起動、別エージェントから参照、別の `user_id`、言い換え）を確かめる（STA-01、03）
+- [x] T-13 記憶の四つの操作（再起動、別エージェントから参照、別の `user_id`、言い換え）を確かめる（STA-01、03）
   - 完了条件：表がある。`memory_bank` の行はクラウド確認（T-20）で埋める
-  - 状況：`memory`（`InMemoryMemoryService`）は実測済み。予測（`predictions/memory_ops.yaml`、コミット `02f32fa`）5 件のうち、M-1 が外れ、4 件が一致した。`firestore` は U-13、`memory_bank` は T-20 の後に埋める。実行：`shared/expense` で `uv run python -m experiments.memory_ops run`、表は `report`
+  - 状況：`memory`（`InMemoryMemoryService`）は実測済み。予測（`predictions/memory_ops.yaml`、コミット `02f32fa`）5 件のうち、M-1 が外れ、4 件が一致した。`firestore`（T-18）と `memory_bank`（T-20）も実測済み。実行：`shared/expense` で `uv run python -m experiments.memory_ops run`、表は `report`
   - M-1 の外れ：日本語の同じ言葉（「領収書の宛名」）で検索しても、見つからなかった。`InMemoryMemoryService` は、文を `\w+` で区切った語の完全一致で照合する。日本語は、読点や句点で区切られた塊が一つの語になるため、塊の一部では一致しない。英語（`receipt addressed`）と、塊ごと同じ日本語は、見つかった
   - 注意：M-3〜M-5 の「見つからない」は、日本語では何を検索しても見つからないので、それだけでは意味がない。後付けの対照（英語）で、同じ user・同じエージェントなら見つかり、別 user、別エージェント、再起動後は見つからないことを確かめた。この対照は予測のない後付けなので、記事ではそう書く
   - 所感：記事 1 の外れ項目は 1 件になった（連載は 5 本のままとしたので、T-34 の判定は行わない）
-- [ ] T-18 Firestore エミュレータを、開発機で起動する（U-13）
+- [x] T-18 Firestore エミュレータを、開発機で起動する（U-13）
   - 完了条件：U-13 の結果を design.md に書く。起動できなければ、SQLite で代替する旨を書く
+  - 結果（2026-12-04）：Docker のエミュレータで起動できた。予測（`predictions/firestore.yaml`、コミット `96c4eb7`）7 件は、すべて一致した。セッションは再起動後も残り、続きも引き継がれた。記憶は、日本語では何も見つからない。`FirestoreMemoryService` はキーワードを `[A-Za-z]+` で抜き出し、英字がない文は保存しない（実装を後で読んで確認）。このため、M-3、M-4 の「見つからない」は、分離を確かめたことにならない。後付けの英語の対照では、同じ user で見つかり、別 user、別エージェントでは見つからず、再起動後も見つかった。実行：`FIRESTORE_EMULATOR_HOST=localhost:8686 uv run python -m experiments.firestore_ops run`
 - [ ] T-20 マネージドの Sessions と Memory Bank で、再起動の前後の状態を確かめる（CLD-05、T-13 の残り）
   - 完了条件：表を埋める。無料枠の消費量と請求額を記録する
+  - 状況（2026-12-04）：測定は終わり、クラウドのリソースは削除した。残りは、無料枠の消費量と請求額の記録
+  - セッション：予測（`predictions/cloud_state.yaml`、コミット `ca5560a`）の C-1〜C-4 は一致した。約 15 分の無通信でインスタンスが停止し、再起動の後も、再デプロイの後も、同じ `session_id` の履歴が残った。別の `user_id` からの参照は `FAILED_PRECONDITION` になった。コードは `3acc4e5`
+  - 記憶：C-5 は外れた。言い換えで検索すると、領収書の記憶は 3 位（上位 3 件が同じ距離）だった
+  - 追加の測定：予測（`predictions/embedding.yaml`、コミット `96c4eb7`）の E-1〜E-4 は一致した。既定の `text-embedding-005` では、日本語の記憶 4 件の距離が、どの質問でも同じ値になった。`text-multilingual-embedding-002` では、関連する 4 つの質問すべてで、対応する記憶が 1 位になった。作り直しても同じ値だった。実行は `embedding_compare.py`
+  - 範囲：記憶は各条件 4 件。検索は `top_k=10` で、全件が返る。距離のしきい値は調べていない
 - [ ] T-30 記事 1：土台のデプロイと、状態の置き場所（T-12、T-13、T-19、T-20）
   - 完了条件：下書きがブランチにある。結論を冒頭に置き、予想と結果を分けて書く。費用の表がある
   - 下書き（2026-12-03）：`zenn-content` の `articles/gcp-multi-agent-01-base-and-state.md`（main、`published: false`）。ローカルの結果（T-12、T-13）だけを書き、クラウド（T-19、T-20）、Firestore（T-18）は「未確認の項目」にしてある。クラウドの確認が終わったら、表を足す。結論の冒頭への配置と、費用の表は、そのとき書く

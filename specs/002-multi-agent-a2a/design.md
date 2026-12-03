@@ -198,7 +198,7 @@ REQ-STA-01 は、同じシナリオを保存先ごとに実行する。操作は
 
 | フォルダ | 記事 | 作るもの |
 | --- | --- | --- |
-| `articles/01-base-and-state/infra/` | 1 | エージェント 1 つのデプロイ、マネージドの Sessions / Memory Bank |
+| `articles/01-base-and-state/infra/` | 1 | コードを持たない Agent Engine 2 つ（Memory Bank の埋め込みモデルの比較）。エージェントのデプロイは 001 の CLI で行う |
 | `articles/02-split-unit/infra/` | 2、3 | 三つのデプロイ。必要なときだけ一時リソース（8 章） |
 | `articles/04-permissions-tracing/infra/` | 4 | エージェント単位のサービスアカウント、トレース、（使えれば）Agent Gateway |
 
@@ -247,7 +247,7 @@ REQ-STA-01 は、同じシナリオを保存先ごとに実行する。操作は
 | U-10 | Agent Gateway が、このプロジェクトで使えるか | 使えない場合は、記事に載せない | コンソールと公式ドキュメントで確認する | 未 |
 | U-11 | 個人の Google アカウントで、GE App を作成して登録できるか | 作れない場合は、GE App の確認を終える | 無料トライアルの開始画面で確認する | 未 |
 | U-12 | スタブモデルの結果と、実モデルの結果が、同じ分類になるか | 異なる場合は、その項目を実モデルで確認する | 同じシナリオを両方で実行する | 未 |
-| U-13 | Firestore エミュレータが、開発機で起動できるか | 起動できない場合は、SQLite で代替する | `gcloud emulators firestore start` を実行する | 未 |
+| U-13 | Firestore エミュレータが、開発機で起動できるか | 起動できない場合は、SQLite で代替する | `gcloud emulators firestore start` を実行する | 起動できた（2026-12-04、Docker の `google-cloud-cli:emulators`） |
 
 | U-14〜U-20 | RAG と取り込みの未検証事項。内容と確認方法は 15.9 | | | 未 |
 
