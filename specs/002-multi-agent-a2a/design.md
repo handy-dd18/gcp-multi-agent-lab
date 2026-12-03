@@ -312,6 +312,7 @@ RAG を足すと、回答の誤りが「モデルの誤り」だけでなく、�
 
 | `RETRIEVER_BACKEND` | 実装 | 費用 | 用途 |
 | --- | --- | --- | --- |
+| `legacy` | 従来の `policies.json` の検索（キーワードの一致）。既定 | なし | 記事 1〜4 の結果を再現する。RAG の実験では使わない |
 | `local` | 文字の二連（バイグラム）による、決定的な検索。外部の呼び出しなし | なし | ローカル確認。日本語でも空白区切りに頼らない |
 | `vertex_search` | Vertex AI Search のデータストア。ADK の `VertexAiSearchTool` または `discoveryengine` の検索 API | 15.8 | クラウド確認 |
 | `rag_engine` | Vertex AI RAG Engine のコーパス。ADK の `VertexAiRagRetrieval` または `vertexai.rag` の検索 | 15.8 | クラウド確認 |
