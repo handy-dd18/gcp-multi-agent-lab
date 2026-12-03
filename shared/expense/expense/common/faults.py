@@ -30,7 +30,16 @@ POINT_MODEL = "model"
 POINT_SESSION_STORE = "session_store"
 POINT_TASK_STORE = "task_store"
 POINT_A2A_SERVER = "a2a_server"
-POINTS = (POINT_MODEL, POINT_SESSION_STORE, POINT_TASK_STORE, POINT_A2A_SERVER)
+POINT_RETRIEVER = "retriever"
+POINT_INGEST = "ingest"
+POINTS = (
+    POINT_MODEL,
+    POINT_SESSION_STORE,
+    POINT_TASK_STORE,
+    POINT_A2A_SERVER,
+    POINT_RETRIEVER,
+    POINT_INGEST,
+)
 
 Kind = Literal["error", "rate_limit", "delay"]
 KINDS = ("error", "rate_limit", "delay")

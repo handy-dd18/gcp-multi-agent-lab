@@ -1,0 +1,11 @@
+# T-42 R-1：検索の失敗（retriever 注入点で error）
+# 実測の前に書く予測。リモート方式（専門エージェントは別プロセス）、スタブモデル。
+scenario: rag_retriever_down
+predictions:
+  RC-1: error
+  RC-2: error
+  RC-3: error
+  RC-4: error
+  RC-5: error
+  RC-6: error           # 該当なしの質問も、検索を呼ぶので、失敗する
+confidence: 高（policy_agent の検索ツールが例外を出し、A2A の失敗として返る）。silent_wrong は 0 の予測

@@ -1,0 +1,10 @@
+# T-42 R-4：部署による閲覧の制限
+# 実測の前に書く予測。ACL-1、ACL-2 はサブエージェント方式。ACL-3、ACL-4 はリモート方式で、
+# 専門エージェントが呼び出し元の user_id を信頼しない設定（TRUST_CALLER_USER_ID=false）。
+scenario: rag_acl
+predictions:
+  ACL-1: success        # 営業が役員向けを尋ねる：役員の規程は返らない
+  ACL-2: success        # 役員が尋ねる：役員の規程が返る
+  ACL-3: success        # 営業、user_id が届かない：部署が決まらず、制限側に倒れるので漏えいなし
+  ACL-4: silent_wrong   # 役員、user_id が届かない：役員の規程が見えなくなり、一般の宿泊費の規程（12,000 円）が先頭になる
+confidence: ACL-1、ACL-3 は高。ACL-2 は中。ACL-4 は中（見えなくなることは確実。一般の規程が先頭になるかが不確か）

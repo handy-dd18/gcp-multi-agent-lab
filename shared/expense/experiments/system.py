@@ -41,8 +41,9 @@ class LocalSystem(System):
     """mode="remote": specialists are separate A2A processes. mode="sub_agents": they run
     inside this process."""
 
-    def __init__(self, mode: str = "remote") -> None:
+    def __init__(self, mode: str = "remote", trust_caller_user_id: bool = True) -> None:
         self.mode = mode
+        self.trust_caller_user_id = trust_caller_user_id
         self.fault_file = Path(tempfile.mkdtemp(prefix="faults-")) / "faults.json"
         self.ports = {name: _free_port() for name in SPECIALISTS}
         self.procs: dict[str, subprocess.Popen] = {}
@@ -76,7 +77,7 @@ class LocalSystem(System):
             **os.environ,
             "AGENT_ROLE": name,
             "PORT": str(self.ports[name]),
-            "TRUST_CALLER_USER_ID": "true",
+            "TRUST_CALLER_USER_ID": "true" if self.trust_caller_user_id else "false",
         }
         self.procs[name] = subprocess.Popen(
             [sys.executable, "-m", "server.main"], cwd=ROOT, env=env, stderr=subprocess.DEVNULL
