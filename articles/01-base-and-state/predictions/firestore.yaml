@@ -1,0 +1,33 @@
+# T-18、T-12、T-13：Firestore（エミュレータ）。FirestoreSessionService と FirestoreMemoryService で測る。
+# 実測の前に書く予測。Firestore 版の実装は読まずに書いた。
+# 再起動と記憶の操作の内容は、restart.yaml、memory_ops.yaml と同じ。
+scenario: firestore
+items:
+  F-1:
+    question: SESSION_BACKEND=firestore のとき、再起動後にセッションのイベントが残るか
+    prediction: kept
+    confidence: 高
+  F-2:
+    question: 再起動の後、同じ context_id で続きを送ると、履歴が引き継がれるか
+    prediction: history_continues
+    confidence: 中
+  M-1:
+    question: 会話の中の言葉（「領収書の宛名」）で検索すると、その会話が見つかるか
+    prediction: not_found
+    confidence: 中   # インメモリと同じく、日本語を語に区切れないと推測している
+  M-2:
+    question: 共通の言葉がない言い換え（「レシートの名義はどうしていたか」）で検索しても、見つかるか
+    prediction: not_found
+    confidence: 高
+  M-3:
+    question: 別の user_id で、同じ言葉で検索すると、見つかるか
+    prediction: not_found
+    confidence: 高
+  M-4:
+    question: 別のエージェント（別の app_name）から、同じ user_id と同じ言葉で検索すると、見つかるか
+    prediction: not_found
+    confidence: 中
+  M-5:
+    question: サービスを作り直したあと（再起動）、同じ言葉で検索すると、見つかるか
+    prediction: not_found   # 記憶は残ると推測するが、M-1 が見つからないので同じ結果になる
+    confidence: 中

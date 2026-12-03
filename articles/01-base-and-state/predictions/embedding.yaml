@@ -1,0 +1,22 @@
+# T-20：Memory Bank の検索と埋め込みモデル。C-5 の結果（日本語の記憶の距離が同じ値になった）を見た後の追加測定。
+# 実測の前に書く予測。
+# 条件：コードのない Agent Engine を 2 つ作り（既定の埋め込みモデル、text-multilingual-embedding-002）、
+# 同じ 4 文を memories.create で直接登録する（記憶の生成は通さない）。同じ質問で検索する。
+scenario: embedding
+items:
+  E-1:
+    question: 既定のモデルでは、日本語の 4 件の距離が、質問を変えても区別されないままか
+    prediction: indistinct
+    confidence: 高   # C-5 の観測の再現
+  E-2:
+    question: 多言語モデルでは、言い換え（「レシートの名義はどうしていたか」）で領収書の記憶が 1 位になるか
+    prediction: rank_1
+    confidence: 中
+  E-3:
+    question: 多言語モデルでは、4 件の距離がすべて異なる値になるか
+    prediction: distinct
+    confidence: 高
+  E-4:
+    question: 多言語モデルでは、「通勤の方法」「昼食の好み」「会議室の予約」で、それぞれ対応する記憶が 1 位になるか
+    prediction: all_rank_1
+    confidence: 中
