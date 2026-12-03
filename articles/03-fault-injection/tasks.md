@@ -12,4 +12,4 @@
   - 完了条件：不一致の項目の一覧がある。実モデルでの実行は `MAX_CALLS` の範囲内で行う
 - [ ] T-32 記事 3：障害注入の予測と実測（T-15、T-17）
   - 完了条件：同上。予測のコミットが、実測より前であることを履歴で示す
-  - 下書き（2026-12-03）：ブランチ `article/gcp-multi-agent-03-fault-injection`。T-15 のローカルの結果だけを書いてある。`auth_denied`（T-22）と実モデル（T-17）は未確認。全件一致の扱いは、方針が決まったら書き直す
+  - 下書き（2026-12-03）：`zenn-content` の `articles/gcp-multi-agent-03-fault-injection.md`（main、`published: false`）。T-15 のローカルの結果だけを書いてある。`auth_denied`（T-22）と実モデル（T-17）は未確認。全件一致の扱いは、方針が決まったら書き直す
