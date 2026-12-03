@@ -32,7 +32,9 @@ from .usecases import UseCase
 
 Q_LODGING = "宿泊費の上限を教えて"
 Q_RECEIPT = "領収書の提出は何円からですか"
-Q_DEADLINE = "申請の期限はいつまで"
+Q_DEADLINE = (
+    "期限を過ぎたらどうなりますか"  # 「申請」を含めない（スタブが status_agent に回すため）
+)
 Q_ENTERTAIN = "社外の取引先との会食の上限は？"
 FLAKY_SEED = 10  # the first change passes and the second fails (checked in tests)
 
@@ -219,8 +221,6 @@ async def run_change_scenario(scenario: ChangeScenario) -> ChangeResult:
     source, index = work / "src", work / "index.json"
     shutil.copytree(DEFAULT_DOCS_DIR, source)
     os.environ.update(RETRIEVER_BACKEND="local", RAG_INDEX_FILE=str(index), MODEL_BACKEND="stub")
-    fault_file = work / "faults.json"
-    os.environ[faults.FAULT_FILE_ENV] = str(fault_file)
     ingest.apply(source, index)
     with LocalSystem("sub_agents") as system:
         for q in scenario.questions:
@@ -233,14 +233,14 @@ async def run_change_scenario(scenario: ChangeScenario) -> ChangeResult:
         begin = time.monotonic()
         if scenario.mode == "flaky":
             faults.activate(
-                fault_file, [faults.Fault(faults.POINT_INGEST, "error", probability=0.5)]
+                system.fault_file, [faults.Fault(faults.POINT_INGEST, "error", probability=0.5)]
             )
             try:
                 ingest.apply(source, index, rng=random.Random(FLAKY_SEED))
             except faults.InjectedFault:
                 result.applied.append("（途中で失敗）")
             finally:
-                faults.clear(fault_file)
+                faults.clear(system.fault_file)
             for q in scenario.questions:
                 await _observe(system, result, "partial", q, q.after)
             begin = time.monotonic()
