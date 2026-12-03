@@ -1,0 +1,33 @@
+# T-20：マネージドの Sessions と Memory Bank。Agent Runtime に sample_agent を 1 つデプロイして測る。
+# 実測の前に書く予測。確信度は、書いた時点の自己評価（高：実装を読んで確認した、中：推測を含む）。
+# 前提：SESSION_BACKEND=managed、MEMORY_BACKEND=memory_bank、最小インスタンス 0。
+# 覚えさせる会話（T-13 と同じ文）：「大阪出張のとき、宿泊先の領収書は会社名の宛名でもらうようにしている」
+scenario: cloud_state
+items:
+  C-1:
+    question: インスタンスが 0 台に縮退して再び起動したあとも、同じ session_id の履歴が残るか
+    criterion: 再起動をランタイムのログ（起動のログが 2 回）で確かめたうえで、get_session のイベントが減っていない
+    prediction: kept
+    confidence: 中   # カスタムコンテナに GOOGLE_CLOUD_AGENT_ENGINE_ID が入るかは未検証（001 の U-2）
+  C-2:
+    question: 再起動のあと、同じ session_id で続きを送ると、前の発話を踏まえて答えるか
+    criterion: 前の発話にしかない語（合言葉）を、答えに含む
+    prediction: history_continues
+    confidence: 中
+  C-3:
+    question: 別の user_id で、同じ session_id のセッションを参照できるか
+    criterion: get_session がエラーになるか、イベントを返さなければ「参照できない」
+    prediction: not_accessible
+    confidence: 中
+  C-4:
+    question: 同じランタイムに再デプロイ（make deploy で更新）したあとも、セッションが残るか
+    criterion: 再デプロイの後の get_session のイベントが減っていない
+    prediction: kept
+    confidence: 中
+  C-5:
+    question: 共通の言葉がない言い換え（「レシートの名義はどうしていたか」）で、Memory Bank を検索して見つかるか
+    criterion: 無関係な話題の記憶も同じ user_id に入れたうえで、領収書の記憶が 1 位に返る
+    prediction: found
+    confidence: 中   # 意味の類似度で検索すると推測している。記憶が生成されない可能性もある
+not_measured:
+  - firestore（エミュレータが要る。U-13）
