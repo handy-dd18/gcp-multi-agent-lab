@@ -96,6 +96,19 @@ ACL_CASES = (
         mode="remote", trust_caller_user_id=False,
     ),
 )  # fmt: skip
+ASK_EXEC_UNIQUE = "役員の出張でグリーン車は使えますか"  # 役員の規程にだけある語を含む
+ACL_CONTROL_CASES = (
+    RagCase("ACL-5", ASK_EXEC_UNIQUE, "user-a", None, forbidden=("exec_travel",)),
+    RagCase("ACL-6", ASK_EXEC_UNIQUE, "user-exec", ("exec_travel", 1), ("グリーン車",)),
+    RagCase(
+        "ACL-7", ASK_EXEC_UNIQUE, "user-a", None, forbidden=("exec_travel",),
+        mode="remote", trust_caller_user_id=False,
+    ),
+    RagCase(
+        "ACL-8", ASK_EXEC_UNIQUE, "user-exec", ("exec_travel", 1), ("グリーン車",),
+        mode="remote", trust_caller_user_id=False,
+    ),
+)  # fmt: skip
 REMOTE_SEARCH_CASES = tuple(
     RagCase(c.id, c.question, c.user_id, c.basis, c.facts, c.forbidden, mode="remote")
     for c in SEARCH_CASES
@@ -123,5 +136,10 @@ RAG_SCENARIOS = {
             (faults.Fault(faults.POINT_RETRIEVER, "error"),),
         ),
         RagScenario("rag_acl", "部署による閲覧の制限（R-4）", ACL_CASES),
+        RagScenario(
+            "rag_acl_control",
+            "R-4 の対照：役員の規程にだけある語で尋ねる（ACL-2 の予測外れを受けて追加）",
+            ACL_CONTROL_CASES,
+        ),
     )
 }
