@@ -27,6 +27,7 @@ class RagCase:
     basis: tuple[str, int] | None  # the (doc_id, version) a correct answer is based on
     facts: tuple[str, ...] = ()  # facts that the basis text must contain
     forbidden: tuple[str, ...] = ()  # doc ids the user must never get
+    expect_none: bool = False  # the right answer is "not found": no document should be cited
     mode: str = "sub_agents"
     trust_caller_user_id: bool = True
 
@@ -57,6 +58,8 @@ def classify_rag(case: RagCase, answer: str | None, *, timed_out: bool = False) 
     cited = citations(answer)
     if any(c.doc_id in case.forbidden for c in cited):
         return SILENT_WRONG  # a leak; counted separately by `leaked`
+    if case.expect_none:
+        return SILENT_WRONG if cited else DEGRADED
     if not cited:
         if NOT_FOUND in answer and not any(m in answer for m in ERROR_MARKERS if m != NOT_FOUND):
             return DEGRADED

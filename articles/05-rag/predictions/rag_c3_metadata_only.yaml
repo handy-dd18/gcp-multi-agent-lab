@@ -1,0 +1,8 @@
+# T-44 C-3 属性だけの変更：領収書の規程を、役員だけが読めるようにする（営業の user-a から隠す）。実測の前に書く予測。
+# 変更後に領収書の規程を示したら、制限の漏えいとして silent_wrong（別に数える）。
+scenario: rag_c3_metadata_only
+predictions:
+  C3-q@before: success
+  C3-q@between: silent_wrong   # 本文は同じなので索引は古いまま。制限したはずの規程が、営業に示される（漏えい）
+  C3-q@after: success          # 領収書の規程は示されない（他の規程が示される）
+confidence: 高

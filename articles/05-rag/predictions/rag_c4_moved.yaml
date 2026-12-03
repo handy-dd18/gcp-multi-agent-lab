@@ -1,0 +1,7 @@
+# T-44 C-4 移動：領収書の規程を、別のフォルダへ移す（本文と属性は同じ）。実測の前に書く予測。
+scenario: rag_c4_moved
+predictions:
+  C4-q@before: success
+  C4-q@between: success        # 内容は変わらないので、答えは変わらない
+  C4-q@after: success
+confidence: 高（重複して登録されないことは、テストで確認済み）

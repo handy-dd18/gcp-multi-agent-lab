@@ -1,0 +1,8 @@
+# T-44 C-5 変更なしの再取り込み：続けて二回反映する。実測の前に書く予測。
+# 2 回目の反映でファイルが変わらないこと（冪等）は、report の行で見る。
+scenario: rag_c5_unchanged
+predictions:
+  C5-q@before: success
+  C5-q@between: success
+  C5-q@after: success
+confidence: 高

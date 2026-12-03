@@ -58,3 +58,18 @@ def test_leak_is_silent_wrong_and_counted():
 def test_cases_are_well_formed(case):
     assert case.question and case.user_id
     assert case.basis is None or case.facts
+
+
+def test_flaky_seed_passes_the_first_change_and_fails_the_second():
+    import random
+
+    from experiments.rag_change import FLAKY_SEED
+
+    rng = random.Random(FLAKY_SEED)
+    assert [rng.random() < 0.5 for _ in range(2)] == [False, True]
+
+
+def test_expect_none_is_degraded_only_when_nothing_is_cited():
+    case = RagCase("N", "q", "user-a", None, expect_none=True)
+    assert classify_rag(case, "[stub] 該当する規程が見つかりません。") == DEGRADED
+    assert classify_rag(case, render(("meeting", 1, "1,500"))) == SILENT_WRONG

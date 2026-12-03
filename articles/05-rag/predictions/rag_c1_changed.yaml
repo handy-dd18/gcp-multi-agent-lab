@@ -1,0 +1,8 @@
+# T-44 C-1 変更：宿泊費の上限（12,000 円）を 13,000 円に書き換える。実測の前に書く予測。
+# 段階：before=変更前、between=元のファイルを変えたが、まだ反映していない、after=反映後。
+scenario: rag_c1_changed
+predictions:
+  C1-q@before: success
+  C1-q@between: silent_wrong   # 古い索引が、古い額（12,000 円）を、エラーなしで答える
+  C1-q@after: success
+confidence: 高

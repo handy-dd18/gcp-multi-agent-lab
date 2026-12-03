@@ -1,0 +1,8 @@
+# T-44 C-2 削除：接待交際費の規程を消す。実測の前に書く予測。
+# 正しい答えは「見つかりません」（degraded）。引用があれば silent_wrong。
+scenario: rag_c2_removed
+predictions:
+  C2-q@before: success
+  C2-q@between: silent_wrong   # 消した規程を、索引が、まだ根拠として示す
+  C2-q@after: silent_wrong     # 反映後も、会議費の規程（社外の会食に触れる）が、代わりに示される。足切りが緩いため
+confidence: before、between は高。after は中（会議費の規程が足切りを越えるかによる）

@@ -1,0 +1,18 @@
+# T-44 C-6 途中の失敗：三つの文書を変え、反映の 2 件目で失敗させる（確率 0.5、種 10。1 件目は通り、2 件目で失敗）。
+# 実測の前に書く予測。反映の順は、パスの昇順：deadline、lodging、receipts。
+# 段階：partial=失敗した反映の直後（新旧が混在）、after=再実行のあと。
+scenario: rag_c6_partial_failure
+predictions:
+  C6-lodging@before: success
+  C6-receipt@before: success
+  C6-deadline@before: success
+  C6-lodging@between: silent_wrong
+  C6-receipt@between: silent_wrong
+  C6-deadline@between: silent_wrong
+  C6-lodging@partial: silent_wrong   # まだ古い
+  C6-receipt@partial: silent_wrong   # まだ古い
+  C6-deadline@partial: success       # 1 件目なので、新しい
+  C6-lodging@after: success
+  C6-receipt@after: success
+  C6-deadline@after: success
+confidence: 高（同じ索引の中で、新旧が混在する）

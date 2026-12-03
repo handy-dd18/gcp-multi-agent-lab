@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import tempfile
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
@@ -155,6 +156,7 @@ def apply(
     *,
     changes: list[Change] | None = None,
     now: datetime | None = None,
+    rng: random.Random | None = None,
 ) -> list[Change]:
     """Apply the changes (the plan, if not given). Returns the changes that were applied.
 
@@ -169,7 +171,7 @@ def apply(
     for change in changes:
         if change.kind == UNCHANGED:
             continue
-        faults.inject(faults.POINT_INGEST)
+        faults.inject(faults.POINT_INGEST, rng=rng)
         if change.kind == REMOVED:
             _drop(state, change.path)
         elif change.kind == MOVED:
