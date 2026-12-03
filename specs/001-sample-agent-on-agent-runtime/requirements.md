@@ -52,6 +52,7 @@ GEAP 上でエージェントを検証するため、ADK で実装したエー�
 - REQ-EXT-02：システムは、GE App から Agent Runtime 上の ADK エージェントとして登録できるクラスメソッド（`stream_query`、`async_stream_query`、セッション系）を公開しなければならない。
 - REQ-EXT-03：システムは、`agents/` 配下にエージェントを追加しても、既存エージェントと共有インフラを変更せずに済む構成でなければならない。
 - REQ-EXT-04：システムは、セッションの保存先を環境変数で in-memory とマネージドセッションの間で切り替えられなければならない。
+- REQ-EXT-05：環境変数 `MEMORY_BACKEND=memory_bank` を指定したとき、システムは利用者の発言で Memory Bank を検索し、結果をモデルに渡さなければならない。記憶の生成は、クライアントが `async_add_session_to_memory` を呼んだときに限る。
 
 ### 品質（QA）
 

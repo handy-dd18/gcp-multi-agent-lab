@@ -59,6 +59,7 @@ flowchart LR
 | `MODEL` | `gemini-3.5-flash-lite` | モデル ID |
 | `MODEL_LOCATION` | `global` | Gemini のエンドポイント |
 | `SESSION_BACKEND` | `memory` | `memory` または `managed`（4 章） |
+| `MEMORY_BACKEND` | `none` | `none` または `memory_bank`（4 章） |
 | `MCP_SERVERS_JSON` | 空 | MCP サーバー定義の JSON 配列。Agent Runtime では Secret Manager から注入する |
 | `LOG_LEVEL` | `INFO` | サーバーのログレベル |
 
@@ -121,6 +122,10 @@ Agent Runtime のコンテナ契約に合わせ、次のルートを実装する
 
 検証の初期段階では、単発の問い合わせとツール呼び出しの確認が中心になるので `memory` を既定にした。複数ターンの会話を検証するとき、または GE App と連携するときは `managed` に切り替える。
 
+`MEMORY_BACKEND=memory_bank`（REQ-EXT-05）は、エージェントに ADK の `PreloadMemoryTool` を加える。このツールは、モデルを呼ぶ前に、利用者の発言で記憶を検索する。`SESSION_BACKEND=managed` が前提で、組み合わせが違えば起動時に `ConfigError` で止める。記憶の生成はモデルのトークンを使うので（[ADR-0007](../../docs/adr/0007-managed-sessions-for-lab.md)）、ターンごとの自動生成はせず、クライアントが `async_add_session_to_memory` を呼んだときだけ行う。
+
+`AdkApp` は条件を満たさないと黙って in-memory に切り替わるので、サーバーは起動時に、使っている Session と Memory のサービスのクラス名をログに出す。
+
 ## 5. デプロイ（`deploy/`）
 
 ### 5.1 方式
@@ -171,7 +176,7 @@ sequenceDiagram
 | `IMAGE_URI` | 空 | `container_spec.image_uri`（image 方式のみ） |
 | `ENV_NAME` | `dev` | `labels.env` |
 
-エージェント用の変数（`AGENT_NAME`、`MODEL`、`MODEL_LOCATION`、`SESSION_BACKEND`、`LOG_LEVEL`）は、値があれば `env_vars` に転送する。`GOOGLE_GENAI_USE_VERTEXAI=TRUE` は常に付ける。予約変数（`GOOGLE_CLOUD_PROJECT`、`GOOGLE_CLOUD_LOCATION`、`PORT`、`K_*`、`GOOGLE_APPLICATION_CREDENTIALS`、`GOOGLE_CLOUD_AGENT_ENGINE*`）が転送対象に入った場合は中止する（REQ-DEP-07）。
+エージェント用の変数（`AGENT_NAME`、`MODEL`、`MODEL_LOCATION`、`SESSION_BACKEND`、`MEMORY_BACKEND`、`LOG_LEVEL`）は、値があれば `env_vars` に転送する。`GOOGLE_GENAI_USE_VERTEXAI=TRUE` は常に付ける。予約変数（`GOOGLE_CLOUD_PROJECT`、`GOOGLE_CLOUD_LOCATION`、`PORT`、`K_*`、`GOOGLE_APPLICATION_CREDENTIALS`、`GOOGLE_CLOUD_AGENT_ENGINE*`）が転送対象に入った場合は中止する（REQ-DEP-07）。
 
 `keep_alive_probe` は設定しない。設定すると CPU スロットリングが無効になり、リクエストのない時間も割り当て CPU とメモリが課金される。
 
@@ -250,4 +255,5 @@ GE App に Agent Runtime 上の ADK エージェントを登録すると、GE Ap
 | EXT-02 | 3.1、7.2 | `tests/test_server.py::test_contract_methods_exist_on_adk_app` |
 | EXT-03 | structure.md | ディレクトリ構成 |
 | EXT-04 | 4 章 | `tests/test_config.py` |
+| EXT-05 | 4 章 | `tests/test_agent.py`、`tests/test_config.py` |
 | QA-01, 02 | — | `make check` |

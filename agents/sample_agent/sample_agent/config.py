@@ -16,6 +16,7 @@ DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_MODEL_LOCATION = "global"
 DEFAULT_AGENT_NAME = "sample_agent"
 SESSION_BACKENDS = ("memory", "managed")
+MEMORY_BACKENDS = ("none", "memory_bank")
 
 
 class ConfigError(ValueError):
@@ -70,6 +71,7 @@ class AgentSettings:
     model: str = DEFAULT_MODEL
     model_location: str = DEFAULT_MODEL_LOCATION
     session_backend: str = "memory"
+    memory_backend: str = "none"
     mcp_servers: tuple[McpServerConfig, ...] = ()
 
     @classmethod
@@ -82,11 +84,20 @@ class AgentSettings:
                 f"SESSION_BACKEND must be one of {SESSION_BACKENDS}, got '{session_backend}'"
             )
 
+        memory_backend = env.get("MEMORY_BACKEND", "none").strip().lower()
+        if memory_backend not in MEMORY_BACKENDS:
+            raise ConfigError(
+                f"MEMORY_BACKEND must be one of {MEMORY_BACKENDS}, got '{memory_backend}'"
+            )
+        if memory_backend == "memory_bank" and session_backend != "managed":
+            raise ConfigError("MEMORY_BACKEND=memory_bank requires SESSION_BACKEND=managed")
+
         return cls(
             agent_name=env.get("AGENT_NAME", DEFAULT_AGENT_NAME),
             model=env.get("MODEL", DEFAULT_MODEL),
             model_location=env.get("MODEL_LOCATION", DEFAULT_MODEL_LOCATION),
             session_backend=session_backend,
+            memory_backend=memory_backend,
             mcp_servers=_parse_mcp_servers(env.get("MCP_SERVERS_JSON", "")),
         )
 

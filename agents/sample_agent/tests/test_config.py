@@ -44,3 +44,18 @@ def test_invalid_mcp_servers(raw):
 def test_invalid_session_backend():
     with pytest.raises(ConfigError):
         AgentSettings.from_env({"SESSION_BACKEND": "redis"})
+
+
+def test_memory_backend():
+    assert AgentSettings.from_env({}).memory_backend == "none"
+    s = AgentSettings.from_env({"SESSION_BACKEND": "managed", "MEMORY_BACKEND": "memory_bank"})
+    assert s.memory_backend == "memory_bank"
+
+
+@pytest.mark.parametrize(
+    "env",
+    [{"MEMORY_BACKEND": "redis"}, {"MEMORY_BACKEND": "memory_bank"}],
+)
+def test_invalid_memory_backend(env):
+    with pytest.raises(ConfigError):
+        AgentSettings.from_env(env)

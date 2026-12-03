@@ -1,4 +1,5 @@
 from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
+from google.adk.tools.preload_memory_tool import PreloadMemoryTool
 
 from sample_agent.agent import build_agent, root_agent
 from sample_agent.config import AgentSettings, McpServerConfig
@@ -23,3 +24,11 @@ def test_mcp_toolset_added_when_configured():
     agent = build_agent(settings)
     assert any(isinstance(t, McpToolset) for t in agent.tools)
     assert get_current_time in agent.tools
+
+
+def test_memory_tool_added_only_for_memory_bank():
+    def has_memory_tool(settings):
+        return any(isinstance(t, PreloadMemoryTool) for t in build_agent(settings).tools)
+
+    assert not has_memory_tool(AgentSettings())
+    assert has_memory_tool(AgentSettings(session_backend="managed", memory_backend="memory_bank"))

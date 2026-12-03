@@ -44,6 +44,10 @@ def create_app(adk_app_factory: Callable[[], Any] = _default_factory) -> FastAPI
         if hasattr(adk_app, "set_up"):
             adk_app.set_up()
         app.state.adk_app = adk_app
+        # AdkApp silently falls back to in-memory services, so record what is in use.
+        services = getattr(adk_app, "_tmpl_attrs", {})
+        for key in ("session_service", "memory_service"):
+            logger.info("%s: %s", key, type(services.get(key)).__name__)
         logger.info("ADK app is ready")
         yield
 

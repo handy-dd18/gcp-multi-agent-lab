@@ -20,6 +20,8 @@
   - 完了条件：`terraform validate` が成功する
 - [x] T-08 Makefile と README を整える（SEC-01, QA-02）
   - 完了条件：`make check` が成功する
+- [x] T-19 `MEMORY_BACKEND=memory_bank` で記憶を検索できるようにする（EXT-05）
+  - 完了条件：`make check` が成功する
 
 ## デプロイ前の準備（手作業）
 

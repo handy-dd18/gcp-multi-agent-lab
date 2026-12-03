@@ -22,7 +22,14 @@ RESERVED_ENV_VARS = frozenset(
 RESERVED_ENV_PREFIX = "GOOGLE_CLOUD_AGENT_ENGINE"
 
 # Env vars forwarded from the deploy environment to the runtime container.
-FORWARDED_ENV_VARS = ("AGENT_NAME", "MODEL", "MODEL_LOCATION", "SESSION_BACKEND", "LOG_LEVEL")
+FORWARDED_ENV_VARS = (
+    "AGENT_NAME",
+    "MODEL",
+    "MODEL_LOCATION",
+    "SESSION_BACKEND",
+    "MEMORY_BACKEND",
+    "LOG_LEVEL",
+)
 
 CPU_CHOICES = ("1", "2", "4", "6", "8")
 
