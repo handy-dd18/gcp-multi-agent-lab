@@ -2,7 +2,8 @@
 
 Run from agents/sample_agent:
     uv run python ../../articles/01-base-and-state/cloud_state.py <step>
-steps: seed -> memory -> search -> after-restart (C-1..C-3) -> after-redeploy (C-4)
+steps: seed -> memory -> search -> memories-before -> after-restart (C-1..C-3)
+       -> memories-after-restart (P-7, P-9) -> after-redeploy (C-4) -> memories-after-redeploy (P-8)
 Results are written to articles/01-base-and-state/results/ (not committed).
 """
 
@@ -109,6 +110,17 @@ def search(client, name: str, agent, record: dict) -> None:
         }
 
 
+def memories(client, name: str, agent, record: dict, label: str) -> None:
+    """List the stored memories, then ask about one of them in a new session (T-21)."""
+    scope = {"app_name": name.split("/")[-1], "user_id": MEMORY_USER}
+    listed = client.memory_banks.memories.retrieve(name=name, scope=scope)
+    entry = {"at": now(), "facts": sorted(r.memory.fact for r in listed)}
+    session = agent.create_session(user_id=MEMORY_USER)
+    entry["question"] = PARAPHRASE
+    entry["answer"] = ask(agent, MEMORY_USER, session["id"], PARAPHRASE)
+    record[f"memories_{label}"] = entry
+
+
 def after_restart(agent, record: dict) -> None:
     sid = record["session_id"]
     record["after_restart"] = {"at": now(), **read_session(agent, USER, sid)}
@@ -138,6 +150,9 @@ def main(step: str) -> None:
             after_restart(agent, record)
         elif step == "after-redeploy":
             after_redeploy(agent, record)
+        elif step.startswith("memories-"):
+            label = step.removeprefix("memories-").replace("-", "_")
+            memories(client, name, agent, record, label)
         else:
             raise SystemExit(f"unknown step: {step}")
     finally:

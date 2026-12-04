@@ -1,0 +1,45 @@
+# T-21：「再起動しても残るのか」に答えるための追加の測定。実測の前に書く予測。
+# T-13 と T-18 は記憶のサービスを作り直しただけで、T-20 は記憶を再起動の後に調べていなかった。
+# 確信度は、書いた時点の自己評価（高：実装を読んで確認した、中：推測を含む）。
+# 記憶の文は T-13 と同じ英語と日本語の 2 つ。ローカルは、書くプロセスと読むプロセスを分ける。
+scenario: persistence
+items:
+  P-1:
+    question: InMemoryMemoryService の記憶は、プロセスを終了して起動し直したあとも検索できるか（英語）
+    prediction: lost
+    confidence: 高
+  P-2:
+    question: Firestore（エミュレータ）の記憶は、別のプロセスから検索できるか（英語）
+    prediction: kept
+    confidence: 高
+  P-3:
+    question: 実環境の Firestore で、A2A サーバーの再起動後もセッションの履歴が残るか
+    prediction: kept
+    confidence: 高
+  P-4:
+    question: 実環境の Firestore で、再起動後に同じ context_id で続きを送るとどうなるか
+    prediction: history_continues
+    confidence: 高
+  P-5:
+    question: 実環境の Firestore の記憶は、別のプロセスから検索できるか（英語）
+    prediction: kept
+    confidence: 中   # 検索の条件に複合インデックスが要る可能性がある
+  P-6:
+    question: 実環境の Firestore に、日本語だけの文の記憶は保存されるか
+    prediction: not_stored
+    confidence: 高
+  P-7:
+    question: Memory Bank の記憶は、インスタンスが停止して起動し直したあとも残るか
+    criterion: scope を指定した一覧の取得で、停止前と同じ事実が返る
+    prediction: kept
+    confidence: 中
+  P-8:
+    question: Memory Bank の記憶は、同じランタイムへの再デプロイのあとも残るか
+    criterion: scope を指定した一覧の取得で、再デプロイ前と同じ事実が返る
+    prediction: kept
+    confidence: 中
+  P-9:
+    question: 再起動のあと、新しいセッションで「レシートの名義はどうしていたか」と聞くと、記憶を踏まえて答えるか
+    criterion: 答えに「会社名」を含む
+    prediction: found
+    confidence: 中   # 記憶が 4 件なら全件が返るので、順位がつかなくてもモデルに渡ると推測している
