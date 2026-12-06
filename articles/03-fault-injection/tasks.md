@@ -33,6 +33,12 @@
     - 測っていないこと：専門エージェントを A2A で使う orchestrator 経由の経路（`sample_agent` は A2A の専門エージェントではない）。`stream_query` の呼び出し自体の拒否の形（拒否が `get` で起きたため）
     - 削除と確認（2026-12-06、測定の直後）：`sample-agent-a03` の Agent Runtime を削除、`terraform destroy` で 12 件を削除。一覧で、a03 の Agent Runtime、サービスアカウント、プロジェクトの IAM の付与がいずれも 0 件、Terraform の state も 0 件。Artifact Registry のリポジトリは作られていない。カスタムロール `a03faultInvokerV1` は削除済みの状態（同じ ID は 7 日後の 2026-12-13 以降に再利用できる）。他の記事の資源（Agent Runtime、ロール、バケット）には触れていない
     - 費用：公式の単価（Agent Platform の料金ページ。Agent Compute 0.085 ドル/vCPU 時、Agent Memory 0.009 ドル/GiB 時、秒単位、ターン間の待機は課金なし）で、数分の利用は 0.05 ドル未満。Cloud Build の費用は見込んでいない。請求実績は未確認（請求画面を確認できていない）
+- [x] T-22d クラウド版 `auth_denied` の再測定（生の出力の保存と、`query` の拒否の形）
+  - 費用の見込み（実施前）：約 0.1 ドル、悲観的に約 0.5 ドル（約 75 円）。最小 0 台なので 1 日放置の待機課金はない。1 台が 24 時間動き続けても約 2.5 ドル
+  - 予測（コミット `04fabf8`、測定の前）：`predictions/cloud_auth_denied.yaml`。測定：`agents/sample_agent` の `deploy/auth_denied_measure.py`。生の出力：`results/cloud_auth_denied-20261207.jsonl`（Git 管理外）
+  - 結果（2026-12-07 08:11〜08:16、日本時間、`apply` 完了を 0 秒）：外して 42 秒後まで成功、53 秒後から `get` も `query` も 403。73 秒後に `query` が 1 回成功。戻すと `get` は 0 秒から成功、`query` は 80 秒後まで 403、90 秒後から成功
+  - 予測と外れた点：戻したあとの `get` の成功（予測 20〜180 秒、実測 0 秒）。拒否のあとの 1 回の成功は予測していなかった
+  - 削除と確認：Agent Runtime を削除、`terraform destroy` で 12 件。a03 の Agent Runtime、サービスアカウント、IAM の付与、有効なカスタムロール、state はいずれも 0 件。Artifact Registry のリポジトリは 0 件。カスタムロール `a03faultInvokerV2` は削除済みの状態（V1 は 2026-12-13、V2 は 2026-12-14 以降に再利用できる）。請求実績は未確認
 - [x] T-17 スタブモデルと実モデルで、障害注入の分類が一致するかを確かめる（U-12）
   - 完了条件：不一致の項目の一覧がある。実モデルでの実行は `MAX_CALLS` の範囲内で行う
   - 計画：`--model gemini` で `specialist_down`、`a2a_timeout`、`session_store_unavailable` を実行する（`model_429` などモデル内の注入は実モデルでは行えない。`session_write_lost` は LLM 呼び出しを 500 回まで繰り返して費用が膨らむので行わない）。基準を先に 3 回測る。質問ごとの LLM 呼び出し上限は 20、待ち時間は 60 秒、`EXPERIMENT_MAX_CALLS=70`。モデルは既定の `gemini-3.5-flash-lite`。単価（公式の料金ページ、Agent Platform の Gemini 3.5 Flash-Lite、標準、global）：入力 0.30 ドル、出力（思考を含む）2.50 ドル／100 万トークン。非 global は約 10% 増。約 250 回の呼び出しで、入力 50 万、出力 7.5 万トークンなら約 0.34 ドル。上限の 5 倍でも約 1.7 ドルで、無料クレジット残高（約 4.7 万円）の範囲に収まる

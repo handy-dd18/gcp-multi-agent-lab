@@ -5,7 +5,7 @@ call looks. Run it in each phase (granted, revoked, restored); it prints one lin
     GOOGLE_CLOUD_PROJECT=<project> uv run python -m deploy.auth_denied_probe [--calls 3]
 
 The identity is the caller service account, impersonated from the ADC of the person running this.
-Not yet run against the cloud (waiting for the go to create the resources).
+See also auth_denied_measure.py, which records the timing of a revoke and a restore.
 """
 
 from __future__ import annotations
