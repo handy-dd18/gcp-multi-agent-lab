@@ -38,3 +38,10 @@ followup:
     question: 出た場合、UC-3 で orchestrator と専門エージェントのスパンは同じトレースに入るか（計装を足さない既定の構成）
     prediction: separate_traces
     confidence: 低
+
+# --- 訂正（2026-12-06 23:25 JST、測定の後） ---
+# 上の F-1、F-4 の仮説は誤りだった。一覧のスクリプトが nextPageToken をたどらず、空のページで
+# 止まっていたため、トレースが「一部しか出ない」ように見えていた。全ページを読むと、3 台とも、
+# resourcemanager.projects.get と roles/telemetry.tracesWriter を足す前から、トレースを出していた
+# （足す前の期間に、orchestrator 16 本、policy_agent 3 本、status_agent 2 本）。
+# ログの PermissionDenied（resourcemanager.projects.get）は出ていたが、トレースの出力は止めていなかった。

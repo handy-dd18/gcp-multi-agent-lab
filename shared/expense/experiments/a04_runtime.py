@@ -124,16 +124,26 @@ def run_uc(repeat: int, pace: float, label: str) -> None:
 
 
 def run_traces(since: str) -> None:
+    """List traces since a time. The API can return an empty page together with a next-page
+    token, so every page is read."""
     s = session()
     project = os.environ["GOOGLE_CLOUD_PROJECT"]
-    reply = s.get(
-        f"https://cloudtrace.googleapis.com/v1/projects/{project}/traces",
-        params={"startTime": since, "view": "COMPLETE", "pageSize": 100},
-        headers={"x-goog-user-project": project},
-    )
-    reply.raise_for_status()
+    url = f"https://cloudtrace.googleapis.com/v1/projects/{project}/traces"
+    params: dict[str, str | int] = {"startTime": since, "view": "COMPLETE", "pageSize": 100}
+    traces: list[dict] = []
+    pages = 0
+    while True:
+        reply = s.get(url, params=params, headers={"x-goog-user-project": project})
+        reply.raise_for_status()
+        body = reply.json()
+        traces += body.get("traces", [])
+        pages += 1
+        token = body.get("nextPageToken")
+        if not token or pages >= 50:
+            break
+        params["pageToken"] = token
     rows = []
-    for t in reply.json().get("traces", []):
+    for t in traces:
         names = [sp["name"] for sp in t["spans"]]
         rows.append(
             {
