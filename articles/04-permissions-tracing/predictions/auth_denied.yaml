@@ -1,0 +1,36 @@
+# T-22：エージェントごとの SA からロールを外したとき、どう失敗するか。
+# 実測の前に書く予測。確信度は、書いた時点の自己評価（高：実装や権限定義を読んで確認した、中：推測を含む、低：当てずっぽうに近い）。
+# 外すロール = orchestrator の SA から agent_invoker（aiplatform.reasoningEngines.query を含むカスタムロール）。
+scenario: auth_denied
+items:
+  P-1:
+    question: terraform plan で、エージェントごとの SA とロールが出るか
+    prediction: "23 to add"   # SA 3 + カスタムロール 3 + 付与 17
+    confidence: 高   # plan は 2026-12-06 に実行済み（予測ではなく計画の確認）
+  P-2:
+    question: roles/aiplatform.user を専門エージェントに付けると、他のエージェントを呼べてしまうか
+    prediction: yes   # aiplatform.user には reasoningEngines.query も入っている（gcloud iam roles describe で確認）
+    confidence: 高
+  D-1:
+    question: agent_invoker を外した直後の呼び出しは、HTTP 403（PERMISSION_DENIED）で失敗するか
+    prediction: http_403
+    confidence: 中   # IAM の反映に遅れがあり、外した直後は成功する可能性がある
+  D-2:
+    question: 外してから 403 になるまでに、待ち時間（反映の遅れ）が観測されるか
+    prediction: observed_within_minutes
+    confidence: 低
+  D-3:
+    question: ユーザーに返る応答の分類（成功、縮退、エラー）は何か
+    prediction: error   # 専門エージェントを呼べないので、縮退ではなくエラーとして返ると推測している
+    confidence: 中
+  D-4:
+    question: 影響を受けるユースケース
+    prediction: [UC-1, UC-2, UC-3]   # 専門エージェントを通るもの。UC-4（セッション）、UC-5（記憶）は影響を受けない
+    confidence: 中
+  D-5:
+    question: ロールを戻した後、同じ呼び出しが成功に戻るか
+    prediction: recovers   # 反映に遅れがあれば、すぐには戻らない
+    confidence: 中
+not_measured:
+  - state_user の権限の最小集合（外して試す。測定後に追記する）
+  - 専門エージェントの SA から model_caller を外した場合（時間があれば）

@@ -1,0 +1,26 @@
+# T-23：一つの問い合わせが複数のエージェントを通るとき、Cloud Trace で一本のトレースとして追えるか。
+# 実測の前に書く予測。確信度の基準は auth_denied.yaml と同じ。
+scenario: trace
+items:
+  TR-1:
+    question: 既定の ADK の計装だけで、orchestrator と専門エージェントのスパンが同じ trace_id になるか（ローカル、A2A の別プロセス）
+    prediction: separate_traces   # HTTP ヘッダーで traceparent を渡す仕組みを足していない限り、別のトレースになると推測している
+    confidence: 低   # a2a-sdk や ADK が伝播を入れている可能性がある
+  TR-2:
+    question: 呼び出し側に HTTP クライアントの計装、受け側に抽出を足すと、一本のトレースになるか
+    prediction: single_trace
+    confidence: 中
+  TR-3:
+    question: AgentTool で包んだ専門エージェントの呼び出しは、スパンの親子関係に現れるか
+    prediction: nested_spans
+    confidence: 中
+  TR-4:
+    question: Cloud Trace の画面で、一本のトレースの中にエージェントごとのサービス名を区別できるか
+    prediction: distinguishable_by_service_name   # リソース属性 service.name をエージェントごとに変えた場合
+    confidence: 低
+  TR-5:
+    question: cloudtrace.agent を外した SA で、エージェントは応答できるか（トレースが送れないだけで、応答は成功するか）
+    prediction: answers_ok_trace_lost
+    confidence: 中
+not_measured:
+  - Cloud Trace の画面（クラウド。承認後。TR-4、TR-5）
