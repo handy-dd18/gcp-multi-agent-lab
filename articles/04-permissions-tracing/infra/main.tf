@@ -108,3 +108,18 @@ resource "google_service_account_iam_member" "impersonator" {
   role               = "roles/iam.serviceAccountTokenCreator"
   member             = each.value
 }
+
+# Staging bucket for the managed A2aAgent deploys (article 2's deploy.cli uploads the pickled
+# agent and the `expense` package here). Deleted together with everything else.
+resource "random_id" "bucket" {
+  byte_length = 3
+}
+
+resource "google_storage_bucket" "staging" {
+  project                     = var.project_id
+  name                        = "${var.name_prefix}-staging-${random_id.bucket.hex}"
+  location                    = var.region
+  uniform_bucket_level_access = true
+  force_destroy               = true
+  labels                      = { lab-article = "04", lab-purpose = "a2a-runtime-staging" }
+}
