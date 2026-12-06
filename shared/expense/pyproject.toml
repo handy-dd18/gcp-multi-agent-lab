@@ -10,6 +10,8 @@ dependencies = [
   "google-cloud-firestore>=2.19",
   "uvicorn>=0.30",
   "google-cloud-aiplatform[agent-engines]>=2.9",
+  "opentelemetry-instrumentation-httpx>=0.66b2",
+  "opentelemetry-instrumentation-starlette>=0.66b2",
 ]
 
 [dependency-groups]

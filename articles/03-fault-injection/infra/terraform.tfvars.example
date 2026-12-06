@@ -1,0 +1,9 @@
+project_id = "your-project-id"
+region     = "us-central1"
+
+# Who runs the experiment as the caller, and who deploys.
+# caller_impersonators = ["user:you@example.com"]
+# deployer_members     = ["user:you@example.com"]
+
+# auth_denied injection: apply once with false, then with true to restore.
+# grant_caller_role = false

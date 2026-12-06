@@ -36,6 +36,8 @@ docker stop fs-emu
 
 ### 2. マネージドの Sessions と Memory Bank（C-1〜C-5）
 
+ランタイムのサービスアカウントには、`roles/aiplatform.user` のほかに、`aiplatform.sessions.get`、`sessions.create`、`sessionEvents.list`、`sessionEvents.append`、`memories.retrieve`、`memories.generate` の権限が必要になる。足りないと、一部の呼び出しだけが 403 で失敗し、記憶の生成は API が成功しても記憶にならない。
+
 `agents/sample_agent/.env` は `SESSION_BACKEND=managed` にする。前回の `results/cloud_state.json` は、別の名前に変えておく。
 
 ```bash

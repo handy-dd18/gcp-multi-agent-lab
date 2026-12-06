@@ -1,0 +1,13 @@
+# T-46 RAG Engine（Spanner Basic）で C-1〜C-5。実測の前に書く予測。
+# 公式の記載：再インポートで、パス・ファイル名・version_id（内容のハッシュ）が同じならスキップ、内容が変われば再インデックス。
+# 元ファイルを削除したときの RagFile の扱いは記載なし。事例記事には「コーパスに残る」という報告（公式ではない）。
+scenario: rag_engine_c1_c5
+predictions:
+  C1-changed@between: silent_wrong
+  C1-changed@after_reimport: success           # 再インデックスされる。古い RagFile が残って重複する可能性もある（確度は中）
+  C2-removed@after_reimport: silent_wrong      # 削除は反映されず、コーパスに残る（確度は中。事例記事と公式の記載なしによる）
+  C3-metadata_only: not_supported              # RAG Engine のファイルに部署ごとの閲覧制限の属性はない。検索の段階の絞り込みは自前
+  C4-moved: duplicate                          # 別パスは別の RagFile として入る（確度は中）
+  C5-unchanged_reimport: skipped               # skipped_rag_files_count に数えられる（公式に記載あり。確度は高）
+  tier_basic_cost: continuous                  # Spanner Basic は、コーパスがなくても存在する間、課金が続く
+confidence: C5 は高、他は中

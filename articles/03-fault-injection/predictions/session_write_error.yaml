@@ -1,0 +1,11 @@
+# T-15b：セッションの保存先で、書き込み（append_event）だけが失敗する。読み取り（get_session）は成功する。
+# 実測の前に書く予測。モデルはスタブ。リモート方式。
+# どの質問も最初にユーザーの発言を書き込むので、読み取りが生きていても全件失敗すると推測。
+scenario: session_write_error
+predictions:
+  UC-1: error
+  UC-2: error
+  UC-3: error
+  UC-4: error
+  UC-5: error
+confidence: 高（Runner は質問の最初に書き込む）

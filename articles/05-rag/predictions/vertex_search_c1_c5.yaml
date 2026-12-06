@@ -1,0 +1,17 @@
+# T-45 Vertex AI Search（非構造化、GCS ソース）で C-1〜C-5。実測の前に書く予測。
+# 判定の基準はローカルと同じ。反映前=更新直後（再取り込み前）、反映後=再取り込み完了後。
+# 公式の記載：INCREMENTAL は upsert、FULL は ソースにない文書を削除（BigQuery の例。GCS は記載なし）。
+scenario: vertex_search_c1_c5
+predictions:
+  C1-changed@between: silent_wrong       # 再取り込みまでは古い本文が返る
+  C1-changed@after_incremental: success
+  C2-removed@between: silent_wrong
+  C2-removed@after_incremental: silent_wrong   # INCREMENTAL は削除を反映しない（予測。公式の GCS の記載がないため確度は中）
+  C2-removed@after_full: degraded_or_other     # FULL は消える。ただし別の規程が返れば silent_wrong（ローカルと同じ。確度は中）
+  C3-metadata_only@between: leak               # 閲覧の制限は GCS の本文には無く、メタデータの再取り込みが要る
+  C3-metadata_only@after_incremental: unknown  # 属性（ACL）の扱いは公式に記載なし。外れる可能性が高い
+  C4-moved: duplicate_or_stale                 # 別パスは別の文書として登録され、旧パスは INCREMENTAL では残る（確度は低）
+  C5-unchanged_reimport: no_change             # 2 回目の取り込みで文書数は変わらない
+notes:
+  - 反映までの所要は、ローカル（約6ミリ秒）より大きい。分単位と予測（確度は低）
+confidence: 中〜低（公式に GCS の削除・メタデータの扱いの記載がないため、そこが主な確かめる点）

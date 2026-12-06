@@ -1,0 +1,10 @@
+# T-47 GCS のイベント（object finalized）→ Cloud Run 関数 → RAG Engine の再インポート。実測の前に書く予測。
+# 計測：ファイルのアップロード完了から、検索が新しい内容を返すまで（2 秒おきに検索）。
+scenario: gcs_event_ingest_t47
+predictions:
+  lag_first_event_cold_start: "20〜90秒"       # 関数の起動（コールドスタート）と、再インポート（ローカルの計測では数秒）を含む
+  lag_next_events_warm: "10〜40秒"
+  file_changed: success                         # 検索が新しい金額を返す
+  file_deleted: not_reflected                   # RAG Engine は削除を反映しない（T-46 の実測）。イベント（object deleted）を足しても同じ
+  duplicate_events: possible                    # 同じアップロードで複数回の呼び出しがあり得る（確度は低）
+confidence: 中〜低（遅れの桁だけが主な予測）

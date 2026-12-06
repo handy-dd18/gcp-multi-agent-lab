@@ -41,8 +41,8 @@ POINTS = (
     POINT_INGEST,
 )
 
-Kind = Literal["error", "rate_limit", "delay"]
-KINDS = ("error", "rate_limit", "delay")
+Kind = Literal["error", "rate_limit", "delay", "drop"]
+KINDS = ("error", "rate_limit", "delay", "drop")  # drop: the caller skips the operation silently
 
 
 class InjectedFault(RuntimeError):
@@ -64,7 +64,8 @@ class Fault:
     seconds: float = 0.0
     probability: float = 1.0
     message: str = ""
-    target: str | None = None  # None: every caller of the point; otherwise one agent's name
+    # None: every caller of the point; otherwise one agent's name, or (session_store) one operation
+    target: str | None = None
 
     def __post_init__(self) -> None:
         if self.point not in POINTS:
@@ -148,6 +149,17 @@ def inject(
             time.sleep(fault.seconds)
         else:
             _raise_for(fault)
+
+
+def dropped(
+    point: str,
+    *,
+    path: str | os.PathLike[str] | None = None,
+    rng: random.Random | None = None,
+    target: str | None = None,
+) -> bool:
+    """True when a `drop` fault applies: the caller skips the operation and reports success."""
+    return any(f.kind == "drop" for f in _selected(point, path, rng, target))
 
 
 async def ainject(
