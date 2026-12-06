@@ -55,7 +55,7 @@ def main() -> None:
         credentials=caller_credentials(os.environ["CALLER_SA"]),
     )
     name = os.environ["RUNTIME_RESOURCE_NAME"]
-    for i in range(args.calls):
+    for _ in range(args.calls):
         print(time.strftime("%H:%M:%S"), one_call(client, name, args.message), flush=True)
 
 
