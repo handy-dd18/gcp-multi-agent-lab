@@ -1,0 +1,24 @@
+# T-23c：3 台のうち status_agent だけがトレースを出した原因の仮説と、その確認。
+# 事実：ランタイムのログに、3 台とも google.api_core.exceptions.PermissionDenied:
+#   Permission 'resourcemanager.projects.get' denied（telemetry_utils.py の _get_project）が出ている。
+#   Cloud Trace には status_agent の 2 本（各 76 スパン）だけがあり、orchestrator と policy_agent は 0 本。
+# 仮説：テレメトリの初期化が Resource Manager の get_project を呼ぶ。最小権限の SA にその権限がなく、
+#   インスタンスの起動時に失敗すると、そのインスタンスはトレースを出さない。
+# 確認：全 SA にカスタムロール（resourcemanager.projects.get）を足し、インスタンスが入れ替わるまで
+#   待ってから、同じ UC-1〜3 を送る。
+scenario: three_agents_trace_fix
+items:
+  F-1:
+    question: ロールを足し、インスタンスが入れ替わった後、orchestrator、policy_agent、status_agent の 3 つとも、トレースを出すか
+    prediction: all_three_export
+    confidence: 中   # 権限の不足が原因であれば。status_agent だけ出た理由は説明できていない
+  F-2:
+    question: 足したあとの UC-3 で、orchestrator と専門エージェントのスパンは、同じトレースに入るか（計装を足さない既定の構成）
+    prediction: separate_traces
+    confidence: 低   # ローカルでは別になった。Agent Runtime が独自のヘッダーで文脈を渡す可能性がある
+  F-3:
+    question: ロールを足しても、反映後に古いインスタンスが残っていれば、トレースは出ないままか
+    prediction: yes
+    confidence: 低
+not_measured:
+  - status_agent だけが先に出た理由

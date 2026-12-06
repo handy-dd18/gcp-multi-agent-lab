@@ -1,0 +1,21 @@
+diff --git a/shared/expense/deploy/cli.py b/shared/expense/deploy/cli.py
+index 33f6508..c3b75bf 100644
+--- a/shared/expense/deploy/cli.py
++++ b/shared/expense/deploy/cli.py
+@@ -27,7 +27,7 @@ REQUIREMENTS = [
+     "pyyaml",
+ ]
+ RESOURCE_LIMITS = {"cpu": "1", "memory": "2Gi"}  # ADR-0004
+-LABELS = {"lab-article": "02", "lab-purpose": "a2a-runtime"}
++LABELS = {"lab-article": "04", "lab-purpose": "a2a-runtime"}
+ 
+ 
+ def prefix() -> str:
+@@ -57,6 +57,7 @@ def role_env(role: str, specialist_urls: dict[str, str] | None = None) -> dict[s
+     # U-9: the orchestrator is the entry point, so it must take the caller's user_id too;
+     # otherwise it forwards A2A_USER_<context> to the specialists. Callers are IAM-authenticated.
+     env["TRUST_CALLER_USER_ID"] = "true"
++    env["GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY"] = "true"  # article 4 (T-23b)
+     if role == "orchestrator":
+         env |= {"ORCHESTRATION_MODE": "remote", "A2A_AUTH": "google"}
+         env |= {
