@@ -41,6 +41,7 @@
   - 完了条件：更新から反映までの遅れを記録する。確認後に削除する。行えない場合は、理由を記録して終える
 - [ ] T-49（準備済み：予測 `b7675fd`。実モデル Gemini を含めて承認済み）ADK の検索ツールが、通常の関数ツールと併用できるかを確かめる（U-17）
   - 完了条件：`VertexAiSearchTool`、`VertexAiRagRetrieval` のそれぞれで、結果を記録する。T-45、T-46 の中で行ってよい
+  - ローカルで分かったこと（実呼び出しの前。結果ではない）：ADK 2.15.1 では、3 通り（検索ツール既定、RAG 検索、関数ツール）とも構築は通る。`bypass_multi_tools_limit=True` は `google-cloud-discoveryengine`（`google-adk[gcp]`）が要る。併用の可否は、実モデルで確かめる。bypass 版の予測は `adk_search_tools_t49_bypass.yaml`
 
 ## 記事
 

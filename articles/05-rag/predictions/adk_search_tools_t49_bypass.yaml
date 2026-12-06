@@ -1,0 +1,8 @@
+# T-49 追加：VertexAiSearchTool(bypass_multi_tools_limit=True)。実測の前に書く予測。
+# ローカルで分かったこと（実呼び出しではない）：ADK の構築は、既定でも通る。bypass=True は google-cloud-discoveryengine が要る。
+# ADK のソースの記載：bypass=True のとき、複数ツールでは DiscoveryEngineSearchTool（関数宣言）に置き換わる。
+scenario: adk_search_tools_t49_bypass
+predictions:
+  VertexAiSearchTool(bypass=True)+function_tool@gemini: success   # 関数宣言になるので併用できる（確度は中）
+  VertexAiRagRetrieval+function_tool@gemini: rejected_or_ignored  # 先の予測（success）を撤回しない。組み込みの retrieval 設定になるため、外れる可能性がある。両方の予測を残して比べる
+confidence: 中
