@@ -51,6 +51,44 @@ def user_id_meta(context: Any, message: Any) -> dict[str, Any]:
     return {USER_ID_KEY: context.user_id}
 
 
+A2A_AUTH_ENV = "A2A_AUTH"  # "google": send an ADC bearer token (Agent Runtime requires IAM)
+RUNTIME_CARD_PATH = "/v1/card"  # under .../reasoningEngines/<id>/a2a on Agent Runtime
+
+
+def card_url(base: str) -> str:
+    """The agent card URL for a specialist's base URL. A managed A2aAgent on Agent Runtime
+    serves the authenticated card at <resource>/a2a/v1/card; a local server at /.well-known."""
+    base = base.rstrip("/")
+    return base + (RUNTIME_CARD_PATH if base.endswith("/a2a") else AGENT_CARD_PATH)
+
+
+class GoogleBearerAuth(httpx.Auth):
+    """Adds `Authorization: Bearer <ADC access token>` to every request."""
+
+    def __init__(self, credentials: Any | None = None) -> None:
+        if credentials is None:
+            import google.auth
+
+            credentials, _ = google.auth.default(
+                scopes=["https://www.googleapis.com/auth/cloud-platform"]
+            )
+        self._credentials = credentials
+
+    def auth_flow(self, request: httpx.Request) -> Any:
+        if not self._credentials.valid:
+            from google.auth.transport.requests import Request as AuthRequest
+
+            self._credentials.refresh(AuthRequest())
+        request.headers["Authorization"] = f"Bearer {self._credentials.token}"
+        yield request
+
+
+def _specialist_http_client() -> httpx.AsyncClient | None:
+    if os.environ.get(A2A_AUTH_ENV, "").lower() != "google":
+        return None
+    return httpx.AsyncClient(auth=GoogleBearerAuth(), timeout=httpx.Timeout(60.0))
+
+
 CALLER_TOKEN_ENV = "A2A_CALLER_TOKEN"  # client side: the bearer token to present
 ACCEPTED_TOKENS_FILE_ENV = "A2A_ACCEPTED_TOKENS_FILE"  # server side: one accepted token per line
 
@@ -61,14 +99,12 @@ def remote_specialist(name: str, url: str | None = None) -> RemoteA2aAgent:
     base = url or specialist_url(name)
     timeout = float(os.environ.get(A2A_TIMEOUT_ENV, DEFAULT_A2A_TIMEOUT))
     token = os.environ.get(CALLER_TOKEN_ENV)
-    client = (
-        httpx.AsyncClient(timeout=timeout, headers={"Authorization": f"Bearer {token}"})
-        if token
-        else None
-    )
+    client = _specialist_http_client()
+    if client is None and token:
+        client = httpx.AsyncClient(timeout=timeout, headers={"Authorization": f"Bearer {token}"})
     return RemoteA2aAgent(
         name=name,
-        agent_card=base + AGENT_CARD_PATH,
+        agent_card=card_url(base),
         a2a_request_meta_provider=user_id_meta,
         timeout=timeout,
         httpx_client=client,

@@ -1,0 +1,28 @@
+# T-16（U-8）：DB 版（SQLite）のタスクストアで、ストリーミングの再購読が別のサーバープロセスでも動くか。
+# 実測の前に書く予測。確信度は、書いた時点の自己評価（高：実装を読んで確認した、中：推測を含む）。
+# 構成：status_agent の A2A サーバーを二つ（A、B）起動し、同じ SQLite のファイルをタスクストアにする。
+# A に SendStreamingMessage を送る。モデル呼び出しに遅延を入れ、タスクが working のまま残るようにする。
+# 再購読 = SubscribeToTask。A のタスクの ID を使って、B（別プロセス）と A（対照、同じプロセス）で行う。
+# a2a-sdk 1.4.0 の既定は、タスクストアだけを共有し、実行中のタスクのイベントの流れは各プロセスのメモリに持つ。
+scenario: resubscribe
+items:
+  Q-1:
+    question: A で実行中のタスクを、B から GetTask で取得できるか（状態は working か）
+    prediction: found_working
+    confidence: 高   # タスクの保存先が共有の SQLite なので
+  Q-2:
+    question: A（同じプロセス）への SubscribeToTask は、最初にタスクの現在の状態を返し、完了のイベントまで受け取れるか（対照）
+    prediction: completed_received
+    confidence: 高
+  Q-3:
+    question: B への SubscribeToTask は、最初にタスクの現在の状態（working）を返すか
+    prediction: snapshot_returned
+    confidence: 中   # 実装は、ストアにあるタスクを読んで最初のイベントにする。そのあとの扱いは Q-4
+  Q-4:
+    question: B への SubscribeToTask は、A でタスクが完了したとき、その完了のイベントを受け取れるか
+    prediction: no_terminal_event
+    confidence: 中   # 実行している A のメモリ上のイベントの流れに、B からはつながらないと推測している（エラーで終わるか、無言で待つかは分からない）
+  Q-5:
+    question: A でタスクが完了したあと、B から GetTask で取得すると状態は completed か
+    prediction: found_completed
+    confidence: 高
