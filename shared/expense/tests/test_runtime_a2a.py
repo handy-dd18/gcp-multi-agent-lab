@@ -90,3 +90,25 @@ async def test_remote_a2a_agent_can_call_the_rest_binding(app):
         timeout=10.0,
     )
     assert "差戻し" in await ask(remote, "APP-0002 の状況は？", user_id="user-a")
+
+
+def test_card_url_for_runtime_and_local_servers():
+    from expense.common.a2a_support import AGENT_CARD_PATH, card_url
+
+    assert card_url("http://127.0.0.1:8101/") == "http://127.0.0.1:8101" + AGENT_CARD_PATH
+    runtime = "https://us-central1-aiplatform.googleapis.com/v1beta1/projects/p/locations/l/reasoningEngines/1/a2a"
+    assert card_url(runtime) == runtime + "/v1/card"
+
+
+def test_google_bearer_auth_adds_the_token():
+    import httpx
+
+    from expense.common.a2a_support import GoogleBearerAuth
+
+    class Creds:
+        valid = True
+        token = "tok"
+
+    auth = GoogleBearerAuth(Creds())
+    request = next(auth.auth_flow(httpx.Request("GET", "http://x/")))
+    assert request.headers["Authorization"] == "Bearer tok"
