@@ -1,5 +1,5 @@
 # Article 5 only. Destroy right after the measurement: `terraform destroy` in this folder.
-# The RAG Engine corpus and its Spanner (Basic) are managed by scripts, not Terraform.
+# The RAG Engine corpus is managed by scripts, not Terraform (Spanner mode was refused for this project; Serverless mode was used).
 
 resource "google_storage_bucket" "docs" {
   provider = google-beta
