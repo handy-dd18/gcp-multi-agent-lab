@@ -17,8 +17,17 @@
   - 予測：`predictions/session_write_error.yaml`、`session_write_lost.yaml`。注入の追加：障害の種類 `drop`（書き込みを捨てる）と、セッションの保存先の操作ごとの `target`
   - 結果（2026-12-06）：`session_write_error` は 5 件とも `error`（予測 5 件とも一致）。`session_write_lost` は 5 件とも `hang`（予測は 5 件とも `error` で、5 件とも不一致）。`silent_wrong` は 0 件。原因は、書き込みが失われると、モデルへの入力（履歴）が空のままで、規程の担当を呼ぶ→結果を受けても入力に残らない→また呼ぶ、を繰り返すこと。1 プロセスで実行した確認（`experiments/probe_lost_write.py`）では、ADK の LLM 呼び出しの上限（500 回）で `LlmCallsLimitExceededError` になった（orchestrator 500 回、policy_agent 1000 回）。別プロセス（A2A）の構成では、上限に達する前に問い合わせの待ち時間（10 秒）が来て `hang` になる（所要時間は 16〜18 秒で、10 秒を超えた理由は未確認）。復旧後は正常に戻った
   - 実行：`EXPERIMENT_MAX_CALLS=120 uv run python -m experiments.cli --article ../../articles/03-fault-injection run <シナリオ>`
+- [ ] T-15c `auth_denied` のローカル版：専門エージェントが呼び出し元のトークンを受け付けなくなる（スタブ）
+  - 完了条件：5 ユースケースの予測と実測の比較表がある。403 の失敗が利用者にどう見えるかを記録してある
+  - 予測：`predictions/auth_denied.yaml`、`_summary_t15c.yaml`。注入：専門エージェントのサーバーにトークン検証（`A2A_ACCEPTED_TOKENS_FILE`）を足し、受け付けるトークンのファイルを空にする。エージェントカードの取得（GET）は認証しない
+- [ ] T-22c `auth_denied` のクラウド版（記事 3 で実施。記事 4 の T-22 とは別のリソース）
+  - 完了条件：呼び出し元のサービスアカウントのロールを外す→呼ぶ→戻す→呼ぶ、の失敗の形、効くまでの遅延、復旧までの時間を記録し、削除を確認してある
+  - 資源：`infra/` の Terraform（`a03-fault-*` のサービスアカウント 2 つ、カスタムロール `a03FaultInvokerV1`）。`terraform plan` は 12 件の追加（確認済み）。作成・デプロイは、承認と go のあと。削除後 7 日はカスタムロール ID を再利用できない
+  - 未確認：カスタムコンテナの Agent Runtime で A2A を公開できるか（U-7）。公開できなければ、既存の `sample_agent` のデプロイで IAM の拒否だけを測る
 - [ ] T-17 スタブモデルと実モデルで、障害注入の分類が一致するかを確かめる（U-12）
   - 完了条件：不一致の項目の一覧がある。実モデルでの実行は `MAX_CALLS` の範囲内で行う
+  - 計画：`--model gemini` で `specialist_down`、`a2a_timeout`、`session_store_unavailable` を実行する（`model_429` などモデル内の注入は実モデルでは行えない。`session_write_lost` は LLM 呼び出しを 500 回まで繰り返して費用が膨らむので行わない）。基準を先に 3 回測る。質問ごとの LLM 呼び出し上限は 20、待ち時間は 60 秒、`EXPERIMENT_MAX_CALLS=70`。モデルは既定の `gemini-3.5-flash-lite`。単価（公式の料金ページ、Agent Platform の Gemini 3.5 Flash-Lite、標準、global）：入力 0.30 ドル、出力（思考を含む）2.50 ドル／100 万トークン。非 global は約 10% 増。約 250 回の呼び出しで、入力 50 万、出力 7.5 万トークンなら約 0.34 ドル。上限の 5 倍でも約 1.7 ドルで、無料クレジット残高（約 4.7 万円）の範囲に収まる
+  - 予測：`predictions/real_*.yaml`、`_summary_t17.yaml`。実行は go のあと
 - [ ] T-32 記事 3：障害注入の予測と実測（T-15、T-17）
   - 完了条件：同上。予測のコミットが、実測より前であることを履歴で示す
   - 下書き（2026-12-03）：`zenn-content` の `articles/gcp-multi-agent-03-fault-injection.md`（main、`published: false`）。T-15 のローカルの結果だけを書いてある。`auth_denied`（T-22）と実モデル（T-17）は未確認。全件一致の扱いは、方針が決まったら書き直す

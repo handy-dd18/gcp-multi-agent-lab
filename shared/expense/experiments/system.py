@@ -11,13 +11,16 @@ import time
 from pathlib import Path
 
 import httpx
+from google.adk.agents.run_config import RunConfig
 from google.adk.runners import Runner
 from google.genai import types
 
 from expense.common import faults
 from expense.common.a2a_support import (
     A2A_TIMEOUT_ENV,
+    ACCEPTED_TOKENS_FILE_ENV,
     AGENT_CARD_PATH,
+    CALLER_TOKEN_ENV,
     remote_specialist,
 )
 from expense.common.state import build_memory_service, build_session_service
@@ -41,8 +44,16 @@ class LocalSystem(System):
     """mode="remote": specialists are separate A2A processes. mode="sub_agents": they run
     inside this process."""
 
-    def __init__(self, mode: str = "remote", trust_caller_user_id: bool = True) -> None:
+    def __init__(
+        self,
+        mode: str = "remote",
+        trust_caller_user_id: bool = True,
+        model_backend: str = "stub",
+        max_llm_calls: int | None = None,
+        auth: bool = False,
+    ) -> None:
         self.mode = mode
+        self.max_llm_calls = max_llm_calls  # per question, for the orchestrator (real model runs)
         self.trust_caller_user_id = trust_caller_user_id
         self.fault_file = Path(tempfile.mkdtemp(prefix="faults-")) / "faults.json"
         self.ports = {name: _free_port() for name in SPECIALISTS}
@@ -52,8 +63,14 @@ class LocalSystem(System):
         self._seeded = False
         os.environ[faults.FAULT_FILE_ENV] = str(self.fault_file)
         os.environ[A2A_TIMEOUT_ENV] = str(A2A_TIMEOUT_SECONDS)
-        os.environ["MODEL_BACKEND"] = "stub"
+        os.environ["MODEL_BACKEND"] = model_backend
         os.environ["ORCHESTRATION_MODE"] = mode
+        self.auth = auth
+        self.token = "caller-token-" + os.urandom(4).hex()
+        self.tokens_file = self.fault_file.parent / "accepted_tokens.txt"
+        if auth:
+            self.tokens_file.write_text(self.token + "\n", encoding="utf-8")
+            os.environ[CALLER_TOKEN_ENV] = self.token
 
     async def _seed_memory(self) -> None:
         """An earlier conversation that the memory service remembers (UC-5)."""
@@ -79,6 +96,8 @@ class LocalSystem(System):
             "PORT": str(self.ports[name]),
             "TRUST_CALLER_USER_ID": "true" if self.trust_caller_user_id else "false",
         }
+        if self.auth:
+            env[ACCEPTED_TOKENS_FILE_ENV] = str(self.tokens_file)
         self.procs[name] = subprocess.Popen(
             [sys.executable, "-m", "server.main"], cwd=ROOT, env=env, stderr=subprocess.DEVNULL
         )
@@ -126,8 +145,14 @@ class LocalSystem(System):
         for turn in (*use_case.prior, use_case.question):
             message = types.Content(role="user", parts=[types.Part(text=turn)])
             texts = []  # keep only the answer to the last turn
+            run_config = (
+                RunConfig(max_llm_calls=self.max_llm_calls) if self.max_llm_calls else RunConfig()
+            )
             async for event in runner.run_async(
-                user_id=use_case.user_id, session_id=session.id, new_message=message
+                user_id=use_case.user_id,
+                session_id=session.id,
+                new_message=message,
+                run_config=run_config,
             ):
                 if event.content and event.content.parts:
                     texts.extend(p.text for p in event.content.parts if p.text)
@@ -136,6 +161,8 @@ class LocalSystem(System):
     async def inject(self, scenario: Scenario) -> None:
         if scenario.faults:
             faults.activate(self.fault_file, list(scenario.faults))
+        if scenario.revokes_token:
+            self.tokens_file.write_text("", encoding="utf-8")
         if scenario.kills and self.mode == "remote":
             proc = self.procs[scenario.kills]
             proc.terminate()
@@ -143,5 +170,7 @@ class LocalSystem(System):
 
     async def recover(self, scenario: Scenario) -> None:
         faults.clear(self.fault_file)
+        if scenario.revokes_token:
+            self.tokens_file.write_text(self.token + "\n", encoding="utf-8")
         if scenario.kills and self.mode == "remote":
             self._start(scenario.kills)

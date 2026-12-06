@@ -1,0 +1,10 @@
+# T-17：実モデルで、A2A 呼び出しが 3 秒のタイムアウトを超えて遅れる（専門エージェントが 6 秒遅れる）。
+# スタブの結果（a2a_timeout.yaml）と比べる。実測の前に書く予測。待ち時間の上限は実モデル用に 60 秒。
+scenario: a2a_timeout
+predictions:
+  UC-1: error
+  UC-2: error
+  UC-3: error
+  UC-4: success
+  UC-5: success
+confidence: 低（失敗の言い換えで silent_wrong になる可能性がある。実モデルが失敗後に再試行して時間がかかり hang になる可能性もある）

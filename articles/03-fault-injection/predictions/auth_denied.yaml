@@ -1,0 +1,13 @@
+# T-15c：呼び出し権限の剥奪（ローカル版）。専門エージェントが、呼び出し元の Authorization ヘッダーのトークンを
+# 受け付けなくなる（受け付けるトークンのファイルを空にする）。A2A の呼び出し（POST）は 403 になり、
+# エージェントカードの取得（GET）は成功する。実測の前に書く予測。モデルはスタブ。リモート方式。
+# 2 つの専門エージェントの両方が拒否するので、専門エージェントを呼ぶ UC-1〜3 が失敗する。UC-3 は、
+# 規程の部分も答えられないので縮退にならず、エラーになると推測。UC-4、5 は orchestrator だけで答える。
+scenario: auth_denied
+predictions:
+  UC-1: error
+  UC-2: error
+  UC-3: error
+  UC-4: success
+  UC-5: success
+confidence: 中（403 の応答の文面に、失敗を示す語（failed、error など）が含まれるかを確かめていない。含まれなければ silent_wrong になる）

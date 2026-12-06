@@ -137,3 +137,30 @@ async def test_orchestrator_process_in_remote_mode(urls):
     finally:
         proc.terminate()
         proc.wait(timeout=10)
+
+
+async def test_token_check_rejects_calls_without_an_accepted_token(tmp_path, monkeypatch):
+    from starlette.applications import Starlette
+    from starlette.middleware.base import BaseHTTPMiddleware
+    from starlette.responses import PlainTextResponse
+    from starlette.routing import Route
+    from starlette.testclient import TestClient
+
+    from expense.common import a2a_support
+
+    tokens = tmp_path / "tokens.txt"
+    tokens.write_text("good\n", encoding="utf-8")
+    monkeypatch.setenv(a2a_support.ACCEPTED_TOKENS_FILE_ENV, str(tokens))
+
+    async def ok(request):
+        return PlainTextResponse("ok")
+
+    app = Starlette(routes=[Route("/", ok, methods=["GET", "POST"])])
+    app.add_middleware(BaseHTTPMiddleware, dispatch=a2a_support._require_token)
+    client = TestClient(app)
+
+    assert client.get("/").status_code == 200  # the agent card stays public
+    assert client.post("/").status_code == 403
+    assert client.post("/", headers={"Authorization": "Bearer good"}).status_code == 200
+    tokens.write_text("", encoding="utf-8")  # revoke
+    assert client.post("/", headers={"Authorization": "Bearer good"}).status_code == 403

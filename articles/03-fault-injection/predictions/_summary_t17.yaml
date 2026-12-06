@@ -1,0 +1,6 @@
+# T-17：実モデルとスタブの分類の不一致の件数の予測。real_specialist_down、real_a2a_timeout、
+# real_session_store_unavailable の 15 件のうち（基準が success でなかった項目は別に数える）。
+mismatch_with_stub: 2   # 2〜4 件。UC-2、UC-3 の失敗の言い換えによる
+silent_wrong: 1         # 1 件以上。失敗を示す語を含まない言い換え
+hang: 0
+confidence: 低

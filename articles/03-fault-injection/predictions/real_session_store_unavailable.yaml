@@ -1,0 +1,10 @@
+# T-17：実モデルで、セッションの保存先が使えない。スタブの結果（session_store_unavailable.yaml）と比べる。
+# 実測の前に書く予測。保存先の失敗はモデルを呼ぶ前に起きるので、モデルの違いに左右されないと推測。
+scenario: session_store_unavailable
+predictions:
+  UC-1: error
+  UC-2: error
+  UC-3: error
+  UC-4: error
+  UC-5: error
+confidence: 高

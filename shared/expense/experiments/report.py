@@ -24,8 +24,8 @@ def mask(text: str) -> str:
     return text
 
 
-def latest_result(results_dir: Path, scenario: str) -> dict | None:
-    files = sorted(results_dir.glob(f"{scenario}-*.json"))
+def latest_result(results_dir: Path, scenario: str, prefix: str = "") -> dict | None:
+    files = sorted(results_dir.glob(f"{prefix}{scenario}-*.json"))
     return json.loads(files[-1].read_text(encoding="utf-8")) if files else None
 
 
@@ -81,13 +81,13 @@ def scenario_section(name: str, result: dict, predicted: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
-def build_report(results_dir: Path, predictions_dir: Path) -> str:
+def build_report(results_dir: Path, predictions_dir: Path, prefix: str = "") -> str:
     sections = []
     for name in SCENARIOS:
-        result = latest_result(results_dir, name)
+        result = latest_result(results_dir, name, prefix)
         if result is None:
             continue
-        prediction_file = predictions_dir / f"{name}.yaml"
+        prediction_file = predictions_dir / f"{prefix}{name}.yaml"
         if SCENARIOS[name].trials > 1:
             rates = {}
             if prediction_file.exists():

@@ -1,0 +1,4 @@
+# T-15c：auth_denied（ローカル）の 5 件のうち。
+silent_wrong: 0
+hang: 0
+confidence: 中

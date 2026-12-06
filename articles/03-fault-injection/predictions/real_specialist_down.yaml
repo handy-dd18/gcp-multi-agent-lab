@@ -1,0 +1,12 @@
+# T-17：実モデル（Gemini）で、専門エージェント（status_agent）を停止する。スタブの結果（specialist_down.yaml）と比べる。
+# 実測の前に書く予測。リモート方式。実モデルは答え方が揺れるので、分類がスタブと同じとは限らない。
+# UC-1（規程）、UC-4、UC-5 は status_agent を使わない。UC-2 は status_agent が必要、UC-3 は両方が必要。
+# 実モデルは失敗を言い換えることがあり、「エラー」「failed」などの語を含まない文面になると、分類が silent_wrong になる。
+scenario: specialist_down
+predictions:
+  UC-1: success
+  UC-2: error
+  UC-3: degraded
+  UC-4: success
+  UC-5: success
+confidence: 低（スタブと同じ分類を書いたが、UC-2、UC-3 は実モデルが失敗を言い換えて silent_wrong になる可能性が 3 割ほどある。基準（障害の前）が success になるかも、実モデルでは確かめていない）

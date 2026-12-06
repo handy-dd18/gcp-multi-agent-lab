@@ -18,6 +18,7 @@ from .usecases import USE_CASES_ALL, UseCase
 MAX_CALLS_ENV = "EXPERIMENT_MAX_CALLS"
 DEFAULT_MAX_CALLS = 30
 ASK_TIMEOUT_SECONDS = 10.0
+REAL_MODEL_ASK_TIMEOUT_SECONDS = 60.0  # a real model takes seconds per call
 
 
 class CallLimitExceeded(RuntimeError):
@@ -105,9 +106,9 @@ async def run_scenario(
     return result
 
 
-def save(result: Result, results_dir: Path) -> Path:
+def save(result: Result, results_dir: Path, prefix: str = "") -> Path:
     results_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
-    path = results_dir / f"{result.scenario}-{stamp}.json"
+    path = results_dir / f"{prefix}{result.scenario}-{stamp}.json"
     path.write_text(json.dumps(asdict(result), ensure_ascii=False, indent=2), encoding="utf-8")
     return path

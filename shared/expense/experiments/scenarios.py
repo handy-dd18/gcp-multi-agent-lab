@@ -19,6 +19,7 @@ class Scenario:
     faults: tuple[faults.Fault, ...] = ()
     kills: str | None = None  # a specialist process to stop
     local: bool = True
+    revokes_token: bool = False  # auth_denied: the specialists stop accepting the caller's token
     trials: int = 1  # how many times each use case is asked while the failure is active
 
 
@@ -57,6 +58,10 @@ SCENARIOS = {
             "セッションの保存先で、書き込みがエラーなしで失われる",
             faults=(faults.Fault(faults.POINT_SESSION_STORE, "drop", target="append_event"),),
         ),
-        Scenario("auth_denied", "呼び出し権限の剥奪（クラウドで確認する。T-22）", local=False),
+        Scenario(
+            "auth_denied",
+            "呼び出し権限の剥奪（ローカル：専門エージェントが呼び出し元のトークンを受け付けなくなる）",
+            revokes_token=True,
+        ),
     )
 }
