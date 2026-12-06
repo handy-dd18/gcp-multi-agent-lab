@@ -46,10 +46,14 @@ uv run python -m deploy.cli deploy
 uv run python $S seed
 uv run python $S memory
 uv run python $S search          # C-5。記憶の生成に数十秒かかる
-# 15〜20 分、何も送らずに待つ。コンソールのログに "Shutting down" が出ることを確かめる
+# コンソールのログに "Shutting down" が出ることを、待った後に確かめる
+uv run python $S memories-before # 待つ前に実行する（P-7、P-9）
+# 15〜20 分、何も送らずに待つ
 uv run python $S after-restart   # C-1〜C-3。この後のログに、2 回目の "ADK app is ready" が出る
+uv run python $S memories-after-restart
 uv run python -m deploy.cli deploy
 uv run python $S after-redeploy  # C-4
+uv run python $S memories-after-redeploy  # P-8
 uv run python -m deploy.cli delete
 ```
 
@@ -64,3 +68,18 @@ terraform -chdir=articles/01-base-and-state/infra destroy
 ```
 
 最後に `cd agents/sample_agent && uv run python -m deploy.cli list` で、何も残っていないことを確かめる。
+
+### 4. 記憶が再起動の後も残るか（P-1〜P-6）
+
+```bash
+cd shared/expense
+P=../../articles/01-base-and-state/persistence.py
+uv run python $P memory
+# Firestore のエミュレータを起動してから
+FIRESTORE_EMULATOR_HOST=localhost:8686 GOOGLE_CLOUD_PROJECT=demo-lab uv run python $P firestore-emulator
+# 実環境（データベースを Terraform で作り、測った後に destroy する）
+export TF_VAR_project_id=<PROJECT_ID>
+terraform -chdir=../../articles/01-base-and-state/infra-firestore apply
+GOOGLE_CLOUD_PROJECT=$TF_VAR_project_id uv run python $P firestore-real
+terraform -chdir=../../articles/01-base-and-state/infra-firestore destroy
+```
