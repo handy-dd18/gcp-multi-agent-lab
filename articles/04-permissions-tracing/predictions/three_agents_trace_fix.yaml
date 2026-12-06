@@ -22,3 +22,19 @@ items:
     confidence: 低
 not_measured:
   - status_agent だけが先に出た理由
+
+# --- 追記（2026-12-06 23:10 JST、測定の前） ---
+# F-1 の結果：resourcemanager.projects.get を足し、インスタンスが入れ替わった（UC-1 が 87 秒、UC-2 が 43 秒の
+#   コールドスタート）あとも、3 台のトレースは Cloud Trace に出なかった（1 スパンのトレースが 1 本だけ）。
+#   ログの get_project の PermissionDenied は、足したあとは出ていない。仮説は、これだけでは足りなかった。
+# 新しい仮説：マネージドのランタイムは、トレースを Telemetry API（OTLP）で送る。その書き込みには
+#   roles/telemetry.tracesWriter（telemetry.traces.write）が要り、cloudtrace.agent では足りない。
+followup:
+  F-4:
+    question: 3 台の SA に roles/telemetry.tracesWriter を足すと、UC-1〜3 のトレースが Cloud Trace に出るか
+    prediction: traces_appear
+    confidence: 低   # 1 台のカスタムコンテナ（検証3）は cloudtrace.agent だけで出ている。マネージドの経路が違うかは未確認
+  F-5:
+    question: 出た場合、UC-3 で orchestrator と専門エージェントのスパンは同じトレースに入るか（計装を足さない既定の構成）
+    prediction: separate_traces
+    confidence: 低

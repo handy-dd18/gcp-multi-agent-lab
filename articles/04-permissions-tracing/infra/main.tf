@@ -47,10 +47,11 @@ locals {
       log_writer     = "roles/logging.logWriter"
       metric_writer  = "roles/monitoring.metricWriter"
       trace_agent    = "roles/cloudtrace.agent"
+      trace_writer   = "roles/telemetry.tracesWriter" # Telemetry API (OTLP), found by measurement
     },
   )
 
-  common_roles = ["usage_consumer", "log_writer", "metric_writer", "trace_agent", "model_caller", "project_reader"]
+  common_roles = ["usage_consumer", "log_writer", "metric_writer", "trace_agent", "trace_writer", "model_caller", "project_reader"]
 
   agent_roles = {
     orchestrator = concat(local.common_roles, ["agent_invoker", "state_user"])
