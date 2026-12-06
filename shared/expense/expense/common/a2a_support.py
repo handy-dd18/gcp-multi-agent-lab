@@ -83,10 +83,10 @@ class GoogleBearerAuth(httpx.Auth):
         yield request
 
 
-def _specialist_http_client() -> httpx.AsyncClient | None:
+def _specialist_http_client(timeout: float) -> httpx.AsyncClient | None:
     if os.environ.get(A2A_AUTH_ENV, "").lower() != "google":
         return None
-    return httpx.AsyncClient(auth=GoogleBearerAuth(), timeout=httpx.Timeout(60.0))
+    return httpx.AsyncClient(auth=GoogleBearerAuth(), timeout=httpx.Timeout(timeout))
 
 
 CALLER_TOKEN_ENV = "A2A_CALLER_TOKEN"  # client side: the bearer token to present
@@ -99,7 +99,7 @@ def remote_specialist(name: str, url: str | None = None) -> RemoteA2aAgent:
     base = url or specialist_url(name)
     timeout = float(os.environ.get(A2A_TIMEOUT_ENV, DEFAULT_A2A_TIMEOUT))
     token = os.environ.get(CALLER_TOKEN_ENV)
-    client = _specialist_http_client()
+    client = _specialist_http_client(timeout)
     if client is None and token:
         client = httpx.AsyncClient(timeout=timeout, headers={"Authorization": f"Bearer {token}"})
     return RemoteA2aAgent(

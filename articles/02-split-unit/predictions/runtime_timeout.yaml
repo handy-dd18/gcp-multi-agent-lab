@@ -1,0 +1,18 @@
+# 手元で見つけた「15 秒を超える A2A のタイムアウトは、接続維持の送信のため切れない」が、
+# Agent Runtime の上でも起きるか。実測の前に書く予測。
+# 条件：status_agent だけを Agent Runtime に置き、モデル呼び出しに 25 秒の遅れ（2 回で約 50 秒）。
+# 呼び出し側は手元（スタブ）。
+scenario: runtime_timeout
+items:
+  A-1:
+    question: ストリーミングの応答に、約 15 秒ごとの接続維持の行が、Runtime の入口を通って届くか
+    prediction: "yes"
+    confidence: 低
+  A-2:
+    question: A2A のタイムアウト 10 秒のとき、切れるか
+    prediction: "yes（約 10 秒）"
+    confidence: 高
+  A-3:
+    question: A2A のタイムアウト 20 秒のとき、切れずに約 50 秒後に答えが返るか
+    prediction: "yes"
+    confidence: 低
