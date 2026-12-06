@@ -47,14 +47,15 @@ def _firestore_client() -> Any:
 
 
 class FaultySessionService(BaseSessionService):
-    """Wraps a session service and injects faults at the `session_store` point."""
+    """Wraps a session service and injects faults at the `session_store` point. A fault whose
+    `target` is an operation name (for example `append_event`) affects only that operation."""
 
     def __init__(self, inner: BaseSessionService) -> None:
         super().__init__()
         self.inner = inner
 
     async def create_session(self, **kwargs: Any) -> Session:
-        await faults.ainject(faults.POINT_SESSION_STORE)
+        await faults.ainject(faults.POINT_SESSION_STORE, target="create_session")
         return await self.inner.create_session(**kwargs)
 
     async def get_session(
@@ -65,7 +66,7 @@ class FaultySessionService(BaseSessionService):
         session_id: str,
         config: GetSessionConfig | None = None,
     ) -> Session | None:
-        await faults.ainject(faults.POINT_SESSION_STORE)
+        await faults.ainject(faults.POINT_SESSION_STORE, target="get_session")
         return await self.inner.get_session(
             app_name=app_name, user_id=user_id, session_id=session_id, config=config
         )
@@ -73,15 +74,17 @@ class FaultySessionService(BaseSessionService):
     async def list_sessions(
         self, *, app_name: str, user_id: str | None = None
     ) -> ListSessionsResponse:
-        await faults.ainject(faults.POINT_SESSION_STORE)
+        await faults.ainject(faults.POINT_SESSION_STORE, target="list_sessions")
         return await self.inner.list_sessions(app_name=app_name, user_id=user_id)
 
     async def delete_session(self, *, app_name: str, user_id: str, session_id: str) -> None:
-        await faults.ainject(faults.POINT_SESSION_STORE)
+        await faults.ainject(faults.POINT_SESSION_STORE, target="delete_session")
         await self.inner.delete_session(app_name=app_name, user_id=user_id, session_id=session_id)
 
     async def append_event(self, session: Session, event: Event) -> Event:
-        await faults.ainject(faults.POINT_SESSION_STORE)
+        await faults.ainject(faults.POINT_SESSION_STORE, target="append_event")
+        if faults.dropped(faults.POINT_SESSION_STORE, target="append_event"):
+            return event  # the write is lost and the caller is told it succeeded
         return await self.inner.append_event(session, event)
 
 

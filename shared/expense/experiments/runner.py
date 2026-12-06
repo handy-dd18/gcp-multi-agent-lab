@@ -94,7 +94,8 @@ async def run_scenario(
         result.baseline = [await observe(uc) for uc in USE_CASES_ALL]
         await system.inject(scenario)
         try:
-            result.during = [await observe(uc) for uc in USE_CASES_ALL]
+            for _ in range(scenario.trials):
+                result.during += [await observe(uc) for uc in USE_CASES_ALL]
         finally:
             await system.recover(scenario)
         await sleep(0)

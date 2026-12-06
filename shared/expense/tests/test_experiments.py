@@ -113,3 +113,22 @@ def test_saved_result_is_json(tmp_path):
     result = asyncio.run(run_scenario(FakeSystem(), SCENARIOS["model_429"], limit=20))
     data = json.loads(save(result, tmp_path).read_text(encoding="utf-8"))
     assert data["calls"] == 15 and len(USE_CASES) == 3
+
+
+async def test_trials_ask_each_use_case_many_times():
+    scenario = SCENARIOS["model_flaky"]
+    result = await run_scenario(FakeSystem(), scenario, limit=1000)
+    assert len(result.during) == 5 * scenario.trials
+    assert result.calls == 5 * (scenario.trials + 2)
+
+
+def test_trials_report_counts_each_class(tmp_path):
+    import asyncio
+
+    result = asyncio.run(run_scenario(FakeSystem(broken=True), SCENARIOS["model_flaky"], limit=1000))
+    save(result, tmp_path / "results")
+    predictions = tmp_path / "predictions"
+    predictions.mkdir()
+    (predictions / "model_flaky.yaml").write_text("success_rate:\n  UC-1: 0.25\n", encoding="utf-8")
+    report = build_report(tmp_path / "results", predictions)
+    assert "| UC-1 | 0.25 | 0.00（20回） | 0 | 0 | 20 | 0 | 0 |" in report
