@@ -54,18 +54,20 @@ def role_env(role: str, specialist_urls: dict[str, str] | None = None) -> dict[s
         "SESSION_BACKEND": "memory",
         "MEMORY_BACKEND": "memory",
     }
+    # U-9: the orchestrator is the entry point, so it must take the caller's user_id too;
+    # otherwise it forwards A2A_USER_<context> to the specialists. Callers are IAM-authenticated.
+    env["TRUST_CALLER_USER_ID"] = "true"
     if role == "orchestrator":
         env |= {"ORCHESTRATION_MODE": "remote", "A2A_AUTH": "google"}
         env |= {
             "POLICY_AGENT_URL": (specialist_urls or {}).get("policy_agent", "<policy_agent url>"),
             "STATUS_AGENT_URL": (specialist_urls or {}).get("status_agent", "<status_agent url>"),
         }
-    else:
-        env["TRUST_CALLER_USER_ID"] = "true"  # U-9: only an authenticated caller reaches it
     return env
 
 
 def create_config(role: str, specialist_urls: dict[str, str] | None = None) -> dict[str, Any]:
+    bucket = os.environ.get("STAGING_BUCKET", "")
     config: dict[str, Any] = {
         "display_name": display_name(role),
         "description": f"expense {role} (managed A2aAgent)",
@@ -77,7 +79,8 @@ def create_config(role: str, specialist_urls: dict[str, str] | None = None) -> d
         "resource_limits": RESOURCE_LIMITS,
         "container_concurrency": 3,
         "labels": LABELS,
-        "staging_bucket": os.environ.get("STAGING_BUCKET", "<STAGING_BUCKET is not set>"),
+        "staging_bucket": (bucket if bucket.startswith("gs://") or not bucket else f"gs://{bucket}")
+        or "<STAGING_BUCKET is not set>",
     }
     if sa := os.environ.get("RUNTIME_SERVICE_ACCOUNT"):
         config["service_account"] = sa

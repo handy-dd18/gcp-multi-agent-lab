@@ -16,9 +16,10 @@ def test_cost_minimised_settings_for_every_role():
         assert config["env_vars"]["MODEL_BACKEND"] == "stub"
 
 
-def test_only_specialists_trust_the_caller_user_id():
-    assert cli.role_env("status_agent")["TRUST_CALLER_USER_ID"] == "true"
-    assert "TRUST_CALLER_USER_ID" not in cli.role_env("orchestrator")
+def test_every_role_trusts_the_caller_user_id():
+    # The orchestrator too, or it forwards A2A_USER_<context> to the specialists (U-9).
+    for role in cli.ROLES:
+        assert cli.role_env(role)["TRUST_CALLER_USER_ID"] == "true"
 
 
 def test_orchestrator_gets_the_specialist_urls_and_auth():
