@@ -1,9 +1,12 @@
 diff --git a/shared/expense/deploy/cli.py b/shared/expense/deploy/cli.py
-index 33f6508..c3b75bf 100644
+index 33f6508..a64894a 100644
 --- a/shared/expense/deploy/cli.py
 +++ b/shared/expense/deploy/cli.py
-@@ -27,7 +27,7 @@ REQUIREMENTS = [
+@@ -25,9 +25,10 @@ REQUIREMENTS = [
+     "a2a-sdk==1.4.0",
+     "aiosqlite",
      "pyyaml",
++    "opentelemetry-instrumentation-httpx",  # article 4 (T-23d)
  ]
  RESOURCE_LIMITS = {"cpu": "1", "memory": "2Gi"}  # ADR-0004
 -LABELS = {"lab-article": "02", "lab-purpose": "a2a-runtime"}
@@ -11,7 +14,7 @@ index 33f6508..c3b75bf 100644
  
  
  def prefix() -> str:
-@@ -57,6 +57,7 @@ def role_env(role: str, specialist_urls: dict[str, str] | None = None) -> dict[s
+@@ -57,6 +58,7 @@ def role_env(role: str, specialist_urls: dict[str, str] | None = None) -> dict[s
      # U-9: the orchestrator is the entry point, so it must take the caller's user_id too;
      # otherwise it forwards A2A_USER_<context> to the specialists. Callers are IAM-authenticated.
      env["TRUST_CALLER_USER_ID"] = "true"

@@ -23,12 +23,6 @@ locals {
       title       = "Lab A04 agent invoker"
       permissions = ["aiplatform.reasoningEngines.get", "aiplatform.reasoningEngines.query"]
     }
-    # Found by measurement (T-23b): the managed runtime's telemetry setup calls Resource Manager
-    # get_project, which cloudtrace.agent does not cover.
-    project_reader = {
-      title       = "Lab A04 project reader for telemetry"
-      permissions = ["resourcemanager.projects.get"]
-    }
     state_user = {
       title = "Lab A04 session and memory user"
       permissions = [
@@ -47,11 +41,10 @@ locals {
       log_writer     = "roles/logging.logWriter"
       metric_writer  = "roles/monitoring.metricWriter"
       trace_agent    = "roles/cloudtrace.agent"
-      trace_writer   = "roles/telemetry.tracesWriter" # Telemetry API (OTLP), found by measurement
     },
   )
 
-  common_roles = ["usage_consumer", "log_writer", "metric_writer", "trace_agent", "trace_writer", "model_caller", "project_reader"]
+  common_roles = ["usage_consumer", "log_writer", "metric_writer", "trace_agent", "model_caller"]
 
   agent_roles = {
     orchestrator = concat(local.common_roles, ["agent_invoker", "state_user"])
