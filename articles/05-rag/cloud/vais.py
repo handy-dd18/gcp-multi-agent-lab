@@ -33,21 +33,26 @@ def front(path):
     return meta
 
 
-def upload(files=None, prefix="docs/", jsonl_name="docs.jsonl", overrides=None):
-    """Upload md files under prefix and write a jsonl metadata file. overrides: {doc_id: {attr: value}}"""
+def upload(src=None, prefix="docs/", jsonl_name="docs.jsonl"):
+    """Mirror the md files under src to gs://bucket/prefix (also deleting blobs that are gone) and write a jsonl."""
     from google.cloud import storage
+    src = Path(src or SRC)
     b = storage.Client(project=P).bucket(BUCKET)
-    lines = []
-    for f in sorted(files or SRC.glob("*.md")):
+    keep, lines = {prefix + jsonl_name}, []
+    for f in sorted(src.rglob("*.md")):
+        rel = f.relative_to(src).as_posix()
         m = front(f)
-        m = {**m, **(overrides or {}).get(m["doc_id"], {})}
-        blob = b.blob(prefix + f.name)
-        if blob.exists() is False or blob.download_as_text() != f.read_text(encoding="utf-8"):
+        blob = b.blob(prefix + rel)
+        keep.add(blob.name)
+        if not blob.exists() or blob.download_as_text() != f.read_text(encoding="utf-8"):
             blob.upload_from_filename(str(f), content_type="text/plain")
         sd = {k: (v if isinstance(v, (int, str)) else list(v)) for k, v in m.items() if k != "updated"}
         sd["updated"] = str(m["updated"])
-        lines.append(json.dumps({"id": m["doc_id"] + f"-v{m['version']}" if False else m["doc_id"], "structData": sd,
-                                 "content": {"mimeType": "text/plain", "uri": f"gs://{BUCKET}/{prefix}{f.name}"}}, ensure_ascii=False))
+        lines.append(json.dumps({"id": f"{m['doc_id']}-v{m['version']}", "structData": sd,
+                                 "content": {"mimeType": "text/plain", "uri": f"gs://{BUCKET}/{blob.name}"}}, ensure_ascii=False))
+    for old in list(b.list_blobs(prefix=prefix)):
+        if old.name not in keep:
+            old.delete()
     b.blob(prefix + jsonl_name).upload_from_string("\n".join(lines), content_type="application/json")
     return f"gs://{BUCKET}/{prefix}{jsonl_name}"
 
@@ -77,6 +82,15 @@ def docs():
             return out
 
 
-def search(q, n=3):
-    r = call("POST", f"{API}/{DS}/servingConfigs/default_search:search", json={"query": q, "pageSize": n})
-    return [(x["document"]["id"], x["document"].get("structData", {}).get("version")) for x in r.get("results", [])]
+def search(q, n=3, flt=None):
+    body = {"query": q, "pageSize": n, "contentSearchSpec": {"snippetSpec": {"returnSnippet": True}}}
+    if flt:
+        body["filter"] = flt
+    r = call("POST", f"{API}/{DS}/servingConfigs/default_search:search", json=body)
+    out = []
+    for x in r.get("results", []):
+        d = x["document"]; dsd = d.get("derivedStructData", {})
+        text = " ".join([a.get("content", "") for a in dsd.get("extractive_answers", [])] +
+                        [a.get("snippet", "") for a in dsd.get("snippets", [])])
+        out.append({"id": d["id"], "version": d.get("structData", {}).get("version"), "text": text})
+    return out

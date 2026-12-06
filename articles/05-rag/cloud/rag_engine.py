@@ -32,6 +32,11 @@ def unprovision():
     return r.status_code, r.text[:300]
 
 
+def serverless():
+    r = _S.patch(_CFG, json={"ragManagedDbConfig": {"serverless": {}}})
+    return r.status_code, r.text[:200]
+
+
 def create_corpus():
     cfg = rag.RagVectorDbConfig(rag_embedding_model_config=rag.RagEmbeddingModelConfig(
         vertex_prediction_endpoint=rag.VertexPredictionEndpoint(
@@ -45,12 +50,19 @@ def corpus():
             return c
 
 
-def sync_prefix(prefix="rag/", files=None):
+def sync_prefix(src=None, prefix="rag/"):
+    """Mirror the md files under src to gs://bucket/prefix, deleting blobs that are gone."""
+    src = Path(src or SRC)
     b = storage.Client(project=P).bucket(BUCKET)
-    for f in files or sorted(SRC.glob("*.md")):
-        blob = b.blob(prefix + f.name)
+    keep = set()
+    for f in sorted(src.rglob("*.md")):
+        blob = b.blob(prefix + f.relative_to(src).as_posix())
+        keep.add(blob.name)
         if not blob.exists() or blob.download_as_text() != f.read_text(encoding="utf-8"):
             blob.upload_from_filename(str(f), content_type="text/plain")
+    for old in list(b.list_blobs(prefix=prefix)):
+        if old.name not in keep:
+            old.delete()
     return f"gs://{BUCKET}/{prefix}"
 
 
