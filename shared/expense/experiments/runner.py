@@ -18,6 +18,7 @@ from .usecases import USE_CASES_ALL, UseCase
 MAX_CALLS_ENV = "EXPERIMENT_MAX_CALLS"
 DEFAULT_MAX_CALLS = 30
 ASK_TIMEOUT_SECONDS = 10.0
+REAL_MODEL_ASK_TIMEOUT_SECONDS = 60.0  # a real model takes seconds per call
 
 
 class CallLimitExceeded(RuntimeError):
@@ -65,6 +66,7 @@ async def run_scenario(
     scenario: Scenario,
     *,
     limit: int | None = None,
+    use_cases: tuple[UseCase, ...] = USE_CASES_ALL,
     ask_timeout: float = ASK_TIMEOUT_SECONDS,
     sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
 ) -> Result:
@@ -91,22 +93,23 @@ async def run_scenario(
         )
 
     try:
-        result.baseline = [await observe(uc) for uc in USE_CASES_ALL]
+        result.baseline = [await observe(uc) for uc in use_cases]
         await system.inject(scenario)
         try:
-            result.during = [await observe(uc) for uc in USE_CASES_ALL]
+            for _ in range(scenario.trials):
+                result.during += [await observe(uc) for uc in use_cases]
         finally:
             await system.recover(scenario)
         await sleep(0)
-        result.after = [await observe(uc) for uc in USE_CASES_ALL]
+        result.after = [await observe(uc) for uc in use_cases]
     finally:
         result.seconds = time.monotonic() - started
     return result
 
 
-def save(result: Result, results_dir: Path) -> Path:
+def save(result: Result, results_dir: Path, prefix: str = "") -> Path:
     results_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
-    path = results_dir / f"{result.scenario}-{stamp}.json"
+    path = results_dir / f"{prefix}{result.scenario}-{stamp}.json"
     path.write_text(json.dumps(asdict(result), ensure_ascii=False, indent=2), encoding="utf-8")
     return path

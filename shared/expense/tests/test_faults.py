@@ -126,3 +126,38 @@ async def test_fault_with_a_target_hits_only_that_agent(fault_file):
     await faults.ainject(faults.POINT_MODEL)  # no target: not hit
     with pytest.raises(faults.InjectedFault):
         await faults.ainject(faults.POINT_MODEL, target="status_agent")
+
+
+def test_drop_is_ignored_by_inject_and_reported_by_dropped(fault_file):
+    faults.activate(fault_file, [Fault(faults.POINT_SESSION_STORE, "drop", target="append_event")])
+    faults.inject(faults.POINT_SESSION_STORE, target="append_event")
+    assert faults.dropped(faults.POINT_SESSION_STORE, target="append_event")
+    assert not faults.dropped(faults.POINT_SESSION_STORE, target="get_session")
+    assert not faults.dropped(faults.POINT_MODEL)
+
+
+async def test_session_fault_can_target_one_operation(fault_file):
+    from google.adk.events.event import Event
+
+    from expense.common.state import build_session_service
+
+    service = build_session_service()
+    session = await service.create_session(app_name="a", user_id="u")
+    faults.activate(fault_file, [Fault(faults.POINT_SESSION_STORE, "error", target="append_event")])
+    assert await service.get_session(app_name="a", user_id="u", session_id=session.id)
+    with pytest.raises(InjectedFault):
+        await service.append_event(session, Event(author="user"))
+
+
+async def test_dropped_write_is_not_stored_and_reports_success(fault_file):
+    from google.adk.events.event import Event
+
+    from expense.common.state import build_session_service
+
+    service = build_session_service()
+    session = await service.create_session(app_name="a", user_id="u")
+    faults.activate(fault_file, [Fault(faults.POINT_SESSION_STORE, "drop", target="append_event")])
+    await service.append_event(session, Event(author="user"))
+    faults.clear(fault_file)
+    stored = await service.get_session(app_name="a", user_id="u", session_id=session.id)
+    assert stored.events == []

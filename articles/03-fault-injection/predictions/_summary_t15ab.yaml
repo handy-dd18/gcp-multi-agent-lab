@@ -1,0 +1,5 @@
+# T-15a、T-15b：サイレントな失敗（silent_wrong）と、応答が返らない状態（hang）の件数の予測。
+# model_flaky の 100 件（5 ユースケース × 20 回）、session_write_error の 5 件、session_write_lost の 5 件。
+silent_wrong: 0
+hang: 0
+confidence: 低   # 特に session_write_lost は、履歴が空になったときの ADK の挙動を確かめていない

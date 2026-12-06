@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import Any
 
+import httpx
 from google.adk.a2a import _compat
 from google.adk.a2a.converters.request_converter import convert_a2a_request_to_agent_run_request
 from google.adk.agents import BaseAgent
@@ -49,16 +51,44 @@ def user_id_meta(context: Any, message: Any) -> dict[str, Any]:
     return {USER_ID_KEY: context.user_id}
 
 
+CALLER_TOKEN_ENV = "A2A_CALLER_TOKEN"  # client side: the bearer token to present
+ACCEPTED_TOKENS_FILE_ENV = "A2A_ACCEPTED_TOKENS_FILE"  # server side: one accepted token per line
+
+
 def remote_specialist(name: str, url: str | None = None) -> RemoteA2aAgent:
     """A client for a specialist published over A2A. Its name must equal the local agent's,
     so that the orchestrator's tool names do not depend on the mode."""
     base = url or specialist_url(name)
+    timeout = float(os.environ.get(A2A_TIMEOUT_ENV, DEFAULT_A2A_TIMEOUT))
+    token = os.environ.get(CALLER_TOKEN_ENV)
+    client = (
+        httpx.AsyncClient(timeout=timeout, headers={"Authorization": f"Bearer {token}"})
+        if token
+        else None
+    )
     return RemoteA2aAgent(
         name=name,
         agent_card=base + AGENT_CARD_PATH,
         a2a_request_meta_provider=user_id_meta,
-        timeout=float(os.environ.get(A2A_TIMEOUT_ENV, DEFAULT_A2A_TIMEOUT)),
+        timeout=timeout,
+        httpx_client=client,
     )
+
+
+def _accepted_tokens() -> set[str]:
+    path = Path(os.environ[ACCEPTED_TOKENS_FILE_ENV])
+    return set(path.read_text(encoding="utf-8").split()) if path.exists() else set()
+
+
+async def _require_token(request: Request, call_next: Any) -> Any:
+    """Lab only (auth_denied, local): A2A calls (POST) must carry an accepted bearer token.
+    The agent card (GET) stays public. Emptying the accepted-tokens file revokes the caller
+    without restarting the server, as removing a role does in the cloud."""
+    if request.method == "POST":
+        sent = request.headers.get("authorization", "").removeprefix("Bearer ").strip()
+        if not sent or sent not in _accepted_tokens():
+            return PlainTextResponse("caller is not authorized", status_code=403)
+    return await call_next(request)
 
 
 def trusting_request_converter(request: Any, part_converter: Any) -> Any:
@@ -131,6 +161,8 @@ def build_a2a_app(role: str, host: str, port: int) -> Starlette:
         agent_executor_factory=factory,
     )
     app.add_middleware(BaseHTTPMiddleware, dispatch=_inject_a2a_server_fault)
+    if os.environ.get(ACCEPTED_TOKENS_FILE_ENV):
+        app.add_middleware(BaseHTTPMiddleware, dispatch=_require_token)
     if os.environ.get(DEBUG_ROUTES_ENV, "").lower() == "true":
         app.add_route("/_debug/session", _session_debug_route(role, runner), methods=["GET"])
     return app
