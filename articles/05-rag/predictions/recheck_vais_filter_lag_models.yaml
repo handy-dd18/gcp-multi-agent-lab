@@ -1,0 +1,13 @@
+# 再測定（記事 5 の「確認できていない」3 項目）。実測の前に書く想定。
+scenario: recheck_vais_filter_lag_models
+predictions:
+  filter_default_schema: rejected               # 既定のスキーマでは、属性による絞り込みは使えない（以前の試行の記憶による。確度は中）
+  filter_after_schema_indexable: works          # スキーマで属性を絞り込み可能にすると使える（確度は中）
+  filter_c3_after_incremental: excluded         # 属性を exec に変えて INCREMENTAL で取り込むと、営業向けの絞り込みで領収書の規程が除かれる（確度は中）
+  filter_c3_before_incremental: returned        # 取り込み前は、営業向けの絞り込みでも領収書の規程が返る（古い属性のため。確度は高）
+  full_delete_search_lag: "5分以内"             # FULL のあと、検索が消えた文書を返さなくなるまで（確度は低）
+  gemini-2.5-flash@us-central1: not_found       # 以前の試行で 404（記録なし）
+  gemini-2.5-flash@global: unknown              # 未確認。使える可能性も、使えない可能性もある
+  gemini-3.5-flash-lite@us-central1: not_found  # 以前の試行で 404（記録なし）
+  gemini-3.5-flash-lite@global: ok              # 検証6で動いた
+confidence: 中〜低
