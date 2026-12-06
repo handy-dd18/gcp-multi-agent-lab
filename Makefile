@@ -11,7 +11,7 @@ ADC       ?= $(HOME)/.config/gcloud/application_default_credentials.json
 
 .DEFAULT_GOAL := help
 .PHONY: help auth setup lint fmt test check web docker-build docker-run \
-        tf-init tf-plan tf-apply deploy deploy-dry-run deploy-image query list delete clean
+        tmp-check tmp-create tmp-destroy tf-init tf-plan tf-apply deploy deploy-dry-run deploy-image query list delete clean
 
 help: ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n",$$1,$$2}'
@@ -74,6 +74,15 @@ list: ## List Agent Runtime resources
 
 delete: ## Delete the deployed Agent Runtime
 	cd $(AGENT_DIR) && uv run python -m deploy.cli delete
+
+tmp-check: ## Fail if labelled temporary cloud resources remain
+	cd shared/expense && uv run python -m experiments.tmp_resources check
+
+tmp-create: ## Create temporary resources (stops if any remain); infra/temporary
+	cd shared/expense && uv run python -m experiments.tmp_resources create
+
+tmp-destroy: ## Destroy temporary resources; then run tmp-check
+	cd shared/expense && uv run python -m experiments.tmp_resources destroy
 
 clean: ## Remove caches
 	find . -name __pycache__ -not -path '*/.venv/*' -prune -exec rm -rf {} +

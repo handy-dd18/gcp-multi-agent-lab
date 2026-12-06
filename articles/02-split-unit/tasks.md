@@ -20,8 +20,9 @@
   - 完了条件：三つが順に起動するときの応答時間の表がある
 - [ ] T-24 一時リソース（PostgreSQL 互換）で、A2A タスクストアの「メモリ」と「DB」を比べる（COST-02、03）
   - 完了条件：比べた結果の表がある。作成から削除までを同じ日に行い、`make tmp-check` が通る
-- [ ] T-25 `make tmp-create`、`tmp-check`、`tmp-destroy` を実装する（COST-02、03）
+- [x] T-25 `make tmp-create`、`tmp-check`、`tmp-destroy` を実装する（COST-02、03）
   - 完了条件：T-24 の前に完了している。残っているときに作成が止まるテストが通る
+  - 結果（2026-12-06）：`shared/expense/experiments/tmp_resources.py`、`make tmp-check|tmp-create|tmp-destroy`、`infra/temporary/`（Cloud SQL の PostgreSQL。`terraform validate` は通過）。テスト 5 件が通る（残っているとき作成が `apply` の前に止まる、一覧の失敗を「残っていない」と読まない、を含む）。**未確認**：実際の `gcloud` の一覧（特に `alloydb clusters list` のリージョン指定）と `terraform apply`。マシンの種類（`tier`）と料金は、T-24 の作成の前に公式の料金ページで確認して決める
 - [x] T-27 無料トライアルの開始日と解約期限を確認する
   - 日付と金額は、手元で管理する
 - [ ] T-28 個人の Google アカウントで、GE App を作成できるかを確認する（U-11、GEA-01）
