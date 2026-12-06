@@ -1,0 +1,14 @@
+# Written before the re-measurement of the cloud auth_denied (verification 6).
+# `get` is the resource fetch; `query` is stream_query on a handle fetched while the role was granted.
+granted:
+  get: success
+  query: success
+after_revoke:
+  both_keep_succeeding_for_a_while: true
+  get_denied_after_seconds: [30, 180]
+  query_denied_after_seconds: [30, 180]
+  get_error: "403 PERMISSION_DENIED, aiplatform.reasoningEngines.get"
+  query_error: "403 PERMISSION_DENIED, aiplatform.reasoningEngines.query"
+after_restore:
+  get_success_after_seconds: [20, 180]
+  query_success_after_seconds: [20, 180]
