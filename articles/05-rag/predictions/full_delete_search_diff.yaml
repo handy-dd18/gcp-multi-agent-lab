@@ -1,0 +1,10 @@
+# FULL のあとの検索が、データストアで違った原因の切り分け。実測の前に書く想定。
+# A: 文書を消して、すぐ FULL（2つ目のデータストアと同じ手順。完了直後から返らなかった）
+# B: 文書を消して INCREMENTAL、続けて FULL（1つ目と同じ手順。FULL の直後に返った）
+# A, B を同じデータストアで交互に2回ずつ。取り込み完了後、3秒おきに最大10分検索する。
+scenario: full_delete_search_diff
+predictions:
+  A_search_returns_deleted_right_after_import: false
+  B_search_returns_deleted_right_after_import: true    # 手順の違い（INCREMENTAL を挟むと、FULL の取り込みに本文の変更がなく短時間で終わる）が原因と想定
+  B_disappears_within: "5分以内"
+confidence: 低
