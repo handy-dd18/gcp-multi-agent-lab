@@ -31,7 +31,7 @@
     - ロールを外す（`terraform apply` が 21:38:01 に完了、所要 17 秒）：約 13 秒おきに呼んで、7 回（21:39:24 まで、外してから 83 秒後まで）は成功し続け、21:39:37（96 秒後）から `403 PERMISSION_DENIED`。文面は `Permission 'aiplatform.reasoningEngines.get' denied on resource ...`。拒否は `get`（リソースの取得）で起き、`query` には進まない。失敗の所要時間は 1.7 秒。反映の遅れは、測定の間隔（約 13 秒）の分だけ幅がある
     - ロールを戻す（`terraform apply` が 21:40:29 に完了）：4 回失敗（21:41:09 まで、40 秒後まで）したあと、21:41:22（53 秒後）から成功
     - 測っていないこと：専門エージェントを A2A で使う orchestrator 経由の経路（`sample_agent` は A2A の専門エージェントではない）。`stream_query` の呼び出し自体の拒否の形（拒否が `get` で起きたため）
-    - 削除と確認（2026-12-06 21:5x）：`sample-agent-a03` の Agent Runtime を削除、`terraform destroy` で 12 件を削除。一覧で、a03 の Agent Runtime、サービスアカウント、プロジェクトの IAM の付与がいずれも 0 件、Terraform の state も 0 件。Artifact Registry のリポジトリは作られていない。カスタムロール `a03faultInvokerV1` は削除済みの状態（同じ ID は 7 日後の 2026-12-13 以降に再利用できる）。他の記事の資源（Agent Runtime、ロール、バケット）には触れていない
+    - 削除と確認（2026-12-06、測定の直後）：`sample-agent-a03` の Agent Runtime を削除、`terraform destroy` で 12 件を削除。一覧で、a03 の Agent Runtime、サービスアカウント、プロジェクトの IAM の付与がいずれも 0 件、Terraform の state も 0 件。Artifact Registry のリポジトリは作られていない。カスタムロール `a03faultInvokerV1` は削除済みの状態（同じ ID は 7 日後の 2026-12-13 以降に再利用できる）。他の記事の資源（Agent Runtime、ロール、バケット）には触れていない
     - 費用：公式の単価（Agent Platform の料金ページ。Agent Compute 0.085 ドル/vCPU 時、Agent Memory 0.009 ドル/GiB 時、秒単位、ターン間の待機は課金なし）で、数分の利用は 0.05 ドル未満。Cloud Build の費用は未確認。実績は請求画面で確認する（反映に遅れがあるので、後で追記する）
 - [x] T-17 スタブモデルと実モデルで、障害注入の分類が一致するかを確かめる（U-12）
   - 完了条件：不一致の項目の一覧がある。実モデルでの実行は `MAX_CALLS` の範囲内で行う
