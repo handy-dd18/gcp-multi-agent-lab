@@ -66,6 +66,7 @@ async def run_scenario(
     scenario: Scenario,
     *,
     limit: int | None = None,
+    use_cases: tuple[UseCase, ...] = USE_CASES_ALL,
     ask_timeout: float = ASK_TIMEOUT_SECONDS,
     sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
 ) -> Result:
@@ -92,15 +93,15 @@ async def run_scenario(
         )
 
     try:
-        result.baseline = [await observe(uc) for uc in USE_CASES_ALL]
+        result.baseline = [await observe(uc) for uc in use_cases]
         await system.inject(scenario)
         try:
             for _ in range(scenario.trials):
-                result.during += [await observe(uc) for uc in USE_CASES_ALL]
+                result.during += [await observe(uc) for uc in use_cases]
         finally:
             await system.recover(scenario)
         await sleep(0)
-        result.after = [await observe(uc) for uc in USE_CASES_ALL]
+        result.after = [await observe(uc) for uc in use_cases]
     finally:
         result.seconds = time.monotonic() - started
     return result

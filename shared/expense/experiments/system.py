@@ -51,6 +51,7 @@ class LocalSystem(System):
         model_backend: str = "stub",
         max_llm_calls: int | None = None,
         auth: bool = False,
+        a2a_timeout: float = A2A_TIMEOUT_SECONDS,
     ) -> None:
         self.mode = mode
         self.max_llm_calls = max_llm_calls  # per question, for the orchestrator (real model runs)
@@ -62,7 +63,7 @@ class LocalSystem(System):
         self.memory = None
         self._seeded = False
         os.environ[faults.FAULT_FILE_ENV] = str(self.fault_file)
-        os.environ[A2A_TIMEOUT_ENV] = str(A2A_TIMEOUT_SECONDS)
+        os.environ[A2A_TIMEOUT_ENV] = str(a2a_timeout)
         os.environ["MODEL_BACKEND"] = model_backend
         os.environ["ORCHESTRATION_MODE"] = mode
         self.auth = auth
