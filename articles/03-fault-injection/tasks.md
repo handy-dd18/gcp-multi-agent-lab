@@ -24,7 +24,8 @@
 - [ ] T-22c `auth_denied` のクラウド版（記事 3 で実施。記事 4 の T-22 とは別のリソース）
   - 完了条件：呼び出し元のサービスアカウントのロールを外す→呼ぶ→戻す→呼ぶ、の失敗の形、効くまでの遅延、復旧までの時間を記録し、削除を確認してある
   - 資源：`infra/` の Terraform（`a03-fault-*` のサービスアカウント 2 つ、カスタムロール `a03FaultInvokerV1`）。`terraform plan` は 12 件の追加（確認済み）。作成・デプロイは、承認と go のあと。削除後 7 日はカスタムロール ID を再利用できない
-  - 未確認：カスタムコンテナの Agent Runtime で A2A を公開できるか（U-7）。公開できなければ、既存の `sample_agent` のデプロイで IAM の拒否だけを測る
+  - A2A の公開（U-7）：`shared/expense` には Dockerfile も、Agent Runtime のコンテナ契約（`/api/reasoning_engine` 系）のサーバーもなく、今すぐ A2A でデプロイする経路はない。実装すると大きな追加になるので、既存の `agents/sample_agent` をデプロイし、IAM の拒否が呼び出し側から見える形だけを測る（orchestrator 経由の経路は測らない。記事にもそう書く）。手順は `infra/README.md`、測定スクリプトは `agents/sample_agent/deploy/auth_denied_probe.py`（クラウドでは未実行）
+  - 注意：デプロイの `.env` の既定値は共有の名前とサービスアカウントなので、`AGENT_DISPLAY_NAME=sample-agent-a03` などを環境変数で与える
 - [ ] T-17 スタブモデルと実モデルで、障害注入の分類が一致するかを確かめる（U-12）
   - 完了条件：不一致の項目の一覧がある。実モデルでの実行は `MAX_CALLS` の範囲内で行う
   - 計画：`--model gemini` で `specialist_down`、`a2a_timeout`、`session_store_unavailable` を実行する（`model_429` などモデル内の注入は実モデルでは行えない。`session_write_lost` は LLM 呼び出しを 500 回まで繰り返して費用が膨らむので行わない）。基準を先に 3 回測る。質問ごとの LLM 呼び出し上限は 20、待ち時間は 60 秒、`EXPERIMENT_MAX_CALLS=70`。モデルは既定の `gemini-3.5-flash-lite`。単価（公式の料金ページ、Agent Platform の Gemini 3.5 Flash-Lite、標準、global）：入力 0.30 ドル、出力（思考を含む）2.50 ドル／100 万トークン。非 global は約 10% 増。約 250 回の呼び出しで、入力 50 万、出力 7.5 万トークンなら約 0.34 ドル。上限の 5 倍でも約 1.7 ドルで、無料クレジット残高（約 4.7 万円）の範囲に収まる
