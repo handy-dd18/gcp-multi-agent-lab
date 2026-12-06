@@ -43,3 +43,12 @@ def test_mcp_secret_injected_as_secret_ref():
 def test_invalid_settings(env):
     with pytest.raises(SystemExit):
         DeploySettings.from_env(env)
+
+
+def test_runtime_enable_telemetry_sets_the_documented_variable():
+    from deploy.settings import TELEMETRY_ENV_VAR, DeploySettings
+
+    base = {"GOOGLE_CLOUD_PROJECT": "p"}
+    assert TELEMETRY_ENV_VAR not in DeploySettings.from_env(base).env_vars
+    on = DeploySettings.from_env({**base, "RUNTIME_ENABLE_TELEMETRY": "true"})
+    assert on.env_vars[TELEMETRY_ENV_VAR] == "true"

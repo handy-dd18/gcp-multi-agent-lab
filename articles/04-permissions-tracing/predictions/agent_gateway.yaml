@@ -1,0 +1,11 @@
+# T-26：Agent Gateway は、このプロジェクトで使えるか（U-10）。
+# 実測の前に書く予測。
+scenario: agent_gateway
+items:
+  G-1:
+    question: 個人の Google アカウントのプロジェクトで、Agent Gateway を作成できるか
+    prediction: unavailable
+    confidence: 低   # 組織やプレビューの申し込みが要る可能性があると推測している。公式ドキュメントを読んでいない
+not_measured:
+  - 公式ドキュメントの確認（ローカル）
+  - コンソールでの利用可否（承認後）
