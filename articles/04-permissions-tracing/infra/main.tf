@@ -25,11 +25,7 @@ locals {
     }
     state_user = {
       title = "Lab A04 session and memory user"
-      permissions = [
-        "aiplatform.sessions.create", "aiplatform.sessions.get", "aiplatform.sessions.list",
-        "aiplatform.sessions.run", "aiplatform.sessions.update",
-        "aiplatform.memories.generate", "aiplatform.memories.retrieve",
-      ]
+      permissions = var.state_permissions
     }
   }
 

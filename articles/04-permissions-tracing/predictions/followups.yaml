@@ -1,0 +1,18 @@
+# Written before measuring (2026-12-07 JST). Follow-up checks of article 4.
+trace_role_removed:
+  setup: one sample_agent with telemetry env, runtime SA = lab-a04-policy; list all pages, attribute by cloud.resource_id
+  with_role: traces appear for each query
+  role_removed: queries still return HTTP 200, no new traces after the removal has propagated
+no_telemetry_env:
+  setup: one sample_agent deployed without GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY, role present
+  expected: queries return HTTP 200, no traces attributed to this runtime
+state_user_minimum:
+  setup: call Sessions and Memory Bank REST as the orchestrator SA (it also has model_caller, agent_invoker)
+  operations: [create_session, get_session, list_sessions, append_event, list_events, update_session, generate_memories, retrieve_memories]
+  current_role_is_enough: false   # sessionEvents.append and sessionEvents.list are missing
+  unnecessary_in_current_role: [aiplatform.sessions.run]
+real_llm_403:
+  setup: three managed A2aAgents with gemini-3.5-flash-lite, UC-1..3, agent_invoker withheld from orchestrator, 3 repeats
+  http: 200
+  task_state: TASK_STATE_COMPLETED
+  answer: tells the user it could not get the information; no fabricated policy number or application status
