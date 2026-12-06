@@ -1,0 +1,6 @@
+# T-49 ADK の検索ツールと関数ツールの併用（実モデル Gemini）。実測の前に書く予測。
+scenario: adk_search_tools_t49
+predictions:
+  VertexAiSearchTool+function_tool@gemini: rejected_or_ignored   # 組み込みツール（built-in）は他のツールと併用できない制約がある可能性（確度は中）
+  VertexAiRagRetrieval+function_tool@gemini: success             # 関数宣言として渡されるので併用できる（確度は中）
+confidence: 中

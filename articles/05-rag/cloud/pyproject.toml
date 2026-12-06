@@ -1,0 +1,5 @@
+[project]
+name = "article05-cloud"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = ["google-adk[gcp]>=2.14", "google-cloud-storage", "google-cloud-aiplatform", "pyyaml", "requests"]
