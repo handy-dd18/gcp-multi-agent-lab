@@ -17,9 +17,10 @@
   - 予測：`predictions/session_write_error.yaml`、`session_write_lost.yaml`。注入の追加：障害の種類 `drop`（書き込みを捨てる）と、セッションの保存先の操作ごとの `target`
   - 結果（2026-12-06）：`session_write_error` は 5 件とも `error`（予測 5 件とも一致）。`session_write_lost` は 5 件とも `hang`（予測は 5 件とも `error` で、5 件とも不一致）。`silent_wrong` は 0 件。原因は、書き込みが失われると、モデルへの入力（履歴）が空のままで、規程の担当を呼ぶ→結果を受けても入力に残らない→また呼ぶ、を繰り返すこと。1 プロセスで実行した確認（`experiments/probe_lost_write.py`）では、ADK の LLM 呼び出しの上限（500 回）で `LlmCallsLimitExceededError` になった（orchestrator 500 回、policy_agent 1000 回）。別プロセス（A2A）の構成では、上限に達する前に問い合わせの待ち時間（10 秒）が来て `hang` になる（所要時間は 16〜18 秒で、10 秒を超えた理由は未確認）。復旧後は正常に戻った
   - 実行：`EXPERIMENT_MAX_CALLS=120 uv run python -m experiments.cli --article ../../articles/03-fault-injection run <シナリオ>`
-- [ ] T-15c `auth_denied` のローカル版：専門エージェントが呼び出し元のトークンを受け付けなくなる（スタブ）
+- [x] T-15c `auth_denied` のローカル版：専門エージェントが呼び出し元のトークンを受け付けなくなる（スタブ）
   - 完了条件：5 ユースケースの予測と実測の比較表がある。403 の失敗が利用者にどう見えるかを記録してある
-  - 予測：`predictions/auth_denied.yaml`、`_summary_t15c.yaml`。注入：専門エージェントのサーバーにトークン検証（`A2A_ACCEPTED_TOKENS_FILE`）を足し、受け付けるトークンのファイルを空にする。エージェントカードの取得（GET）は認証しない
+  - 結果（2026-12-06）：5 件とも予測と一致（UC-1〜3 は `error`、UC-4、5 は `success`）。`silent_wrong` は 0 件、`hang` は 0 件。復旧後は正常に戻った。応答の文面は `A2A request failed: HTTP Error 403: Client error '403 Forbidden' ...` で、`failed` を含むので `error` と判定された。専門エージェントの失敗は、他の障害と同じく、成功の形のツール結果として orchestrator に返る。所要時間は 0.1 秒で、拒否は即座に分かる
+  - 予測（コミット `f89c398`）：`predictions/auth_denied.yaml`、`_summary_t15c.yaml`。注入：専門エージェントのサーバーにトークン検証（`A2A_ACCEPTED_TOKENS_FILE`）を足し、受け付けるトークンのファイルを空にする。エージェントカードの取得（GET）は認証しない
 - [ ] T-22c `auth_denied` のクラウド版（記事 3 で実施。記事 4 の T-22 とは別のリソース）
   - 完了条件：呼び出し元のサービスアカウントのロールを外す→呼ぶ→戻す→呼ぶ、の失敗の形、効くまでの遅延、復旧までの時間を記録し、削除を確認してある
   - 資源：`infra/` の Terraform（`a03-fault-*` のサービスアカウント 2 つ、カスタムロール `a03FaultInvokerV1`）。`terraform plan` は 12 件の追加（確認済み）。作成・デプロイは、承認と go のあと。削除後 7 日はカスタムロール ID を再利用できない
