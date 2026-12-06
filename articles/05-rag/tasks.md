@@ -74,3 +74,8 @@
 - Gemini: gemini-2.5-flash は us-central1・global とも404、gemini-3.5-flash-lite は global のみ応答（results/recheck/models.json）。
 - 実施せず（ユーザーの指示待ち）: 2つのデータストアで結果が異なる原因の切り分け（データストアの再作成と待機を伴う）。
 - 削除確認: データストア policy-docs-a05b、バケット（a05b と自動作成の import_document）、いずれも一覧で0件。
+
+## FULL のあとの検索の差の切り分け（2026-12-07 朝）
+- A（削除してすぐ FULL）と B（INCREMENTAL を挟む）を交互に2回ずつ。4回とも、FULL の完了後 5〜35 秒まで消した文書が返る検索があった（1回目は完了直後には出ず、あとで出た）。results/recheck/full_diff.json。
+- 想定（手順の違いが原因）は外れ。以前の差は、検索への反映の遅れと揺れで、確認が1回だけだったためと考えられる。
+- 資源（データストア policy-docs-a05c、バケット、import_document）は削除し、記事5の分が0件であることを確認。
