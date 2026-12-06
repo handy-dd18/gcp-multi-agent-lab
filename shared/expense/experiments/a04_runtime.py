@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -149,10 +150,18 @@ def run_traces(since: str) -> None:
             {
                 "trace": t["traceId"][:8],
                 "spans": len(names),
+                "resources": sorted(
+                    {
+                        sp["labels"]["cloud.resource_id"].rsplit("/", 1)[-1]
+                        for sp in t["spans"]
+                        if "cloud.resource_id" in sp.get("labels", {})
+                    }
+                ),
                 "invoke_agent": sorted({n for n in names if n.startswith("invoke_agent")}),
                 "roots": sum(1 for sp in t["spans"] if not sp.get("parentSpanId")),
             }
         )
+    print(f"pages={pages} complete={not token}", file=sys.stderr)
     print(json.dumps(sorted(rows, key=lambda r: -r["spans"]), ensure_ascii=False, indent=1))
 
 

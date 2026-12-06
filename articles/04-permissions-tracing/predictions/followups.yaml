@@ -16,3 +16,8 @@ real_llm_403:
   http: 200
   task_state: TASK_STATE_COMPLETED
   answer: tells the user it could not get the information; no fabricated policy number or application status
+# Added after the no_telemetry_env run (traces appeared; the deployed spec had the variable "true").
+# Written before deploying the next one.
+telemetry_false:
+  setup: same sample_agent with GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY=false
+  expected: queries return HTTP 200, no traces attributed to this runtime
