@@ -7,6 +7,7 @@
   - 完了条件：`terraform plan` で、エージェントごとの SA とロールが出る。ロールを外したときの失敗の仕方を記録する（`auth_denied`）
 - [ ] T-23 Cloud Trace で、一つの問い合わせを一本のトレースで追えるかを確かめる（CLD-03）
   - 完了条件：トレースの画面の確認結果を、識別子を消して記録する
+  - ローカル（2026-12-06、スタブモデル、A2A の 3 プロセス、UC-3）：`uv run python -m experiments.trace_local --out DIR [--propagation]`（`shared/expense`）。伝播の計装なしでは、プロセスごとに別のトレース（orchestrator、policy_agent、status_agent の各 1 本）。`TRACE_PROPAGATION=true`（httpx と Starlette の計装）では、3 サービスにまたがる 1 本のトレース（305 スパン、根 1、親の欠けたスパン 0）。orchestrator の `execute_tool policy_agent` から専門エージェントの `invoke_agent` まで、親子でつながった。Cloud Trace の画面は未確認
 - [ ] T-26 Agent Gateway が使えるかを確認する（U-10）
   - 完了条件：結果を design.md に書く。使えれば、記事 4 の付録の材料にする
 - [ ] T-33 記事 4：権限の分離とトレース（T-22、T-23、T-26）
