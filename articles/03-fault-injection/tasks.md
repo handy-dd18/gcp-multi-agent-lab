@@ -21,11 +21,18 @@
   - 完了条件：5 ユースケースの予測と実測の比較表がある。403 の失敗が利用者にどう見えるかを記録してある
   - 結果（2026-12-06）：5 件とも予測と一致（UC-1〜3 は `error`、UC-4、5 は `success`）。`silent_wrong` は 0 件、`hang` は 0 件。復旧後は正常に戻った。応答の文面は `A2A request failed: HTTP Error 403: Client error '403 Forbidden' ...` で、`failed` を含むので `error` と判定された。専門エージェントの失敗は、他の障害と同じく、成功の形のツール結果として orchestrator に返る。所要時間は 0.1 秒で、拒否は即座に分かる
   - 予測（コミット `f89c398`）：`predictions/auth_denied.yaml`、`_summary_t15c.yaml`。注入：専門エージェントのサーバーにトークン検証（`A2A_ACCEPTED_TOKENS_FILE`）を足し、受け付けるトークンのファイルを空にする。エージェントカードの取得（GET）は認証しない
-- [ ] T-22c `auth_denied` のクラウド版（記事 3 で実施。記事 4 の T-22 とは別のリソース）
+- [x] T-22c `auth_denied` のクラウド版（記事 3 で実施。記事 4 の T-22 とは別のリソース）
   - 完了条件：呼び出し元のサービスアカウントのロールを外す→呼ぶ→戻す→呼ぶ、の失敗の形、効くまでの遅延、復旧までの時間を記録し、削除を確認してある
-  - 資源：`infra/` の Terraform（`a03-fault-*` のサービスアカウント 2 つ、カスタムロール `a03FaultInvokerV1`）。`terraform plan` は 12 件の追加（確認済み）。作成・デプロイは、承認と go のあと。削除後 7 日はカスタムロール ID を再利用できない
+  - 資源：`infra/` の Terraform（`a03-fault-*` のサービスアカウント 2 つ、カスタムロール `a03faultInvokerV1`）。`terraform plan` は 12 件の追加（確認済み）。作成・デプロイは、承認と go のあと。削除後 7 日はカスタムロール ID を再利用できない
   - A2A の公開（U-7）：`shared/expense` には Dockerfile も、Agent Runtime のコンテナ契約（`/api/reasoning_engine` 系）のサーバーもなく、今すぐ A2A でデプロイする経路はない。実装すると大きな追加になるので、既存の `agents/sample_agent` をデプロイし、IAM の拒否が呼び出し側から見える形だけを測る（orchestrator 経由の経路は測らない。記事にもそう書く）。手順は `infra/README.md`、測定スクリプトは `agents/sample_agent/deploy/auth_denied_probe.py`（クラウドでは未実行）
   - 注意：デプロイの `.env` の既定値は共有の名前とサービスアカウントなので、`AGENT_DISPLAY_NAME=sample-agent-a03` などを環境変数で与える
+  - 結果（2026-12-06、日本時間、`sample_agent` を `sample-agent-a03` としてデプロイ、`gemini-3.5-flash-lite`、最小 0・最大 1、1 vCPU・2GiB）：
+    - 権限あり：3 回とも成功（所要 1〜4 秒）。応答は `output.content.parts[].text` に入る
+    - ロールを外す（`terraform apply` が 21:38:01 に完了、所要 17 秒）：約 13 秒おきに呼んで、7 回（21:39:24 まで、外してから 83 秒後まで）は成功し続け、21:39:37（96 秒後）から `403 PERMISSION_DENIED`。文面は `Permission 'aiplatform.reasoningEngines.get' denied on resource ...`。拒否は `get`（リソースの取得）で起き、`query` には進まない。失敗の所要時間は 1.7 秒。反映の遅れは、測定の間隔（約 13 秒）の分だけ幅がある
+    - ロールを戻す（`terraform apply` が 21:40:29 に完了）：4 回失敗（21:41:09 まで、40 秒後まで）したあと、21:41:22（53 秒後）から成功
+    - 測っていないこと：専門エージェントを A2A で使う orchestrator 経由の経路（`sample_agent` は A2A の専門エージェントではない）。`stream_query` の呼び出し自体の拒否の形（拒否が `get` で起きたため）
+    - 削除と確認（2026-12-06 21:5x）：`sample-agent-a03` の Agent Runtime を削除、`terraform destroy` で 12 件を削除。一覧で、a03 の Agent Runtime、サービスアカウント、プロジェクトの IAM の付与がいずれも 0 件、Terraform の state も 0 件。Artifact Registry のリポジトリは作られていない。カスタムロール `a03faultInvokerV1` は削除済みの状態（同じ ID は 7 日後の 2026-12-13 以降に再利用できる）。他の記事の資源（Agent Runtime、ロール、バケット）には触れていない
+    - 費用：公式の単価（Agent Platform の料金ページ。Agent Compute 0.085 ドル/vCPU 時、Agent Memory 0.009 ドル/GiB 時、秒単位、ターン間の待機は課金なし）で、数分の利用は 0.05 ドル未満。Cloud Build の費用は未確認。実績は請求画面で確認する（反映に遅れがあるので、後で追記する）
 - [x] T-17 スタブモデルと実モデルで、障害注入の分類が一致するかを確かめる（U-12）
   - 完了条件：不一致の項目の一覧がある。実モデルでの実行は `MAX_CALLS` の範囲内で行う
   - 計画：`--model gemini` で `specialist_down`、`a2a_timeout`、`session_store_unavailable` を実行する（`model_429` などモデル内の注入は実モデルでは行えない。`session_write_lost` は LLM 呼び出しを 500 回まで繰り返して費用が膨らむので行わない）。基準を先に 3 回測る。質問ごとの LLM 呼び出し上限は 20、待ち時間は 60 秒、`EXPERIMENT_MAX_CALLS=70`。モデルは既定の `gemini-3.5-flash-lite`。単価（公式の料金ページ、Agent Platform の Gemini 3.5 Flash-Lite、標準、global）：入力 0.30 ドル、出力（思考を含む）2.50 ドル／100 万トークン。非 global は約 10% 増。約 250 回の呼び出しで、入力 50 万、出力 7.5 万トークンなら約 0.34 ドル。上限の 5 倍でも約 1.7 ドルで、無料クレジット残高（約 4.7 万円）の範囲に収まる

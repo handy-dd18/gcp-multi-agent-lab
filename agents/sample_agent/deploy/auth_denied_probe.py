@@ -31,12 +31,16 @@ def one_call(client, name: str, message: str) -> str:
     begin = time.monotonic()
     try:
         runtime = client.runtimes.get(name=name)
-        text = ""
+        text, events, first = "", 0, ""
         for event in runtime.stream_query(user_id="probe", message=message):
-            content = event.get("content") if isinstance(event, dict) else None
+            events += 1
+            if events == 1:
+                first = repr(event)[:150]
+            payload = event.get("output", event) if isinstance(event, dict) else {}
+            content = payload.get("content")
             for part in (content or {}).get("parts", []):
                 text += part.get("text", "")
-        outcome = f"ok: {text[:60]!r}"
+        outcome = f"ok: events={events} text={text[:60]!r} first={first!r}"
     except Exception as exc:  # the form of the failure is what we record
         outcome = f"{type(exc).__name__}: {str(exc)[:160]!r}"
     return f"{time.monotonic() - begin:5.1f}s  {outcome}"

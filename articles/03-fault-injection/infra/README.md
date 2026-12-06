@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | サービスアカウント | `a03-fault-runtime` | デプロイした専門エージェントが動く ID |
 | サービスアカウント | `a03-fault-caller` | 呼び出し側の ID。この ID のロールを外す |
-| カスタムロール | `a03FaultInvokerV1` | Agent Runtime を呼ぶ権限だけ。削除後 7 日は同じ ID を使えない（`custom_role_suffix` を変える） |
+| カスタムロール | `a03faultInvokerV1` | Agent Runtime を呼ぶ権限だけ。削除後 7 日は同じ ID を使えない（`custom_role_suffix` を変える） |
 
 ## 使い方（クラウドの操作は承認後）
 
