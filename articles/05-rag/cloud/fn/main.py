@@ -7,7 +7,7 @@ import functions_framework
 import vertexai
 from vertexai import rag
 
-PROJECT = os.environ["GOOGLE_CLOUD_PROJECT"]
+PROJECT = os.environ["PROJECT_ID"]  # set by the deploy; Cloud Run functions do not set GOOGLE_CLOUD_PROJECT
 BUCKET = os.environ["DOCS_BUCKET"]
 CORPUS = os.environ.get("CORPUS_NAME", "policy-docs-a05")
 vertexai.init(project=PROJECT, location="us-central1")
