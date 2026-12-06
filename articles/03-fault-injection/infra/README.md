@@ -32,4 +32,4 @@ terraform destroy                              # 削除
 5. `terraform apply -var grant_caller_role=true` を実行し、成功に戻るまでの時間を記録する
 6. 後片付け：`make delete`（Agent Runtime）、`terraform destroy`、一覧で残りがないことを確認、`make tmp-check`
 
-`auth_denied_probe.py` は、まだクラウドに対して実行していない。
+ロールを外して戻す測定は `deploy.auth_denied_measure`（`--infra`、`--out`、`--` のあとに Terraform の引数）で行う。作り直すときは、削除後 7 日以内なら `-var custom_role_suffix=<別の値>` を付ける。
