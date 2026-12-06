@@ -7,6 +7,7 @@
   - 完了条件：`terraform plan` で、エージェントごとの SA とロールが出る。ロールを外したときの失敗の仕方を記録する（`auth_denied`）
   - 2026-12-06：`terraform apply` 済み（27 リソース。SA 3、カスタムロール 3、付与 21）。`sample_agent` を `lab-a04-policy` の SA でデプロイ（`sample-agent-a04`、最小 0、最大 1）。orchestrator の SA を借用した呼び出し（`experiments/invoke_as.py`）は HTTP 200。ロール剥奪の測定は、記事 3 の IAM 操作の完了の連絡を待つ
   - ロール剥奪（2026-12-06 21:44〜21:55 JST）：orchestrator の SA から `agent_invoker`（`aiplatform.reasoningEngines.query`）を外すと、同じ呼び出しが HTTP 403（`PERMISSION_DENIED`、reason `IAM_PERMISSION_DENIED`）で失敗した。本文は「Permission 'aiplatform.reasoningEngines.query' denied on resource …（or it may not exist）」。外した `apply` の完了から最初の 403 まで、1 回目は約 59 秒、2 回目は約 51 秒。戻した `apply` の完了から最初の 200 まで、2 回目は約 106 秒（1 回目は、確認の開始が遅れて測れていない）。ロールを戻すと元に戻った。ユーザーに返る応答の分類（D-3、D-4）は、orchestrator をクラウドで動かしていないので未測定
+  - 削除（2026-12-06 22:07〜22:08 JST）：`sample-agent-a04` を削除、`terraform destroy`（27 リソース）。一覧で、`lab-a04` の SA、カスタムロール、プロジェクトの IAM の付与、Agent Runtime が無いことを確認（SA の一覧は削除の直後に 1 件残って見えたが、20 秒後に 0 件）。他の記事の資源は操作していない。費用の実績は、請求データを読める手段がなく未取得（見込みは 100 円未満）
 - [ ] T-23 Cloud Trace で、一つの問い合わせを一本のトレースで追えるかを確かめる（CLD-03）
   - 完了条件：トレースの画面の確認結果を、識別子を消して記録する
   - ローカル（2026-12-06、スタブモデル、A2A の 3 プロセス、UC-3）：`uv run python -m experiments.trace_local --out DIR [--propagation]`（`shared/expense`）。伝播の計装なしでは、プロセスごとに別のトレース（orchestrator、policy_agent、status_agent の各 1 本）。`TRACE_PROPAGATION=true`（httpx と Starlette の計装）では、3 サービスにまたがる 1 本のトレース（305 スパン、根 1、親の欠けたスパン 0）。orchestrator の `execute_tool policy_agent` から専門エージェントの `invoke_agent` まで、親子でつながった。Cloud Trace の画面は未確認
