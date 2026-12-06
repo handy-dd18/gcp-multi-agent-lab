@@ -27,5 +27,5 @@ SA、カスタムロール、IAM は無料。Agent Runtime は最小 0 で待機
 
 ## 未検証のまま持っているもの
 
-- Agent Runtime への REST 呼び出しの形（`:streamQuery` など）と、借用した SA の資格情報での呼び出し方は、未確認。手順 4 で確かめる。
+- Agent Runtime への REST 呼び出しの形（`:streamQuery` など）は未確認。`shared/expense/experiments/invoke_as.py`（`--dry-run` で要求を表示できる）はこの推測に基づく。借用した SA の資格情報での呼び出しも未確認。手順 4 で確かめる。
 - IAM の反映の遅れの大きさ。
