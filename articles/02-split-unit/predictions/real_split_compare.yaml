@@ -1,0 +1,35 @@
+# T-14 の比較を、実モデル（gemini-3.5-flash-lite、global）で行う（U-12 の記事 2 の分）。
+# 実測の前に書く予測。確信度は、書いた時点の自己評価。
+# 条件：A2A のタイムアウト 20 秒、注入する遅れ 25 秒、1 質問の待ち時間の上限 45 秒（スタブの
+# 3 秒・6 秒・10 秒と同じ大小関係）。期待する内容は REAL_USE_CASES_ALL（規程番号ではなく中身）。
+# 失敗を認める語に「できません」「タイムアウト」「失敗」などを足して分類する。応答時間は 3 回の中央値。
+scenario: real_split_compare
+items:
+  L-1:
+    question: 障害がないとき、UC-1 の応答時間（中央値）。リモート方式はサブエージェント方式の 1.3 倍未満か
+    prediction: "yes（モデルの応答時間が大きく、A2A の差は埋もれる）"
+    confidence: 中
+  E-1:
+    question: specialist_error のとき、UC-1 の分類
+    prediction: {sub_agents: success, remote: success}
+    confidence: 高
+  E-2:
+    question: specialist_error のとき、UC-2 の分類
+    prediction: {sub_agents: error, remote: error}
+    confidence: 中
+  E-3:
+    question: specialist_error のとき、UC-3 の分類
+    prediction: {sub_agents: error, remote: degraded}
+    confidence: 中
+  S-1:
+    question: specialist_slow のとき、UC-2 の分類
+    prediction: {sub_agents: hang, remote: error}
+    confidence: 中
+  S-2:
+    question: specialist_slow のとき、UC-3 の分類
+    prediction: {sub_agents: hang, remote: degraded}
+    confidence: 低
+  D-1:
+    question: 専門エージェントのプロセスが止まったとき（remote のみ）、UC-1 は答えられるか
+    prediction: {remote: success}
+    confidence: 高
