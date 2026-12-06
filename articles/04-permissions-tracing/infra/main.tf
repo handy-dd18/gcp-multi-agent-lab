@@ -87,3 +87,24 @@ resource "google_project_iam_member" "agent" {
   role    = local.role_ids[each.value.key]
   member  = google_service_account.agent[each.value.agent].member
 }
+
+# Deploying an agent "as" its SA requires iam.serviceAccountUser on that SA.
+resource "google_service_account_iam_member" "deployer" {
+  for_each = {
+    for pair in setproduct(keys(local.agents), var.deployer_members) : "${pair[0]}/${pair[1]}" => pair
+  }
+
+  service_account_id = google_service_account.agent[each.value[0]].name
+  role               = "roles/iam.serviceAccountUser"
+  member             = each.value[1]
+}
+
+# Calling a specialist as the orchestrator SA from a workstation, to see the IAM failure
+# without running the orchestrator in the cloud.
+resource "google_service_account_iam_member" "impersonator" {
+  for_each = toset(var.impersonators)
+
+  service_account_id = google_service_account.agent["orchestrator"].name
+  role               = "roles/iam.serviceAccountTokenCreator"
+  member             = each.value
+}

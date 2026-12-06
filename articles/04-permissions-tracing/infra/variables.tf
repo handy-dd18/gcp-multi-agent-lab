@@ -21,3 +21,15 @@ variable "withheld_roles" {
   default     = {}
   description = "Role keys (see local.agent_roles) withheld per agent, to measure how the failure looks."
 }
+
+variable "deployer_members" {
+  type        = list(string)
+  default     = []
+  description = "Principals that deploy an agent as one of these SAs (iam.serviceAccountUser). Empty if they are project owners."
+}
+
+variable "impersonators" {
+  type        = list(string)
+  default     = []
+  description = "Principals that may impersonate the orchestrator SA (serviceAccountTokenCreator), to call an agent as that SA from a workstation."
+}
