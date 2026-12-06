@@ -20,6 +20,9 @@ RESERVED_ENV_VARS = frozenset(
     }
 )
 RESERVED_ENV_PREFIX = "GOOGLE_CLOUD_AGENT_ENGINE"
+# The one reserved-prefix variable that the documentation tells users to set at deploy time
+# (traces, logs and metrics to Cloud Observability). Set it only through RUNTIME_ENABLE_TELEMETRY.
+TELEMETRY_ENV_VAR = "GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY"
 
 # Env vars forwarded from the deploy environment to the runtime container.
 FORWARDED_ENV_VARS = (
@@ -70,6 +73,8 @@ class DeploySettings:
         env_vars = {k: env[k] for k in FORWARDED_ENV_VARS if env.get(k)}
         env_vars["GOOGLE_GENAI_USE_VERTEXAI"] = "TRUE"
         _assert_not_reserved(env_vars)
+        if env.get("RUNTIME_ENABLE_TELEMETRY", "").lower() == "true":
+            env_vars[TELEMETRY_ENV_VAR] = "true"
 
         return cls(
             project=project,

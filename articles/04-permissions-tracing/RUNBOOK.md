@@ -13,7 +13,7 @@
 
 1. 事前：`make tmp-check` 相当（`gcloud` の一覧で、`lab-a04` の SA、カスタムロール、Agent Runtime が無いこと）。他の記事のフォルダに `terraform.tfstate` が混ざっていないこと。
 2. `terraform apply`（このフォルダ。`deployer_members`、`impersonators` に自分を指定。値はコマンドラインで渡し、コミットしない）。
-3. `sample_agent` を `AGENT_DISPLAY_NAME=sample-agent-a04`、`RUNTIME_SERVICE_ACCOUNT=<lab-a04-policy の SA>` でデプロイする。最小 0、最大 1。
+3. `sample_agent` を `RUNTIME_ENABLE_TELEMETRY=true` を付けて、`AGENT_DISPLAY_NAME=sample-agent-a04`、`RUNTIME_SERVICE_ACCOUNT=<lab-a04-policy の SA>` でデプロイする。最小 0、最大 1。
 4. 正常：orchestrator の SA を借用して問い合わせ、成功を記録する（基準）。
 5. 外す：`terraform apply -var='withheld_roles={orchestrator=["agent_invoker"]}'`。直後から数分、同じ呼び出しを繰り返し、HTTP ステータス、エラー本文、成功から失敗に変わるまでの時間を記録する（D-1、D-2）。
 6. 戻す：`withheld_roles` を外して `apply`。復旧までの時間を記録する（D-5）。
@@ -27,5 +27,5 @@ SA、カスタムロール、IAM は無料。Agent Runtime は最小 0 で待機
 
 ## 未検証のまま持っているもの
 
-- Agent Runtime への REST 呼び出しの形（`:streamQuery` など）は未確認。`shared/expense/experiments/invoke_as.py`（`--dry-run` で要求を表示できる）はこの推測に基づく。借用した SA の資格情報での呼び出しも未確認。手順 4 で確かめる。
+- Agent Runtime への REST 呼び出しの形（`:streamQuery`、`class_method=async_stream_query`）と、借用した SA の資格情報での呼び出しは、2026-12-06 に HTTP 200 で確認済み。以下は確認前の記述：`shared/expense/experiments/invoke_as.py`（`--dry-run` で要求を表示できる）はこの推測に基づく。借用した SA の資格情報での呼び出しも未確認。手順 4 で確かめる。
 - IAM の反映の遅れの大きさ。
