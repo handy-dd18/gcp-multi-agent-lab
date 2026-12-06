@@ -7,6 +7,7 @@ import json
 import statistics
 import sys
 import time
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -14,15 +15,21 @@ import yaml
 
 from expense.common import faults
 
-from .classify import classify
+from .classify import ERROR_MARKERS, REAL_ERROR_MARKERS, classify
 from .runner import ASK_TIMEOUT_SECONDS, CallLimitExceeded, max_calls
 from .scenarios import Scenario
 from .system import LocalSystem
-from .usecases import USE_CASES
+from .usecases import REAL_USE_CASES_ALL, USE_CASES
 
 REPEATS = 7
 SLOW_SECONDS = 6.0
 TARGET = "status_agent"
+# A real model needs seconds per call. Keep the stub run's relations: the delay is longer than
+# the A2A timeout, and two delayed calls exceed the limit of one question.
+REAL_REPEATS = 3
+REAL_SLOW_SECONDS = 25.0
+REAL_A2A_TIMEOUT_SECONDS = 20.0
+REAL_ASK_TIMEOUT_SECONDS = 45.0
 SCENARIOS = {
     "specialist_error": Scenario(
         "specialist_error",
@@ -48,49 +55,70 @@ class Budget:
         self.calls += 1
 
 
-async def _ask(system: LocalSystem, use_case, budget: Budget) -> dict:
+async def _ask(system: LocalSystem, use_case, budget: Budget, real: bool) -> dict:
     budget.take()
     begin = time.monotonic()
     try:
-        text = await asyncio.wait_for(system.ask(use_case), ASK_TIMEOUT_SECONDS)
+        limit = REAL_ASK_TIMEOUT_SECONDS if real else ASK_TIMEOUT_SECONDS
+        text = await asyncio.wait_for(system.ask(use_case), limit)
     except TimeoutError:
         text = None
     except Exception as exc:
         text = f"error: {type(exc).__name__}: {exc}"
     seconds = time.monotonic() - begin
-    cls = classify(text, use_case.expect, timed_out=text is None)
-    return {"use_case": use_case.id, "classification": cls, "seconds": seconds}
+    markers = REAL_ERROR_MARKERS if real else ERROR_MARKERS
+    cls = classify(text, use_case.expect, timed_out=text is None, markers=markers)
+    return {"use_case": use_case.id, "classification": cls, "seconds": seconds, "text": text}
 
 
-async def measure_mode(mode: str, budget: Budget) -> dict:
-    out: dict = {"latency": {}, "scenarios": {}}
-    with LocalSystem(mode) as system:
-        for uc in USE_CASES:
-            times = [(await _ask(system, uc, budget))["seconds"] for _ in range(REPEATS)]
-            out["latency"][uc.id] = statistics.median(times)
+async def measure_mode(mode: str, budget: Budget, real: bool = False) -> dict:
+    out: dict = {"latency": {}, "scenarios": {}, "normal": []}
+    cases = REAL_USE_CASES_ALL[:3] if real else USE_CASES
+    options = (
+        {"model_backend": "gemini", "max_llm_calls": 6, "a2a_timeout": REAL_A2A_TIMEOUT_SECONDS}
+        if real
+        else {}
+    )
+    with LocalSystem(mode, **options) as system:
+        for uc in cases:
+            rows = [
+                await _ask(system, uc, budget, real)
+                for _ in range(REAL_REPEATS if real else REPEATS)
+            ]
+            out["latency"][uc.id] = statistics.median(r["seconds"] for r in rows)
+            out["normal"] += rows
         for name, scenario in SCENARIOS.items():
             if scenario.kills and mode != "remote":
                 continue
+            if real:
+                scenario = replace(
+                    scenario,
+                    faults=tuple(
+                        replace(f, seconds=REAL_SLOW_SECONDS) if f.kind == "delay" else f
+                        for f in scenario.faults
+                    ),
+                )
             await system.inject(scenario)
             try:
-                out["scenarios"][name] = [await _ask(system, uc, budget) for uc in USE_CASES]
+                out["scenarios"][name] = [await _ask(system, uc, budget, real) for uc in cases]
             finally:
                 await system.recover(scenario)
     return out
 
 
-async def measure_all() -> dict:
+async def measure_all(real: bool = False) -> dict:
     budget = Budget()
-    result = {m: await measure_mode(m, budget) for m in ("sub_agents", "remote")}
+    result = {m: await measure_mode(m, budget, real) for m in ("sub_agents", "remote")}
     result["calls"] = budget.calls
     return result
 
 
-def run(article: Path) -> Path:
-    data = {"started_at": datetime.now(UTC).isoformat(), **asyncio.run(measure_all())}
+def run(article: Path, real: bool = False) -> Path:
+    data = {"started_at": datetime.now(UTC).isoformat(), **asyncio.run(measure_all(real))}
     out = article / "results"
     out.mkdir(parents=True, exist_ok=True)
-    path = out / f"split_compare-{datetime.now(UTC).strftime('%Y%m%dT%H%M%S')}.json"
+    prefix = "real_" if real else ""
+    path = out / f"{prefix}split_compare-{datetime.now(UTC).strftime('%Y%m%dT%H%M%S')}.json"
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
 
@@ -150,7 +178,9 @@ if __name__ == "__main__":
     article = Path(__file__).resolve().parents[3] / "articles" / "02-split-unit"
     if sys.argv[1:] == ["run"]:
         print(run(article))
+    elif sys.argv[1:] == ["run", "--model", "gemini"]:
+        print(run(article, real=True))
     elif sys.argv[1:] == ["report"]:
         print(report(article), end="")
     else:
-        raise SystemExit("usage: python -m experiments.split_compare run|report")
+        raise SystemExit("usage: python -m experiments.split_compare run [--model gemini]|report")
