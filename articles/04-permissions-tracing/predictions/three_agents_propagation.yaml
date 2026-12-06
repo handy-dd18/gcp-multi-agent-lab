@@ -1,0 +1,20 @@
+# T-23d：クラウドの 3 台で、httpx の計装パッケージを入れると、1 問い合わせが 1 本のトレースになるか。
+# 事実（2026-12-06 の測定）：Cloud Trace API の一覧（全ページ）では、3 台とも、最初のデプロイから
+#   トレースを出していた。1 本のトレースに、複数のエージェント（Agent Runtime のリソース）のスパンが
+#   入ったものは 0 本。orchestrator のトレースには、専門エージェントを呼ぶクライアント側の
+#   invoke_agent があるが、専門エージェント側のスパンは別のトレース。
+#   ランタイムのログに「telemetry enabled but proceeding without httpx instrumentation, because
+#   opentelemetry-instrumentation-httpx has not been installed」という警告が出ている。
+# 確認：requirements に opentelemetry-instrumentation-httpx を足して 3 台を作り直し、UC-3 を送る。
+scenario: three_agents_propagation
+items:
+  P-1:
+    question: パッケージを足した 3 台で、UC-3 のトレースに、orchestrator と専門エージェントの両方のリソースのスパンが入るか
+    prediction: single_trace
+    confidence: 低   # ランタイムの警告は、パッケージがあれば計装するという意味に読める。受け側が traceparent を引き継ぐかは未確認
+  P-2:
+    question: 入らない場合（別のトレースのまま）、ログに新しい警告やエラーが出るか
+    prediction: no_new_errors
+    confidence: 低
+not_measured:
+  - Cloud Trace のコンソール画面
