@@ -125,7 +125,9 @@ async def test_trials_ask_each_use_case_many_times():
 def test_trials_report_counts_each_class(tmp_path):
     import asyncio
 
-    result = asyncio.run(run_scenario(FakeSystem(broken=True), SCENARIOS["model_flaky"], limit=1000))
+    result = asyncio.run(
+        run_scenario(FakeSystem(broken=True), SCENARIOS["model_flaky"], limit=1000)
+    )
     save(result, tmp_path / "results")
     predictions = tmp_path / "predictions"
     predictions.mkdir()
