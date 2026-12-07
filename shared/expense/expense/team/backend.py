@@ -1,0 +1,175 @@
+"""Where the conversations and the agent live: in this process, or on Agent Runtime."""
+
+from __future__ import annotations
+
+import json
+from typing import Any, Protocol
+
+import httpx
+
+APP_NAME = "lab-a06"
+
+
+class NotFound(Exception):
+    pass
+
+
+class Backend(Protocol):
+    async def create(self, owner_id: str) -> str: ...
+
+    async def list(self, owner_id: str) -> list[str]: ...
+
+    async def messages(self, owner_id: str, session_id: str) -> list[dict[str, Any]]: ...
+
+    async def send(
+        self,
+        owner_id: str,
+        session_id: str,
+        text: str,
+        state_delta: dict[str, Any],
+        speaker: str,
+    ) -> list[dict[str, Any]]: ...
+
+    async def remember(self, owner_id: str, session_id: str) -> None: ...
+
+
+def message_of(event: dict[str, Any]) -> dict[str, Any] | None:
+    """The part of an ADK event (as JSON) that the screen and the measurements show."""
+    parts = (event.get("content") or {}).get("parts") or []
+    out: dict[str, Any] = {"author": event.get("author")}
+    if text := "".join(p.get("text") or "" for p in parts if not p.get("thought")):
+        out["text"] = text
+    for key, name in (("function_call", "calls"), ("function_response", "results")):
+        if found := [p[key] for p in parts if p.get(key)]:
+            out[name] = [
+                {k: v for k, v in f.items() if k in ("name", "args", "response")} for f in found
+            ]
+    if speaker := (event.get("custom_metadata") or {}).get("speaker"):
+        if event.get("author") == "user":
+            out["speaker"] = speaker
+    return out if len(out) > 1 else None
+
+
+def _dump(event: Any) -> dict[str, Any]:
+    return event.model_dump(mode="json", exclude_none=True)
+
+
+class LocalBackend:
+    def __init__(self, agent: Any) -> None:
+        from google.adk.memory import InMemoryMemoryService
+        from google.adk.runners import Runner
+        from google.adk.sessions import InMemorySessionService
+
+        self.sessions = InMemorySessionService()
+        self.memory = InMemoryMemoryService()
+        self.runner = Runner(
+            app_name=APP_NAME,
+            agent=agent,
+            session_service=self.sessions,
+            memory_service=self.memory,
+        )
+
+    async def _session(self, owner_id: str, session_id: str) -> Any:
+        session = await self.sessions.get_session(
+            app_name=APP_NAME, user_id=owner_id, session_id=session_id
+        )
+        if session is None:
+            raise NotFound(session_id)
+        return session
+
+    async def create(self, owner_id: str) -> str:
+        return (await self.sessions.create_session(app_name=APP_NAME, user_id=owner_id)).id
+
+    async def list(self, owner_id: str) -> list[str]:
+        found = await self.sessions.list_sessions(app_name=APP_NAME, user_id=owner_id)
+        return [s.id for s in found.sessions]
+
+    async def messages(self, owner_id: str, session_id: str) -> list[dict[str, Any]]:
+        session = await self._session(owner_id, session_id)
+        return [m for e in session.events if (m := message_of(_dump(e)))]
+
+    async def send(self, owner_id, session_id, text, state_delta, speaker):
+        from google.adk.agents.run_config import RunConfig
+        from google.genai import types
+
+        await self._session(owner_id, session_id)
+        events = self.runner.run_async(
+            user_id=owner_id,
+            session_id=session_id,
+            new_message=types.Content(role="user", parts=[types.Part(text=text)]),
+            state_delta=state_delta,
+            run_config=RunConfig(custom_metadata={"speaker": speaker}),
+        )
+        return [m async for e in events if (m := message_of(_dump(e)))]
+
+    async def remember(self, owner_id: str, session_id: str) -> None:
+        await self.memory.add_session_to_memory(await self._session(owner_id, session_id))
+
+
+class RuntimeBackend:
+    """An `AdkApp` on Agent Runtime, called over REST with the relay's own credentials.
+
+    `resource` is `projects/{p}/locations/{l}/reasoningEngines/{id}`. A session is read under
+    its owner's `user_id`; the session service rejects another owner's session id.
+    """
+
+    def __init__(self, resource: str, auth: httpx.Auth, timeout: float = 120) -> None:
+        location = resource.split("/")[3]
+        self.url = f"https://{location}-aiplatform.googleapis.com/v1/{resource}"
+        self.http = httpx.AsyncClient(auth=auth, timeout=timeout)
+
+    async def _query(self, method: str, **kwargs: Any) -> Any:
+        r = await self.http.post(
+            f"{self.url}:query", json={"class_method": method, "input": kwargs}
+        )
+        r.raise_for_status()
+        return r.json().get("output")
+
+    async def _session(self, owner_id: str, session_id: str) -> dict[str, Any]:
+        try:
+            return await self._query("async_get_session", user_id=owner_id, session_id=session_id)
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code in (400, 404):
+                raise NotFound(session_id) from exc
+            raise
+
+    async def create(self, owner_id: str) -> str:
+        return (await self._query("async_create_session", user_id=owner_id))["id"]
+
+    async def list(self, owner_id: str) -> list[str]:
+        found = await self._query("async_list_sessions", user_id=owner_id)
+        return [s["id"] for s in found.get("sessions", [])]
+
+    async def messages(self, owner_id: str, session_id: str) -> list[dict[str, Any]]:
+        session = await self._session(owner_id, session_id)
+        return [m for e in session.get("events", []) if (m := message_of(e))]
+
+    async def send(self, owner_id, session_id, text, state_delta, speaker):
+        await self._session(owner_id, session_id)
+        body = {
+            "class_method": "async_stream_query",
+            "input": {
+                "user_id": owner_id,
+                "session_id": session_id,
+                "message": text,
+                "state_delta": state_delta,
+                "run_config": {"custom_metadata": {"speaker": speaker}},
+            },
+        }
+        out = []
+        async with self.http.stream("POST", f"{self.url}:streamQuery?alt=sse", json=body) as r:
+            r.raise_for_status()
+            async for line in r.aiter_lines():
+                line = line.removeprefix("data:").strip()
+                if not line:
+                    continue
+                event = json.loads(line)
+                if "code" in event and "content" not in event:
+                    raise RuntimeError(f"agent runtime error: {event.get('code')}")
+                if m := message_of(event):
+                    out.append(m)
+        return out
+
+    async def remember(self, owner_id: str, session_id: str) -> None:
+        session = await self._session(owner_id, session_id)
+        await self._query("async_add_session_to_memory", session=session)

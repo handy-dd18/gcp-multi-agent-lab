@@ -18,6 +18,15 @@ INSTRUCTION = (
 )
 
 
+# Set per invocation by a caller whose user_id is not the person (spec 003: the owner of a
+# shared conversation). `temp:` state is never stored, and the model cannot write it.
+ACTOR_KEY = "temp:actor_id"
+
+
+def applicant_of(tool_context: ToolContext) -> str:
+    return tool_context.state.get(ACTOR_KEY) or tool_context.user_id
+
+
 def get_application_tool(application_id: str, tool_context: ToolContext) -> dict[str, Any]:
     """申請番号から申請を取得する。呼び出した本人の申請だけを返す。
 
@@ -28,7 +37,7 @@ def get_application_tool(application_id: str, tool_context: ToolContext) -> dict
         申請の内容。見つからない、または本人の申請でないときは error を返す。
     """
     application = get_application(application_id)
-    if application is None or application["applicant"] != tool_context.user_id:
+    if application is None or application["applicant"] != applicant_of(tool_context):
         return {"error": f"{application_id} は見つかりません。"}
     return {"application": application}
 
@@ -39,7 +48,7 @@ def list_my_applications_tool(tool_context: ToolContext) -> dict[str, Any]:
     Returns:
         本人の申請の一覧。
     """
-    return {"applications": list_applications(tool_context.user_id)}
+    return {"applications": list_applications(applicant_of(tool_context))}
 
 
 def stub_model() -> StubLlm:

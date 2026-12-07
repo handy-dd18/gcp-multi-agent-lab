@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>経費の相談（検証用）</title>
+<style>
+body{font-family:sans-serif;max-width:44rem;margin:1rem auto;padding:0 1rem}
+#log div{margin:.4rem 0;white-space:pre-wrap}
+input,select,button{font:inherit;padding:.3rem}
+</style>
+<h1>経費の相談（検証用）</h1>
+<form id="login">
+  <input id="email" type="email" placeholder="メール" required>
+  <input id="password" type="password" placeholder="パスワード" required>
+  <button>ログイン</button>
+</form>
+<div id="main" hidden>
+  <p id="me"></p>
+  <select id="owner"></select> <select id="session"></select>
+  <button id="new">新しい会話</button>
+  <div id="log"></div>
+  <form id="ask">
+    <input id="text" size="40" required>
+    <button>送信</button>
+    <button type="button" id="status">私の申請の状況</button>
+    <button type="button" id="remember">記憶に残す</button>
+  </form>
+</div>
+<p id="error" role="alert"></p>
+<script>
+const $ = id => document.getElementById(id);
+let token, me;
+const base = () => `/api/conversations/${me.team}/${$("owner").value}`;
+async function api(path, method = "GET", body) {
+  const r = await fetch(path, {method, body: body && JSON.stringify(body),
+    headers: {Authorization: `Bearer ${token}`, "Content-Type": "application/json"}});
+  const data = await r.json().catch(() => ({}));
+  $("error").textContent = r.ok ? "" : `${r.status} ${data.detail || ""}`;
+  if (!r.ok) throw new Error(r.status);
+  return data;
+}
+async function load() {
+  const o = me.conversations.find(c => c.role === $("owner").value);
+  // Hiding is a convenience only; the relay decides.
+  $("status").hidden = !o.agents.includes("status_agent");
+  const {sessions} = await api(base());
+  $("session").replaceChildren(...sessions.map(s => new Option(s, s)));
+  await show();
+}
+async function show() {
+  const id = $("session").value;
+  const {messages} = id ? await api(`${base()}/${id}`) : {messages: []};
+  $("log").replaceChildren(...messages.filter(m => m.text).map(m => {
+    const d = document.createElement("div");
+    d.textContent = `${m.speaker || m.author}: ${m.text}`;
+    return d;
+  }));
+}
+async function ask(text) {
+  if (!$("session").value) await create();
+  await api(`${base()}/${$("session").value}/messages`, "POST", {text});
+  await show();
+}
+async function create() {
+  const {session_id} = await api(base(), "POST");
+  $("session").prepend(new Option(session_id, session_id));
+  $("session").value = session_id;
+  await show();
+}
+$("login").onsubmit = async e => {
+  e.preventDefault();
+  const {apiKey} = await (await fetch("/config")).json();
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${apiKey}`,
+    {method: "POST", headers: {"Content-Type": "application/json"},
+     body: JSON.stringify({email: $("email").value, password: $("password").value, returnSecureToken: true})});
+  if (!r.ok) { $("error").textContent = "ログインできません"; return; }
+  token = (await r.json()).idToken;
+  me = await api("/api/me");
+  $("me").textContent = `${me.name}（${me.team} / ${me.role}）`;
+  $("owner").replaceChildren(...me.conversations.map(c => new Option(`${c.team} / ${c.role}`, c.role)));
+  $("owner").value = me.role;
+  $("login").hidden = true; $("main").hidden = false;
+  await load();
+};
+$("owner").onchange = load;
+$("session").onchange = show;
+$("new").onclick = create;
+$("ask").onsubmit = async e => { e.preventDefault(); await ask($("text").value); $("text").value = ""; };
+$("status").onclick = () => ask("私の申請の状況を教えて");
+$("remember").onclick = () => api(`${base()}/${$("session").value}/memory`, "POST");
+</script>
+</html>

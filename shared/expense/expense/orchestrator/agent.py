@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import Any
+
 from google.adk.agents import Agent
 from google.adk.agents.base_agent import BaseAgent
 from google.adk.tools import AgentTool
@@ -49,7 +52,10 @@ def build_specialists_in_process() -> list[BaseAgent]:
     return [policy_agent.build_agent(), status_agent.build_agent()]
 
 
-def build_agent(specialists: list[BaseAgent] | None = None) -> Agent:
+def build_agent(
+    specialists: list[BaseAgent] | None = None,
+    before_tool_callback: Callable[..., Any] | None = None,
+) -> Agent:
     """Build the orchestrator. Each specialist is exposed to the model as a tool
     (see ADR-0008); `specialists` may hold in-process agents or remote A2A agents."""
     specialists = specialists if specialists is not None else build_specialists_in_process()
@@ -59,4 +65,5 @@ def build_agent(specialists: list[BaseAgent] | None = None) -> Agent:
         description=DESCRIPTION,
         instruction=INSTRUCTION,
         tools=[*(AgentTool(agent=agent) for agent in specialists), load_memory],
+        before_tool_callback=before_tool_callback,
     )

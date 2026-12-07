@@ -30,5 +30,45 @@
     "amount": 4180,
     "status": "支払済み",
     "note": ""
+  },
+  {
+    "id": "APP-1001",
+    "applicant": "emp-a",
+    "title": "福岡出張の交通費",
+    "amount": 31200,
+    "status": "承認待ち",
+    "note": ""
+  },
+  {
+    "id": "APP-1002",
+    "applicant": "emp-b",
+    "title": "顧客訪問のタクシー代",
+    "amount": 4800,
+    "status": "支払済み",
+    "note": ""
+  },
+  {
+    "id": "APP-1003",
+    "applicant": "emp-c",
+    "title": "営業会議の会食費",
+    "amount": 42000,
+    "status": "差戻し",
+    "note": ""
+  },
+  {
+    "id": "APP-1004",
+    "applicant": "emp-d",
+    "title": "研修の交通費",
+    "amount": 2360,
+    "status": "承認済み",
+    "note": ""
+  },
+  {
+    "id": "APP-1005",
+    "applicant": "emp-e",
+    "title": "仙台出張の宿泊費",
+    "amount": 12800,
+    "status": "承認待ち",
+    "note": ""
   }
 ]
