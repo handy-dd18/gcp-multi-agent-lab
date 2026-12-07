@@ -16,7 +16,7 @@ from typing import Any
 from google.adk.agents import BaseAgent
 from google.adk.runners import Runner
 
-from . import faults
+from . import call_trace, faults
 from .a2a_support import ROLES, build_role_agent
 
 STREAMING = True
@@ -49,6 +49,15 @@ def build_executor(role: str) -> Any:
     config = None
     if os.environ.get(TRUST_CALLER_USER_ID_ENV, "").lower() == "true":
         config = A2aAgentExecutorConfig(request_converter=trusting_request_converter)
+    if call_trace.enabled():  # experiments only
+        inner = (config or A2aAgentExecutorConfig()).request_converter
+
+        def traced(request: Any, part_converter: Any) -> Any:
+            call_trace.mark("execute", role=role)
+            return inner(request, part_converter)
+
+        config = A2aAgentExecutorConfig(request_converter=traced)
+        call_trace.mark("executor_ready", role=role)
     return A2aAgentExecutor(runner=runner, config=config)
 
 
