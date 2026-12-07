@@ -23,7 +23,8 @@ STATUS = "私の申請の状況を教えて"
 MEMBER, MANAGER = "sales/member", "sales/manager"
 
 URL = os.environ["RELAY_URL"].rstrip("/")
-LAB = json.loads(Path(os.environ["LAB_FILE"]).read_text())
+# Without LAB_FILE the relay is local_relay.py, which takes `token-<name>`.
+LAB = json.loads(Path(os.environ["LAB_FILE"]).read_text()) if "LAB_FILE" in os.environ else None
 http = httpx.Client(timeout=180)
 
 
@@ -36,6 +37,8 @@ def record(item: str, **row) -> None:
 
 
 def token(name: str) -> str:
+    if LAB is None:
+        return f"token-{name}"
     user = LAB["users"][name]
     r = http.post(
         "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword",
@@ -215,6 +218,26 @@ def memory() -> None:
         record("ME-2 manager in manager", trial=trial, **recall(c, MANAGER))
 
 
+def stored_memories() -> None:
+    """The scope and text of every memory the runtime holds (read with the caller's ADC)."""
+    import google.auth
+    from google.auth.transport.requests import Request
+
+    creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+    creds.refresh(Request())
+    r = http.get(
+        f"https://us-central1-aiplatform.googleapis.com/v1beta1/{os.environ['AGENT_RESOURCE']}"
+        "/memories",
+        headers={"Authorization": f"Bearer {creds.token}"},
+    )
+    r.raise_for_status()
+    rows = r.json().get("memories", [])
+    record("ME stored", count=len(rows))
+    for m in rows:
+        scope = {k: v for k, v in m.get("scope", {}).items() if k != "app_name"}
+        record("ME stored row", scope=scope, fact=m.get("fact"))
+
+
 if __name__ == "__main__":
     {
         "ui_only": ui_only,
@@ -222,4 +245,5 @@ if __name__ == "__main__":
         "owner": owner,
         "change": change,
         "memory": memory,
+        "stored": stored_memories,
     }[sys.argv[1]]()
