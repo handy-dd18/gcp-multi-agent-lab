@@ -2,16 +2,26 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
+import logging
 from typing import Any, Protocol
 
 import httpx
 
 APP_NAME = "lab-a06"
+log = logging.getLogger(__name__)
 
 
 class NotFound(Exception):
     pass
+
+
+class Busy(Exception):
+    """Agent Runtime kept answering 429."""
+
+
+RETRY_WAITS = (5, 15, 30)  # seconds
 
 
 class Backend(Protocol):
@@ -33,6 +43,12 @@ class Backend(Protocol):
     async def remember(self, owner_id: str, session_id: str) -> None: ...
 
 
+def _get(item: dict[str, Any], snake: str) -> Any:
+    """Streamed events are snake_case; the events of `async_get_session` are camelCase."""
+    head, *rest = snake.split("_")
+    return item.get(snake) or item.get(head + "".join(w.title() for w in rest))
+
+
 def message_of(event: dict[str, Any]) -> dict[str, Any] | None:
     """The part of an ADK event (as JSON) that the screen and the measurements show."""
     parts = (event.get("content") or {}).get("parts") or []
@@ -40,11 +56,11 @@ def message_of(event: dict[str, Any]) -> dict[str, Any] | None:
     if text := "".join(p.get("text") or "" for p in parts if not p.get("thought")):
         out["text"] = text
     for key, name in (("function_call", "calls"), ("function_response", "results")):
-        if found := [p[key] for p in parts if p.get(key)]:
+        if found := [f for p in parts if (f := _get(p, key))]:
             out[name] = [
                 {k: v for k, v in f.items() if k in ("name", "args", "response")} for f in found
             ]
-    if speaker := (event.get("custom_metadata") or {}).get("speaker"):
+    if speaker := (_get(event, "custom_metadata") or {}).get("speaker"):
         if event.get("author") == "user":
             out["speaker"] = speaker
     return out if len(out) > 1 else None
@@ -127,9 +143,15 @@ class RuntimeBackend:
         self.http = httpx.AsyncClient(auth=auth, timeout=timeout)
 
     async def _query(self, method: str, **kwargs: Any) -> Any:
-        r = await self.http.post(
-            f"{self.url}:query", json={"class_method": method, "input": kwargs}
-        )
+        body = {"class_method": method, "input": kwargs}
+        for wait in (*RETRY_WAITS, None):
+            r = await self.http.post(f"{self.url}:query", json=body)
+            if r.status_code != 429:
+                break
+            if wait is None:
+                raise Busy(method)
+            log.warning("429 from %s, retrying in %ss", method, wait)
+            await asyncio.sleep(wait)
         r.raise_for_status()
         return r.json().get("output")
 

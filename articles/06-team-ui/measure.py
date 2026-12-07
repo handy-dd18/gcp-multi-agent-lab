@@ -29,7 +29,7 @@ http = httpx.Client(timeout=180)
 
 def record(item: str, **row) -> None:
     line = json.dumps({"item": item, "at": time.strftime("%FT%T"), **row}, ensure_ascii=False)
-    print(line[:600])
+    print(line)
     RESULTS.mkdir(exist_ok=True)
     with (RESULTS / "rows.jsonl").open("a") as f:
         f.write(line + "\n")

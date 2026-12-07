@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 from expense.team import agent as team_agent
 from expense.team.authz import Owner, Principal, StaticDirectory, allowed_agents, can_access
-from expense.team.backend import LocalBackend, is_missing
+from expense.team.backend import LocalBackend, is_missing, message_of
 from web.app import create_app
 
 PEOPLE = {
@@ -229,3 +229,14 @@ def recall(client: TestClient, who: str, base: str) -> str:
 )
 def test_only_a_missing_session_is_not_found(status, body, missing):
     assert is_missing(status, body) is missing
+
+
+def test_stored_events_of_agent_runtime_are_camel_case():
+    stored = {
+        "author": "user",
+        "content": {"parts": [{"text": "hi"}]},
+        "customMetadata": {"speaker": "C"},
+    }
+    assert message_of(stored) == {"author": "user", "text": "hi", "speaker": "C"}
+    call = {"author": "o", "content": {"parts": [{"functionCall": {"name": "x", "args": {}}}]}}
+    assert message_of(call)["calls"] == [{"name": "x", "args": {}}]

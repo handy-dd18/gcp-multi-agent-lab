@@ -22,7 +22,7 @@ from expense.team.authz import (
     can_access,
     require_access,
 )
-from expense.team.backend import Backend, NotFound
+from expense.team.backend import Backend, Busy, NotFound
 
 STATIC = Path(__file__).parent / "static"
 # Returns the uid of a valid ID token and raises ValueError otherwise.
@@ -69,6 +69,10 @@ def create_app(
     @app.exception_handler(NotFound)
     async def not_found(_: Request, exc: NotFound) -> JSONResponse:
         return JSONResponse({"detail": "no such conversation"}, status_code=404)
+
+    @app.exception_handler(Busy)
+    async def busy(_: Request, exc: Busy) -> JSONResponse:
+        return JSONResponse({"detail": "the agent is busy"}, status_code=429)
 
     @app.get("/")
     def screen() -> FileResponse:
