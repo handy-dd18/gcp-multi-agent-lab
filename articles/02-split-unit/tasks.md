@@ -51,3 +51,6 @@
 - [ ] T-21O 連鎖のコールドでの専門エージェントの呼び出し順序を記録する（T-21 の説明の確認）
   - 完了条件：二つの呼び出しの開始と終了の時刻の表がある。予測：`predictions/call_order.yaml`
   - 費用の見込み（実行の前に記載、公式の料金ページ）：Agent Runtime は 1 vCPU 時 0.085 USD、1 GiB 時 0.009 USD、次のリクエストを待つアイドルは非課金。三つ（1 vCPU、2 GiB）が 2 時間ずっと課金されたと仮定した上限は約 0.62 USD（約 93 円、1 USD=150 円と仮定）。最小インスタンス 0 のため、放置 1 日でもアイドルは非課金の扱い。終了後に削除する
+  - **一時停止（2026-12-08 00:18 JST）**：コンソールに「無料トライアルのクレジットは Gemini platform の利用に適用されない」という警告が出たため。三つのデプロイのあと、最初の 1000 秒の待機中に止めた。エージェントは一度も呼んでおらず、結果はない。Runtime、SA、IAM の追加、バケット、Terraform の state が残っていないことを確認した。再開は費用の前提を確認してから：`terraform apply`、`RUNTIME_TRACE_CALLS=true` で `deploy.cli create`、`python -m experiments.call_order run`
+- T-24 の状況（2026-12-08）：未実施。公式の単価から、Cloud SQL（db-f1-micro、SSD 10 GiB、パブリック IPv4）を 1 日置いた場合は約 0.55 USD。Cloud SQL を使わない代替があるため、実施せず選択を待つ
+
