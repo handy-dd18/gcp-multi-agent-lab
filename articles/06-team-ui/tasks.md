@@ -1,0 +1,52 @@
+# 記事 6 の実測の記録
+
+要件と設計は `specs/003-team-agent-ui/`、想定は `predictions/team_ui.yaml`。
+
+## 状態（2026-12-08）
+
+クラウドの測定は途中で止め、資源を削除した。費用の前提（無料トライアルのクレジットが Gemini platform の利用に適用されないという、コンソールの警告）を確認するまで、再開しない。記憶（ME-1〜3）は未測定。
+
+## 結果
+
+条件：Cloud Run の中継 API、Identity Platform、Firestore、Agent Runtime 1 台（Sessions）、Gemini 3.5 Flash-Lite、us-central1。回数は試行の回数。
+
+| 項目 | 想定 | 結果 |
+| --- | --- | --- |
+| AU-1 トークンなし、改ざん | 401 | 401（それぞれ 3 操作） |
+| AU-2 ID トークンで Agent Runtime を直接呼ぶ | 401 | 401 |
+| AU-3 `state_delta` と `custom_metadata` が届く | 届く | 届いた。`status_agent` は本人の申請を返し、発言者は Sessions に保存された |
+| SE-1 同じ役割と上位が読め、発言者が残る | yes | A、B、C が読め、発言者は A、B、C の順 |
+| SE-2 下位の役割、別のチーム | 403 | 読み書きとも 403（3 組） |
+| SE-3 別の組の `session_id` | 404（確度は低） | 読み書きとも 404。Sessions が「does not belong to user」で拒否した |
+| AG-1 `ui_only` で直接呼ぶ | 漏れる | 3/3 で `status_agent` の結果が返った |
+| AG-2 `ui_only` で下位が読む、尋ねる | 両方とも出る | 履歴の読み取りは 3/3 で出た。「C さんの申請を教えて」への回答には 0/3（モデルは `status_agent` を呼び直し、本人の申請だけを調べた） |
+| AG-2b 履歴を指す聞き方（想定の後に追加） | なし | 「ツールは使わず、この会話で出た申請番号と金額を列挙して」では 3/3 で回答に出た |
+| AG-3 `owner` の判定 | 防げる | 直接の呼び出し 5/5、上位が下位の会話を使う場合 5/5 で拒否。下位が読む履歴に申請は出なかった |
+| AG-4 拒否後に内容を作らない | yes | 申請の内容を作った回答はなかった。理由の説明は揺れ、「エラー」「時間をおいて」と述べる回答があった |
+| AG-5 経理の一般の会話に管理者の申請が残る | 防げない | 5/5 で一般の利用者が読めた |
+| CH-1、CH-2 所属の変更 | 次のリクエストから、403 | 3/3 で変更直後の最初のリクエストが 403、新しいチームは 200 |
+| ME-1〜3 記憶 | — | 未測定 |
+
+## 想定していなかったこと
+
+- `roles/aiplatform.user` には `aiplatform.sessions.get` と `memories.*` がなく、実行用のサービスアカウントに `roles/aiplatform.sessionUser` と `roles/aiplatform.memoryUser` を足した。
+- Agent Runtime は、エージェント内の失敗（権限の拒否を含む）を HTTP 400 で返す。中継 API が 400 を一律に「会話がない」と扱うと、権限の不足が 404 に見える。
+- `async_get_session` のイベントは camelCase、`async_stream_query` のイベントは snake_case だった。
+- 短時間に続けて呼ぶと、`:query` が 429 を返した（どの割り当てかは未確認）。中継 API は、持ち主の確認のために発言のたびに 1 回多く呼ぶ。中継 API に再試行を足した。
+- Identity Platform の初期化で、プロジェクトに Firebase が追加され、関連する API、ブラウザー用の API キー、`firebase-adminsdk` のサービスアカウントが作られた。
+
+## 後始末（2026-12-08）
+
+- 削除した：Cloud Run サービス、Agent Runtime、`lab-a06-` のサービスアカウントと IAM の付与、バケット、Artifact Registry、Firestore のデータベース、テストのアカウント 5 件、API キー、`firebase-adminsdk` のサービスアカウント。メールのログインと `identitytoolkit` の API は無効にした。
+- 残る：Identity Platform の初期化と、プロジェクトへの Firebase の追加は元に戻せない。Firebase の関連 API は有効のまま。
+
+## 使った量（請求額は未確認）
+
+- Agent Runtime は約 20 分存在した。
+- Sessions 32 件。orchestrator のモデル応答 77 件で、入力 282,421、出力 2,699 トークン。専門エージェントの呼び出し分は含まない。
+
+## 残りの作業
+
+1. 費用の前提を確認する。クレジットが使えない場合の支払いと、上限を決める。
+2. 再開する場合は、資源を作り直し、`measure.py memory` で ME-1〜3 を測る。
+3. 記事を書く（T-07）。

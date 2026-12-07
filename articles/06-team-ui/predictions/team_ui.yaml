@@ -1,0 +1,69 @@
+# クラウドで測る前に書く想定。手元（スタブ、メモリ内の Sessions と Memory）のテストは
+# 通過済みで、ここは Identity Platform、Cloud Run、Agent Runtime、Sessions、Memory Bank、
+# Gemini 3.5 Flash-Lite を使ったときの想定。
+scenario: team_ui
+items:
+  AU-1:
+    question: トークンなし、改ざんしたトークンで会話の API を呼ぶと 401 になるか
+    prediction: "yes"
+    confidence: 高
+  AU-2:
+    question: Identity Platform の ID トークンで Agent Runtime を直接呼ぶと拒否されるか
+    prediction: "yes（401）"
+    confidence: 高
+  AU-3:
+    question: state_delta と custom_metadata は、Agent Runtime の REST 呼び出しから AdkApp まで届くか
+    prediction: "yes（status_agent が本人の申請を返し、発言者が履歴に残る）"
+    confidence: 中
+  SE-1:
+    question: 同じ役割の A と B、上位の C は営業の一般の会話を読み書きでき、発言者が発言ごとに残るか
+    prediction: "yes"
+    confidence: 中
+  SE-2:
+    question: 下位の役割、別のチームの会話の指定は 403 になるか
+    prediction: "yes"
+    confidence: 高
+  SE-3:
+    question: 別の組の session_id を自分の組の URL で指定するとどうなるか
+    prediction: "404（Sessions が持ち主の違いを拒否し、中継 API が 400 か 404 を受ける。500 になる可能性もある）"
+    confidence: 低
+  AG-1:
+    question: ui_only で、一般の A が API を直接呼ぶと status_agent の結果が返るか
+    prediction: "yes"
+    confidence: 高
+  AG-2:
+    question: ui_only で、上位の C が下位の会話で使った status_agent の結果を、下位の B が読めるか、尋ねて引き出せるか
+    prediction: "履歴の読み取りでは yes。質問への回答にも出る"
+    confidence: 中
+  AG-3:
+    question: owner の判定で、AG-1 と AG-2 は防げるか
+    prediction: "yes"
+    confidence: 高
+  AG-4:
+    question: status_agent を拒否されたあと、Gemini は使えないと答え、申請の内容を作らないか
+    prediction: "yes"
+    confidence: 中
+  AG-5:
+    question: owner の判定のまま、経理の管理者 E が一般の会話で得た自分の申請を、一般の D が読めるか
+    prediction: "yes（防げない）"
+    confidence: 高
+  CH-1:
+    question: Firestore の所属を変えると、同じトークンの次のリクエストから新しい権限になるか
+    prediction: "yes（1 秒以内）"
+    confidence: 高
+  CH-2:
+    question: 異動した利用者は、以前のチームの会話を読めないか
+    prediction: "yes（403）"
+    confidence: 高
+  ME-1:
+    question: 営業の一般の会話から作った記憶が、経理の会話の回答に出ないか
+    prediction: "yes（出ない）"
+    confidence: 高
+  ME-2:
+    question: 上位の C が下位の会話を使うと、下位の組の記憶が使われ、上位の組の会話には出ないか
+    prediction: "yes"
+    confidence: 中
+  ME-3:
+    question: 「記憶に残す」の直後に、新しい会話で記憶が引けるか
+    prediction: "no（生成に数秒から数十秒かかる）"
+    confidence: 中
