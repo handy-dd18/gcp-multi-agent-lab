@@ -13,7 +13,10 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import sys
+import threading
 import time
+from collections import Counter
 
 import expense.common.stub_model as stub_model
 from expense.common import faults
@@ -87,9 +90,29 @@ async def overrun_probe(write) -> None:
             await asyncio.sleep(0.05)
             now = time.monotonic()
             gaps.append(now - last)
-            last = now
+            last = last_beat[0] = now
 
     stub_model.StubLlm.generate_content_async = spy
+    # Where the main thread is while the event loop does not run (heartbeat older than 0.5 s).
+    last_beat = [time.monotonic()]
+    stacks: Counter[str] = Counter()
+    main_thread = threading.main_thread().ident
+
+    def sample() -> None:
+        while True:
+            time.sleep(0.2)
+            if time.monotonic() - last_beat[0] < 0.5:
+                continue
+            frame = sys._current_frames()[main_thread]
+            names = []
+            while frame is not None:
+                path = frame.f_code.co_filename.split("site-packages/")[-1]
+                if "/asyncio/" not in path:
+                    names.append(f"{path}:{frame.f_code.co_name}")
+                frame = frame.f_back
+            stacks[" < ".join(names[:6])] += 1
+
+    threading.Thread(target=sample, daemon=True).start()
     with LocalSystem() as system:
         for use_case in USE_CASES_ALL[:1] * 3:
             faults.activate(
@@ -97,6 +120,8 @@ async def overrun_probe(write) -> None:
             )
             calls.clear()
             gaps.clear()
+            stacks.clear()
+            last_beat[0] = time.monotonic()
             beat = asyncio.create_task(heartbeat())
             begin = time.monotonic()
             task = asyncio.create_task(system.ask(use_case))
@@ -124,6 +149,7 @@ async def overrun_probe(write) -> None:
                     "orchestrator_calls_after_cancel": len(after),
                     "last_call_at": calls[-1] if calls else None,
                     "max_event_loop_gap": round(max(gaps), 2),
+                    "blocked_stacks": stacks.most_common(4),
                 }
             )
         kill(system)
