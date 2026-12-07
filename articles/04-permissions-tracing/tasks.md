@@ -12,7 +12,13 @@
   - 3 台のクラウドのトレース（全ページを読む一覧、`traces_by_period.txt`、`traces_attributed.txt`）：3 台とも、最初のデプロイから Cloud Trace にトレースを出した。スパンのラベル `cloud.resource_id` で帰属させると、複数のエージェントのスパンが入ったトレースは 0 本。orchestrator のトレースには、専門エージェントを呼ぶクライアント側の `invoke_agent` があり、専門エージェント側の 76 スパンは別のトレース。ランタイムのログには、起動時に `resourcemanager.projects.get` の `PermissionDenied`（`telemetry_utils.py` の `_get_project`）が出ていたが、トレースの出力は止まらなかった。この権限の要否は、公式ドキュメントで未確認
   - 計装パッケージ（2026-12-06 23:18〜23:32 JST、`opentelemetry-instrumentation-httpx` を requirements に足して 3 台を作り直した。`deploy_a2_telemetry.patch`）：UC-1 と UC-2 は、orchestrator と専門エージェント 1 台にまたがる 1 本のトレース（各 162 スパン）、UC-3 は 3 台にまたがる 1 本（249 スパン）（`traces_prop_attributed.txt`）。作り直したのは、パッケージを requirements に足すと、起動済みのエージェントには反映されないため
   - 削除（2026-12-06 23:32 JST）：エージェント 3 台、`terraform destroy`（36 リソース）。一覧で、エージェント、SA、カスタムロール、バケット、プロジェクトの IAM の付与に `lab-a04` が残っていないことを確認。費用の実績は未取得（見込みは 100 円未満）
-  - 未実施（ユーザーの指示を待つ。新しい資源か、長い待機を伴う）：(a) 本物の LLM で、専門エージェントの 403 がどう返事になるか（Gemini 呼び出しが数十回、数円。3 台の作成から削除まで約 30 分、見込み 100 円未満）。(b) `cloudtrace.agent` を外したときのトレース（全ページを読む一覧で。1 台のデプロイ、約 20 分、見込み 100 円未満）と、環境変数なしのときのトレース。(c) Cloud Trace と Agent Gateway のコンソール画面（人の操作）。(d) `state_user` の最小権限（スタブでは通らない経路。Sessions と Memory Bank を使うので別の検証）
+  - 追加の実測（2026-12-07 JST）。想定は `predictions/followups.yaml`。結果は `results/`
+    - state_user の最小権限（`experiments/a04_state_perms.py`、コードなしの Agent Runtime、orchestrator の SA を借用）：最初の 7 権限は `sessionEvents.append` と `sessionEvents.list` が 403。8 権限（sessions の create/get/list/update、sessionEvents の append/list、memories の generate/retrieve）で 8 操作すべて成功。`sessions.run` だけの状態では 8 操作すべてが対応する権限名で 403。Terraform の既定値を 8 権限にした
+    - テレメトリの指定（`sample_agent`）：指定なしでもデプロイ後の値は `true` でトレースが出た（想定と違う）。`false` では出なかった
+    - `cloudtrace.agent` を外す（15 秒間隔で 8 回ずつ、全ページの一覧）：あり 8 本、外した後 0 本。応答はすべて 200。ログに送信の 403。数秒間隔で呼ぶと本数が呼び出しより少なくなる（理由は未確認）
+    - 本物の LLM（gemini-3.5-flash-lite、3 台）：`agent_invoker` を外した 9 回はすべて 200、COMPLETED、取得できなかったと伝える返事。内容の捏造なし
+    - 削除確認：Agent Runtime、SA、カスタムロール、バケット、IAM の付与、Terraform の state がすべて 0
+  - 未実施：Cloud Trace と Agent Gateway のコンソール画面（人の操作）。ADK を動かした場合の state_user の過不足
 - [ ] T-23 Cloud Trace で、一つの問い合わせを一本のトレースで追えるかを確かめる（CLD-03）
   - 完了条件：トレースの画面の確認結果を、識別子を消して記録する
   - ローカル（2026-12-06、スタブモデル、A2A の 3 プロセス、UC-3）：`uv run python -m experiments.trace_local --out DIR [--propagation]`（`shared/expense`）。伝播の計装なしでは、プロセスごとに別のトレース（orchestrator、policy_agent、status_agent の各 1 本）。`TRACE_PROPAGATION=true`（httpx と Starlette の計装）では、3 サービスにまたがる 1 本のトレース（305 スパン、根 1、親の欠けたスパン 0）。orchestrator の `execute_tool policy_agent` から専門エージェントの `invoke_agent` まで、親子でつながった。Cloud Trace の画面は未確認

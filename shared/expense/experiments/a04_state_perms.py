@@ -79,6 +79,10 @@ def main() -> None:
     )
     for name, method, url, body in ops:
         reply = sa.request(method.upper(), url, json=body, timeout=120)
+        operation_error = None
+        if name == "generate_memories" and reply.ok:  # asynchronous: check how it ended
+            done = wait(owner, host, reply.json())
+            operation_error = done.get("error") or (None if done.get("done") else "not done")
         print(
             json.dumps(
                 {
@@ -86,6 +90,7 @@ def main() -> None:
                     "op": name,
                     "http": reply.status_code,
                     "denied": denied(reply.text),
+                    "operation_error": operation_error,
                     "error": None if reply.ok else reply.text[:200],
                 }
             ),

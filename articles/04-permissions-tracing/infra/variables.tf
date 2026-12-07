@@ -39,7 +39,7 @@ variable "state_permissions" {
   type = list(string)
   default = [
     "aiplatform.sessions.create", "aiplatform.sessions.get", "aiplatform.sessions.list",
-    "aiplatform.sessions.run", "aiplatform.sessions.update",
+    "aiplatform.sessions.update", "aiplatform.sessionEvents.append", "aiplatform.sessionEvents.list",
     "aiplatform.memories.generate", "aiplatform.memories.retrieve",
   ]
 }
