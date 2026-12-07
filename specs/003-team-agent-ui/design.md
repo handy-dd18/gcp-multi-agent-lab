@@ -64,7 +64,6 @@ ADK のセッションは `user_id` と対で管理される（記事 1）。`us
 
 ## 未検証事項
 
-- Memory Bank の記憶が `user_id`（組の ID）で分かれるか（未測定）。
 - 画面をブラウザーで操作した確認。
 
-`state_delta` と `custom_metadata` が Agent Runtime の REST 呼び出しから届き、Sessions に保存されることは、2026-12-08 に確認した。
+`state_delta` と `custom_metadata` が Agent Runtime の REST 呼び出しから届き、Sessions に保存されることは、2026-12-08 に確認した。Memory Bank の記憶が `user_id`（組の ID）で分かれることも確認した。
