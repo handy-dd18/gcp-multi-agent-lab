@@ -1,0 +1,6 @@
+# Written before the measurement. Why a lost write takes 16 to 18 s although the wait limit is 10 s.
+event_loop_blocked_over_1s: false
+cancel_requested_at_seconds: 10
+# The cancellation is not honoured by the A2A call in flight; the caller gets control back only
+# when the specialist's response (its own loop up to the LLM call limit) ends.
+ends_when_the_inflight_specialist_call_ends: true

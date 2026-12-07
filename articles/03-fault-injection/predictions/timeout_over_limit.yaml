@@ -1,0 +1,19 @@
+# Written before the measurement. Stub model, remote mode, injected delay 25 s, question UC-1.
+# a2a_server: the delay happens before the specialist starts its response (no keep-alive yet).
+# specialist_model: each model call of policy_agent is delayed, after the stream has started.
+# `seconds` is the time until the answer or error when the caller waits long enough (90 s).
+a2a_server:
+  "3":  {result: error, seconds: 3}
+  "12": {result: error, seconds: 12}
+  "20": {result: error, seconds: 20}
+specialist_model:
+  "3":  {result: error, seconds: 3}
+  "12": {result: error, seconds: 12}
+  "20": {result: success, seconds: 50}
+wait_limit_10s:
+  # A2A timeout 20 s, a2a_server delay 25 s, all five use cases
+  UC-1: hang
+  UC-2: hang
+  UC-3: hang
+  UC-4: success
+  UC-5: success
