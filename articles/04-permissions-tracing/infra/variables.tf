@@ -33,3 +33,13 @@ variable "impersonators" {
   default     = []
   description = "Principals that may impersonate the orchestrator SA (serviceAccountTokenCreator), to call an agent as that SA from a workstation."
 }
+
+# Permissions of the state_user custom role. Overridden to find the minimum set (T-22e).
+variable "state_permissions" {
+  type = list(string)
+  default = [
+    "aiplatform.sessions.create", "aiplatform.sessions.get", "aiplatform.sessions.list",
+    "aiplatform.sessions.update", "aiplatform.sessionEvents.append", "aiplatform.sessionEvents.list",
+    "aiplatform.memories.generate", "aiplatform.memories.retrieve",
+  ]
+}

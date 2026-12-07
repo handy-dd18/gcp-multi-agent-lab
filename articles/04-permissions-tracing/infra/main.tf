@@ -13,7 +13,7 @@ locals {
   }
 
   # Custom roles. Permission names are taken from `gcloud iam roles describe roles/aiplatform.user`.
-  # Sessions/Memory permissions are a first guess; T-22 finds the real minimum by removing them.
+  # Sessions/Memory permissions: the set found by T-22e (var.state_permissions).
   custom_roles = {
     model_caller = {
       title       = "Lab A04 model caller"
@@ -25,11 +25,7 @@ locals {
     }
     state_user = {
       title = "Lab A04 session and memory user"
-      permissions = [
-        "aiplatform.sessions.create", "aiplatform.sessions.get", "aiplatform.sessions.list",
-        "aiplatform.sessions.run", "aiplatform.sessions.update",
-        "aiplatform.memories.generate", "aiplatform.memories.retrieve",
-      ]
+      permissions = var.state_permissions
     }
   }
 

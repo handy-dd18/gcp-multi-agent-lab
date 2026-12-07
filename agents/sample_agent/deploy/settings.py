@@ -73,8 +73,9 @@ class DeploySettings:
         env_vars = {k: env[k] for k in FORWARDED_ENV_VARS if env.get(k)}
         env_vars["GOOGLE_GENAI_USE_VERTEXAI"] = "TRUE"
         _assert_not_reserved(env_vars)
-        if env.get("RUNTIME_ENABLE_TELEMETRY", "").lower() == "true":
-            env_vars[TELEMETRY_ENV_VAR] = "true"
+        # Unset is not "off": the SDK adds the variable itself, so "false" has to be explicit.
+        if (telemetry := env.get("RUNTIME_ENABLE_TELEMETRY", "").lower()) in ("true", "false"):
+            env_vars[TELEMETRY_ENV_VAR] = telemetry
 
         return cls(
             project=project,
