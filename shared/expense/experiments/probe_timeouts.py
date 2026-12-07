@@ -48,18 +48,26 @@ async def ask(system: LocalSystem, use_case, limit: float) -> dict:
     }
 
 
+def kill(system: LocalSystem) -> None:
+    """A server still holding a delayed request does not stop on terminate."""
+    for proc in system.procs.values():
+        proc.kill()
+
+
 async def timeout_probe(write) -> None:
     for point, fault in POINTS.items():
         for timeout in (3, 12, 20):
             with LocalSystem(a2a_timeout=timeout) as system:
                 faults.activate(system.fault_file, [fault])
                 row = await ask(system, USE_CASES_ALL[0], 90)
+                kill(system)
             write({"point": point, "a2a_timeout": timeout, **row})
     with LocalSystem(a2a_timeout=20) as system:
         faults.activate(system.fault_file, [POINTS["a2a_server"]])
         for use_case in USE_CASES_ALL:
             row = await ask(system, use_case, 10)
             write({"point": "a2a_server", "a2a_timeout": 20, **row})
+        kill(system)
 
 
 async def overrun_probe(write) -> None:
@@ -118,6 +126,7 @@ async def overrun_probe(write) -> None:
                     "max_event_loop_gap": round(max(gaps), 2),
                 }
             )
+        kill(system)
 
 
 def main() -> None:
