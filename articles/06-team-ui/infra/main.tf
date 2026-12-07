@@ -24,6 +24,9 @@ resource "google_service_account" "sa" {
 locals {
   project_roles = {
     runtime_ai    = ["runtime", "roles/aiplatform.user"]
+    # aiplatform.user has no sessions.get and no memories.*: the agent needs these too.
+    runtime_sess  = ["runtime", "roles/aiplatform.sessionUser"]
+    runtime_mem   = ["runtime", "roles/aiplatform.memoryUser"]
     relay_ai      = ["relay", "roles/aiplatform.user"]
     relay_fs      = ["relay", "roles/datastore.viewer"]
     build_logging = ["build", "roles/logging.logWriter"]

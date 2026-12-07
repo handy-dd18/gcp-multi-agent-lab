@@ -50,6 +50,14 @@ def message_of(event: dict[str, Any]) -> dict[str, Any] | None:
     return out if len(out) > 1 else None
 
 
+def is_missing(status: int, body: str) -> bool:
+    """Agent Runtime answers 400 to every failure inside the agent, a denied permission
+    included. Only a missing session or another owner's session is "no such conversation"."""
+    if status == 404:
+        return True
+    return status == 400 and ("does not belong to user" in body or "NOT_FOUND" in body)
+
+
 def _dump(event: Any) -> dict[str, Any]:
     return event.model_dump(mode="json", exclude_none=True)
 
@@ -129,7 +137,7 @@ class RuntimeBackend:
         try:
             return await self._query("async_get_session", user_id=owner_id, session_id=session_id)
         except httpx.HTTPStatusError as exc:
-            if exc.response.status_code in (400, 404):
+            if is_missing(exc.response.status_code, exc.response.text):
                 raise NotFound(session_id) from exc
             raise
 

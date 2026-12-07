@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 from expense.team import agent as team_agent
 from expense.team.authz import Owner, Principal, StaticDirectory, allowed_agents, can_access
-from expense.team.backend import LocalBackend
+from expense.team.backend import LocalBackend, is_missing
 from web.app import create_app
 
 PEOPLE = {
@@ -216,3 +216,16 @@ def recall(client: TestClient, who: str, base: str) -> str:
     results = [x for m in r.json()["messages"] for x in m.get("results", [])]
     assert [x["name"] for x in results] == ["load_memory"]
     return json.dumps(results, ensure_ascii=False)
+
+
+@pytest.mark.parametrize(
+    ("status", "body", "missing"),
+    [
+        (400, "Session 1 does not belong to user sales.member.", True),
+        (400, "404 NOT_FOUND", True),
+        (400, "403 PERMISSION_DENIED aiplatform.sessions.get", False),
+        (500, "does not belong to user", False),
+    ],
+)
+def test_only_a_missing_session_is_not_found(status, body, missing):
+    assert is_missing(status, body) is missing
