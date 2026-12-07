@@ -16,7 +16,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import PlainTextResponse
 
-from . import faults
+from . import call_trace, faults
 
 ROLES = ("orchestrator", "policy_agent", "status_agent")
 ORCHESTRATION_MODES = ("remote", "sub_agents")
@@ -83,10 +83,13 @@ class GoogleBearerAuth(httpx.Auth):
         yield request
 
 
-def _specialist_http_client(timeout: float) -> httpx.AsyncClient | None:
+def _specialist_http_client(timeout: float, target: str = "") -> httpx.AsyncClient | None:
     if os.environ.get(A2A_AUTH_ENV, "").lower() != "google":
         return None
-    return httpx.AsyncClient(auth=GoogleBearerAuth(), timeout=httpx.Timeout(timeout))
+    transport = call_trace.TracingTransport(target) if call_trace.enabled() else None
+    return httpx.AsyncClient(
+        auth=GoogleBearerAuth(), timeout=httpx.Timeout(timeout), transport=transport
+    )
 
 
 CALLER_TOKEN_ENV = "A2A_CALLER_TOKEN"  # client side: the bearer token to present
@@ -99,7 +102,7 @@ def remote_specialist(name: str, url: str | None = None) -> RemoteA2aAgent:
     base = url or specialist_url(name)
     timeout = float(os.environ.get(A2A_TIMEOUT_ENV, DEFAULT_A2A_TIMEOUT))
     token = os.environ.get(CALLER_TOKEN_ENV)
-    client = _specialist_http_client(timeout)
+    client = _specialist_http_client(timeout, name)
     if client is None and token:
         client = httpx.AsyncClient(timeout=timeout, headers={"Authorization": f"Bearer {token}"})
     return RemoteA2aAgent(
