@@ -21,7 +21,7 @@
   - 未実施：Cloud Trace の画面の残り（人の操作）。ADK を動かした場合の state_user の過不足
 - [ ] T-23 Cloud Trace で、一つの問い合わせを一本のトレースで追えるかを確かめる（CLD-03）
   - 完了条件：トレースの画面の確認結果を、識別子を消して記録する
-  - ローカル（2026-12-06、スタブモデル、A2A の 3 プロセス、UC-3）：`uv run python -m experiments.trace_local --out DIR [--propagation]`（`shared/expense`）。伝播の計装なしでは、プロセスごとに別のトレース（orchestrator、policy_agent、status_agent の各 1 本）。`TRACE_PROPAGATION=true`（httpx と Starlette の計装）では、3 サービスにまたがる 1 本のトレース（305 スパン、根 1、親の欠けたスパン 0）。orchestrator の `execute_tool policy_agent` から専門エージェントの `invoke_agent` まで、親子でつながった。Cloud Trace の画面は未確認（2026-12-07 にクラウドのトレース 5 本を利用者が画面で確認。3 台の階層全体と `invoke_agent` の下は未確認）
+  - ローカル（2026-12-06、スタブモデル、A2A の 3 プロセス、UC-3）：`uv run python -m experiments.trace_local --out DIR [--propagation]`（`shared/expense`）。伝播の計装なしでは、プロセスごとに別のトレース（orchestrator、policy_agent、status_agent の各 1 本）。`TRACE_PROPAGATION=true`（httpx と Starlette の計装）では、3 サービスにまたがる 1 本のトレース（305 スパン、根 1、親の欠けたスパン 0）。orchestrator の `execute_tool policy_agent` から専門エージェントの `invoke_agent` まで、親子でつながった。Cloud Trace の画面は未確認（2026-12-07 にクラウドのトレース 5 本を利用者が画面で確認。2026-12-08 に計装なしの `invoke_agent` の下も画面で確認し、API の階層と一致。3 台が 1 本になる階層全体は画面では未確認）
   - クラウド（2026-12-06 21:31 JST ごろ、`sample_agent` 1 つ、`RUNTIME_ENABLE_TELEMETRY=true`）：Cloud Trace API の一覧で、問い合わせ 1 回につき 8 スパンのトレースが出た（`POST /api/stream_reasoning_engine` を根にするもの）。**この一覧は 1 ページ目だけ（`nextPageToken` あり）なので、本数と、変数なしで 0 本だったという記録は根拠にならない（取り下げ）**。コンソールの画面は未確認
   - TR-5（2026-12-06 21:55〜22:03 JST）：ランタイムの SA（`lab-a04-policy`）から `cloudtrace.agent` を外して 3 回呼ぶと、3 回とも HTTP 200 で応答した。トレースの本数は、1 ページ目だけの一覧（`nextPageToken` あり）なので 0 本という記録は根拠にならない（取り下げ）。トレースが失われるかは未確認
 - [x] T-26 Agent Gateway が使えるかを確認する（U-10）
