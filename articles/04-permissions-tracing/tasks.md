@@ -18,14 +18,15 @@
     - `cloudtrace.agent` を外す（15 秒間隔で 8 回ずつ、全ページの一覧）：あり 8 本、外した後 0 本。応答はすべて 200。ログに送信の 403。数秒間隔で呼ぶと本数が呼び出しより少なくなる（理由は未確認）
     - 本物の LLM（gemini-3.5-flash-lite、3 台）：`agent_invoker` を外した 9 回はすべて 200、COMPLETED、取得できなかったと伝える返事。内容の捏造なし
     - 削除確認：Agent Runtime、SA、カスタムロール、バケット、IAM の付与、Terraform の state がすべて 0
-  - 未実施：Cloud Trace の画面の一部と Agent Gateway のコンソール画面（人の操作）。ADK を動かした場合の state_user の過不足
+  - 未実施：Cloud Trace の画面の残り（人の操作）。ADK を動かした場合の state_user の過不足
 - [ ] T-23 Cloud Trace で、一つの問い合わせを一本のトレースで追えるかを確かめる（CLD-03）
   - 完了条件：トレースの画面の確認結果を、識別子を消して記録する
   - ローカル（2026-12-06、スタブモデル、A2A の 3 プロセス、UC-3）：`uv run python -m experiments.trace_local --out DIR [--propagation]`（`shared/expense`）。伝播の計装なしでは、プロセスごとに別のトレース（orchestrator、policy_agent、status_agent の各 1 本）。`TRACE_PROPAGATION=true`（httpx と Starlette の計装）では、3 サービスにまたがる 1 本のトレース（305 スパン、根 1、親の欠けたスパン 0）。orchestrator の `execute_tool policy_agent` から専門エージェントの `invoke_agent` まで、親子でつながった。Cloud Trace の画面は未確認（2026-12-07 にクラウドのトレース 5 本を利用者が画面で確認。3 台の階層全体と `invoke_agent` の下は未確認）
   - クラウド（2026-12-06 21:31 JST ごろ、`sample_agent` 1 つ、`RUNTIME_ENABLE_TELEMETRY=true`）：Cloud Trace API の一覧で、問い合わせ 1 回につき 8 スパンのトレースが出た（`POST /api/stream_reasoning_engine` を根にするもの）。**この一覧は 1 ページ目だけ（`nextPageToken` あり）なので、本数と、変数なしで 0 本だったという記録は根拠にならない（取り下げ）**。コンソールの画面は未確認
   - TR-5（2026-12-06 21:55〜22:03 JST）：ランタイムの SA（`lab-a04-policy`）から `cloudtrace.agent` を外して 3 回呼ぶと、3 回とも HTTP 200 で応答した。トレースの本数は、1 ページ目だけの一覧（`nextPageToken` あり）なので 0 本という記録は根拠にならない（取り下げ）。トレースが失われるかは未確認
 - [x] T-26 Agent Gateway が使えるかを確認する（U-10）
-  - 2026-12-08 00:10 JST：ユーザーの承認で `networkservices.googleapis.com` を有効化した。依存として `edgecache.googleapis.com` も有効になった（有効な API の一覧の前後差分）。`agent-gateways list` は `us-central1` と `global` で成功し、0 件。ドキュメントが必須とする API のうち `compute`、`networksecurity`、`iap`、`agentregistry` は未有効（有効化していない）。料金ページでは Agent-to-Anywhere のリクエスト 15,000 件が 1 vCPU 時間（0.085 ドル）相当。ゲートウェイは作成していない。作成、通信、コンソール画面は未確認
+  - 2026-12-08 00:10 JST：ユーザーの承認で `networkservices.googleapis.com` を有効化した。依存として `edgecache.googleapis.com` も有効になった（有効な API の一覧の前後差分）。`agent-gateways list` は `us-central1` と `global` で成功し、0 件。ドキュメントが必須とする API のうち `compute`、`networksecurity`、`iap`、`agentregistry` は未有効（有効化していない）。料金ページでは Agent-to-Anywhere のリクエスト 15,000 件が 1 vCPU 時間（0.085 ドル）相当。ゲートウェイは作成していない。作成、通信は未確認
+  - 2026-12-08：利用者がコンソールの「ゲートウェイ」を確認。一覧は空、「ゲートウェイを追加」のリンクと、API の有効化を求める表示あり（対象の API は未確認）。有効化と追加はしていない
   - 完了条件：結果を design.md に書く。使えれば、記事 4 の付録の材料にする
   - 2026-12-06：`gcloud network-services agent-gateways list` は、Network Services API が未有効のため PERMISSION_DENIED。API の有効化は共有インフラの範囲なので行っていない。コンソールでの確認は未実施
 - [ ] T-33 記事 4：権限の分離とトレース（T-22、T-23、T-26）
