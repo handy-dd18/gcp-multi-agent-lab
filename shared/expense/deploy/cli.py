@@ -57,6 +57,8 @@ def role_env(role: str, specialist_urls: dict[str, str] | None = None) -> dict[s
     # U-9: the orchestrator is the entry point, so it must take the caller's user_id too;
     # otherwise it forwards A2A_USER_<context> to the specialists. Callers are IAM-authenticated.
     env["TRUST_CALLER_USER_ID"] = "true"
+    if fault_json := os.environ.get("RUNTIME_FAULT_JSON"):  # experiments only
+        env["FAULT_JSON"] = fault_json
     if role == "orchestrator":
         env |= {"ORCHESTRATION_MODE": "remote", "A2A_AUTH": "google"}
         env |= {

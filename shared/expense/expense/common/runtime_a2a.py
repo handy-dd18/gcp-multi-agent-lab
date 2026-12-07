@@ -8,19 +8,31 @@ keyword arguments: the SDK pickles the agent for the deploy and calls them again
 
 from __future__ import annotations
 
+import os
+import tempfile
+from pathlib import Path
 from typing import Any
 
 from google.adk.agents import BaseAgent
 from google.adk.runners import Runner
 
+from . import faults
 from .a2a_support import ROLES, build_role_agent
 
 STREAMING = True
 
 
+def _install_faults() -> None:
+    """Experiments only: a runtime has no fault file, so FAULT_JSON carries its contents."""
+    if payload := os.environ.get("FAULT_JSON"):
+        path = Path(tempfile.gettempdir()) / "faults.json"
+        path.write_text(payload, encoding="utf-8")
+        os.environ[faults.FAULT_FILE_ENV] = str(path)
+
+
 def build_executor(role: str) -> Any:
     """`agent_executor_builder` of A2aAgent: ADK's executor over a Runner of the role's agent."""
-    import os
+    _install_faults()
 
     from google.adk.a2a.executor.a2a_agent_executor import A2aAgentExecutor
     from google.adk.a2a.executor.config import A2aAgentExecutorConfig
