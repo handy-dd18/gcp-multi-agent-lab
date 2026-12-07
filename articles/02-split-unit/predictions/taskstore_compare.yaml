@@ -1,0 +1,29 @@
+# T-24L：A2A タスクストアの「メモリ」と「DB（手元の Docker の PostgreSQL 16）」を比べる。
+# 実測の前に書く予測。確信度は、書いた時点の自己評価（高 / 中 / 低）。
+# 条件：status_agent の A2A サーバー、スタブモデル、すべて 1 台の PC の中。クラウドは使わない。
+scenario: taskstore_compare
+items:
+  P-1:
+    question: メモリ版で、サーバーの再起動後に、完了したタスクを GetTask で読めるか
+    prediction: "not_found"
+    confidence: 高
+  P-2:
+    question: PostgreSQL 版で、サーバーの再起動後に、完了したタスクを GetTask で読めるか
+    prediction: "found_completed"
+    confidence: 高
+  P-3:
+    question: メモリ版で、別のプロセスから、そのタスクを GetTask で読めるか
+    prediction: "not_found"
+    confidence: 高
+  P-4:
+    question: PostgreSQL 版で、別のプロセスから、そのタスクを GetTask で読めるか
+    prediction: "found_completed"
+    confidence: 高
+  P-5:
+    question: SendMessage の応答時間の中央値の差（PostgreSQL 版 − メモリ版）
+    prediction: "0.05 秒未満"
+    confidence: 中
+  P-6:
+    question: PostgreSQL 版で、実行中のタスクを別のプロセスから再購読すると、完了が届くか
+    prediction: "no_terminal_event"
+    confidence: 高
