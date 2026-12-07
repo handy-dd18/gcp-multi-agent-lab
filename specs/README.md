@@ -30,3 +30,4 @@
 | --- | --- | --- |
 | 001 | [ADK エージェントの Agent Runtime へのデプロイ基盤](001-sample-agent-on-agent-runtime/requirements.md) | 実装済み（デプロイ未実施） |
 | 002 | [業務を想定したマルチエージェントの考慮点の検証](002-multi-agent-a2a/requirements.md) | 要件・設計・タスク作成済み（実装前） |
+| 003 | [チームで共有するエージェントの操作画面と、属性による制御の検証](003-team-agent-ui/requirements.md) | 要件・設計案・タスク作成済み（実装前） |
