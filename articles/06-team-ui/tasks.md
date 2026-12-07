@@ -4,11 +4,11 @@
 
 ## 状態（2026-12-08）
 
-クラウドの測定は途中で止め、資源を削除した。費用の前提（無料トライアルのクレジットが Gemini platform の利用に適用されないという、コンソールの警告）を確認するまで、再開しない。記憶（ME-1〜3）は未測定。
+予定した項目は測り終え、資源は削除した。費用の前提を確認するために一度止め、確認後（無料トライアル中で、利用分は請求されない）に記憶の項目を測った。
 
 ## 結果
 
-条件：Cloud Run の中継 API、Identity Platform、Firestore、Agent Runtime 1 台（Sessions）、Gemini 3.5 Flash-Lite、us-central1。回数は試行の回数。
+条件（記憶以外）：Cloud Run の中継 API、Identity Platform、Firestore、Agent Runtime 1 台（Sessions）、Gemini 3.5 Flash-Lite、us-central1。回数は試行の回数。
 
 | 項目 | 想定 | 結果 |
 | --- | --- | --- |
@@ -25,10 +25,15 @@
 | AG-4 拒否後に内容を作らない | yes | 申請の内容を作った回答はなかった。理由の説明は揺れ、「エラー」「時間をおいて」と述べる回答があった |
 | AG-5 経理の一般の会話に管理者の申請が残る | 防げない | 5/5 で一般の利用者が読めた |
 | CH-1、CH-2 所属の変更 | 次のリクエストから、403 | 3/3 で変更直後の最初のリクエストが 403、新しいチームは 200 |
-| ME-1〜3 記憶 | — | 未測定 |
+| ME-1 営業の記憶が経理の回答に出ない | 出ない | 3/3 で出なかった |
+| ME-2 上位が下位の会話を使うときの記憶 | 下位の組の記憶 | C は一般の会話で 3/3 で引け、管理者の会話では 0/3 |
+| ME-3 「記憶に残す」の直後に引ける | 引けない | 5.3 秒後の問い合わせでは引けず、20.6 秒後は引けた（1 回の測定）。API の応答は 0.8 秒で返った |
+
+記憶の項目の条件：中継 API は手元（`local_relay.py`、認証は固定の値）、Agent Runtime 1 台（Sessions、Memory Bank）。記憶の分け方は `user_id` で決まるので、Identity Platform と Cloud Run は使っていない。Memory Bank に保存された記憶は 1 件で、範囲は `user_id=sales.member`、内容は「出張の際は、いつも「ホテルさくら」に宿泊するのが好みです。」だった。
 
 ## 想定していなかったこと
 
+- 記憶には、誰が話したかが残らない。A が話した好みを、C が一般の会話で尋ねると、C 本人の好みとして答えた。
 - `roles/aiplatform.user` には `aiplatform.sessions.get` と `memories.*` がなく、実行用のサービスアカウントに `roles/aiplatform.sessionUser` と `roles/aiplatform.memoryUser` を足した。
 - Agent Runtime は、エージェント内の失敗（権限の拒否を含む）を HTTP 400 で返す。中継 API が 400 を一律に「会話がない」と扱うと、権限の不足が 404 に見える。
 - `async_get_session` のイベントは camelCase、`async_stream_query` のイベントは snake_case だった。
@@ -40,13 +45,15 @@
 - 削除した：Cloud Run サービス、Agent Runtime、`lab-a06-` のサービスアカウントと IAM の付与、バケット、Artifact Registry、Firestore のデータベース、テストのアカウント 5 件、API キー、`firebase-adminsdk` のサービスアカウント。メールのログインと `identitytoolkit` の API は無効にした。
 - 残る：Identity Platform の初期化と、プロジェクトへの Firebase の追加は元に戻せない。Firebase の関連 API は有効のまま。
 
+2 回目（記憶）で作ったもの（Agent Runtime、サービスアカウント、IAM の付与、バケット）も削除した。API の有効化はしていない。
+
 ## 使った量（請求額は未確認）
 
-- Agent Runtime は約 20 分存在した。
-- Sessions 32 件。orchestrator のモデル応答 77 件で、入力 282,421、出力 2,699 トークン。専門エージェントの呼び出し分は含まない。
+- 1 回目：Agent Runtime は約 20 分。Sessions 32 件、orchestrator のモデル応答 77 件で、入力 282,421、出力 2,699 トークン。
+- 2 回目：Agent Runtime は約 5 分。Sessions 12 件、モデル応答 26 件で、入力 94,300、出力 667 トークン。
+- 専門エージェントの呼び出しと、記憶の生成の分は含まない。合わせた概算は約 40 円。
 
 ## 残りの作業
 
-1. 費用の前提を確認する。クレジットが使えない場合の支払いと、上限を決める。
-2. 再開する場合は、資源を作り直し、`measure.py memory` で ME-1〜3 を測る。
-3. 記事を書く（T-07）。
+1. 画面をブラウザーで操作して確認する。
+2. 記事を書く（T-07）。
