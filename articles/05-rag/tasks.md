@@ -79,3 +79,10 @@
 - A（削除してすぐ FULL）と B（INCREMENTAL を挟む）を交互に2回ずつ。4回とも、FULL の完了後 5〜35 秒まで消した文書が返る検索があった（1回目は完了直後には出ず、あとで出た）。results/recheck/full_diff.json。
 - 想定（手順の違いが原因）は外れ。以前の差は、検索への反映の遅れと揺れで、確認が1回だけだったためと考えられる。
 - 資源（データストア policy-docs-a05c、バケット、import_document）は削除し、記事5の分が0件であることを確認。
+
+## RAG Engine の追加の確認（2026-12-07）
+- 費用: 公式の Agent Retrieval の単価で、ANN 索引なしなら放置1日でも1円未満の見込み。コーパス作成直後に索引0件を確認して続行。
+- delete_file: 直後から5分間（30回）の検索で消したファイルは返らない。
+- メタデータ: ragDataSchemas / ragMetadata は 501 UNIMPLEMENTED。metadata_filter はエラーにならず無視された。
+- 1回目の9件取り込みの原因: 分割の設定の違い（指定ありと指定なしを切り替えるたびに9件、同じ設定の連続は0件）。
+- 結果: results/recheck/rag_extra.json。共有の RAG のモード（serverless）は変更していない。

@@ -1,0 +1,10 @@
+# RAG Engine の追加の確認。実測の前に書く想定。コーパス policy-docs-a05d（Serverless）。
+scenario: rag_engine_extra
+predictions:
+  delete_file_search_right_after: gone          # delete_file の直後の検索に、消したファイルは出ない（確度は低。Vertex AI Search は遅れた）
+  delete_file_search_over_5min: stays_gone      # 5分の間、一度も出ない（確度は中）
+  metadata_filter_supported: true               # v1beta1 のメタデータと metadata_filter が Serverless で使える（確度は低。公式の手引きに記載を見つけていない）
+  metadata_change_reflected_without_reimport: true   # 属性の付け替えは、再インポートなしで絞り込みに反映される（確度は低）
+  first_function_import_cause: chunk_config     # 分割の設定の違い（256/32 と指定なし）で、9件すべてが取り込み直される
+  reimport_without_config_twice: skipped        # 指定なしを続けて2回なら、2回目は9件スキップ
+confidence: 中〜低
