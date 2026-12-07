@@ -4,3 +4,9 @@ cancel_requested_at_seconds: 10
 # The cancellation is not honoured by the A2A call in flight; the caller gets control back only
 # when the specialist's response (its own loop up to the LLM call limit) ends.
 ends_when_the_inflight_specialist_call_ends: true
+# Added after the overrun runs showed one orchestrator model call, and before counting the
+# response: in remote mode the specialist, not the orchestrator, loops up to its limit of 500
+# model calls, and its answer comes back as one large A2A response.
+remote_response:
+  specialist_model_calls: 500
+  orchestrator_model_calls_before_the_response: 1

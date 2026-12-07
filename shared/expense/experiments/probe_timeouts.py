@@ -155,9 +155,39 @@ async def overrun_probe(write) -> None:
         kill(system)
 
 
+async def response_probe(write) -> None:
+    """Ask once without the wait limit and count what the first specialist sends back."""
+    from google.adk.a2a.agent import _remote_a2a_agent as remote
+
+    original = remote.build_a2a_response_log
+    begin = time.monotonic()
+    seen: list[dict] = []
+
+    def spy(response):
+        text = original(response)
+        seen.append({"at": round(time.monotonic() - begin, 2), "log_chars": len(text)})
+        raise_after = len(seen) >= 3
+        if raise_after:
+            raise RuntimeError("probe: enough responses")
+        return text
+
+    remote.build_a2a_response_log = spy
+    with LocalSystem() as system:
+        faults.activate(
+            system.fault_file, [faults.Fault("session_store", "drop", target="append_event")]
+        )
+        begin = time.monotonic()
+        try:
+            await asyncio.wait_for(system.ask(USE_CASES_ALL[0]), 90)
+        except Exception as exc:
+            seen.append({"ended": f"{type(exc).__name__}: {exc}"[:200]})
+        kill(system)
+    write({"responses": seen})
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("probe", choices=["timeout", "overrun"])
+    parser.add_argument("probe", choices=["timeout", "overrun", "response"])
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     with open(args.out, "a", encoding="utf-8") as out:
@@ -167,7 +197,8 @@ def main() -> None:
             out.flush()
             print(json.dumps(row, ensure_ascii=False), flush=True)
 
-        asyncio.run((timeout_probe if args.probe == "timeout" else overrun_probe)(write))
+        probes = {"timeout": timeout_probe, "overrun": overrun_probe, "response": response_probe}
+        asyncio.run(probes[args.probe](write))
 
 
 if __name__ == "__main__":
