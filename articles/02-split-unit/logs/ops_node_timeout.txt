@@ -1,0 +1,2 @@
+timeout=None -> 12.4s [stub] {"result": "[stub] {\"application\": {\"amount\": 18420, \"applicant\": \"user-a\", \"id\": \
+timeout=3.0 -> 3.0s raised NodeTimeoutError: Node 'status_agent' timed out after 3.0 seconds.
