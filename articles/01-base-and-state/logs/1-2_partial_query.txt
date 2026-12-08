@@ -1,0 +1,7 @@
+# cd shared/expense && uv run python ../../articles/01-base-and-state/partial_query.py の出力
+google-adk 2.15.1
+領収書の宛名 not_found
+領収書 found
+宛名 found
+会社名の宛名 found
+レシートの名義はどうしていたか not_found
