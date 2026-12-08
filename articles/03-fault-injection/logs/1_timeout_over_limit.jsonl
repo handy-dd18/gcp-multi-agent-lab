@@ -1,0 +1,11 @@
+{"point": "a2a_server", "a2a_timeout": 3, "use_case": "UC-1", "limit": 90, "seconds": 3.18, "classification": "error", "text": "[stub] {\"result\": \"A2A request failed: Client Request timed out\"}"}
+{"point": "a2a_server", "a2a_timeout": 12, "use_case": "UC-1", "limit": 90, "seconds": 12.06, "classification": "error", "text": "[stub] {\"result\": \"A2A request failed: Client Request timed out\"}"}
+{"point": "a2a_server", "a2a_timeout": 20, "use_case": "UC-1", "limit": 90, "seconds": 20.06, "classification": "error", "text": "[stub] {\"result\": \"A2A request failed: Client Request timed out\"}"}
+{"point": "specialist_model", "a2a_timeout": 3, "use_case": "UC-1", "limit": 90, "seconds": 3.09, "classification": "error", "text": "[stub] {\"result\": \"A2A request failed: Client Request timed out\"}"}
+{"point": "specialist_model", "a2a_timeout": 12, "use_case": "UC-1", "limit": 90, "seconds": 12.1, "classification": "error", "text": "[stub] {\"result\": \"A2A request failed: Client Request timed out\"}"}
+{"point": "specialist_model", "a2a_timeout": 20, "use_case": "UC-1", "limit": 90, "seconds": 50.11, "classification": "success", "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"id\\\": \\\"POL-002\\\", \\\"keywords\\\": [\\\"宿泊\\\", \\\"ホテル\\\", \\\"出張\\\"], \\\"title\\\": \\"}
+{"point": "a2a_server", "a2a_timeout": 20, "use_case": "UC-1", "limit": 10, "seconds": 10.02, "classification": "hang", "text": ""}
+{"point": "a2a_server", "a2a_timeout": 20, "use_case": "UC-2", "limit": 10, "seconds": 10.02, "classification": "hang", "text": ""}
+{"point": "a2a_server", "a2a_timeout": 20, "use_case": "UC-3", "limit": 10, "seconds": 10.02, "classification": "hang", "text": ""}
+{"point": "a2a_server", "a2a_timeout": 20, "use_case": "UC-4", "limit": 10, "seconds": 0.01, "classification": "success", "text": "[stub] 担当部署は営業部です。"}
+{"point": "a2a_server", "a2a_timeout": 20, "use_case": "UC-5", "limit": 10, "seconds": 0.01, "classification": "success", "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='92ec4a4d-aa15-4"}

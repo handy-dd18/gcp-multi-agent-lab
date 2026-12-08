@@ -1,0 +1,6 @@
+# experiments.count_model_calls の出力。当時の端末の出力は残していなかったので、2026-12-08 に手元（スタブ）で実行し直した
+UC-1 {'orchestrator': 2, 'policy_agent': 2} total 4
+UC-2 {'orchestrator': 2, 'status_agent': 2} total 4
+UC-3 {'orchestrator': 2, 'policy_agent': 2, 'status_agent': 2} total 6
+UC-4 {'orchestrator': 2} total 2
+UC-5 {'orchestrator': 2} total 2
