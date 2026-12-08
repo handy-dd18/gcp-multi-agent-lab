@@ -12,3 +12,5 @@
 | `1_relay_cloud_errors.txt` | 中継 API を直す前の Cloud Run と Agent Runtime のエラーの集計と、保存されたイベント 3 件（長い行は取得時に途中で切っている） |
 | `1-4_measure_rows.jsonl` | `measure.py` が 1 操作ごとに書いた行の全件。直す前の実行の行も含む |
 | `4_local_relay.txt` | 記憶の測定で使った手元の中継 API のログ |
+| `followup_rows.jsonl` | `followup.py`（同時の発言、記憶の検索、割り当て）の行の全件 |
+| `revocation_rows.jsonl` | `revocation.py`（無効化、失効、有効期限）の行の全件 |
