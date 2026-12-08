@@ -1,0 +1,12 @@
+{"item": "RV before", "at": "2026-12-08T21:32:23", "user": "F", "status": 200, "lifetime_seconds": 3600}
+{"item": "RV before", "at": "2026-12-08T21:32:26", "user": "G", "status": 200, "lifetime_seconds": 3600}
+{"item": "RV before", "at": "2026-12-08T21:32:28", "user": "H", "status": 200, "lifetime_seconds": 3600}
+{"item": "RV-1 disabled", "at": "2026-12-08T21:32:29", "status": 200}
+{"item": "RV-3 disabled", "at": "2026-12-08T21:32:29", "sign_in_status": 400, "sign_in_reason": "USER_DISABLED", "refresh_status": 400, "refresh_reason": "USER_DISABLED"}
+{"item": "RV-2 revoked", "at": "2026-12-08T21:32:33", "status": 200, "refresh_status": 400, "refresh_reason": "TOKEN_EXPIRED"}
+{"item": "RV-5 removed from the table", "at": "2026-12-08T21:32:33", "status": 403}
+{"item": "RV-4", "at": "2026-12-08T22:31:23", "user": "F", "seconds_from_expiry": -60, "status": 200}
+{"item": "RV-4", "at": "2026-12-08T22:31:26", "user": "G", "seconds_from_expiry": -60, "status": 200}
+{"item": "RV-4", "at": "2026-12-08T22:32:52", "user": "F", "seconds_from_expiry": 30, "status": 401}
+{"item": "RV-4", "at": "2026-12-08T22:32:55", "user": "G", "seconds_from_expiry": 30, "status": 401}
+{"item": "RV cleanup", "at": "2026-12-08T22:32:59", "deleted": 3}
