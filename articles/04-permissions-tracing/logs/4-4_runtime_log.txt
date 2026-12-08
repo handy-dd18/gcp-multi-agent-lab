@@ -1,0 +1,34 @@
+# Cloud Logging の読み出し結果。## の行は説明として足した
+## 警告（件数、リソース ID、本文）
+      4 <ID>		[14]      WARNING:  telemetry enabled but proceeding without httpx instrumentation, because opentelemetry-instrumentation-httpx has not been installed
+      4 <ID>		[14]      WARNING:  telemetry enabled but proceeding without gRPC instrumentation, because opentelemetry-instrumentation-grpc has not been installed
+      4 <ID>		[14]      WARNING:  telemetry enabled but proceeding without Google GenAI instrumentation, because opentelemetry-instrumentation-google-genai has not been installed
+      4 <ID>		[13]      WARNING:  telemetry enabled but proceeding without httpx instrumentation, because opentelemetry-instrumentation-httpx has not been installed
+      4 <ID>		[13]      WARNING:  telemetry enabled but proceeding without gRPC instrumentation, because opentelemetry-instrumentation-grpc has not been installed
+      4 <ID>		[13]      WARNING:  telemetry enabled but proceeding without Google GenAI instrumentation, because opentelemetry-instrumentation-google-genai has not been installed
+      3 <ID>	ERROR	Traceback (most recent call last):
+      3 <ID>		[12]      WARNING:  telemetry enabled but proceeding without httpx instrumentation, because opentelemetry-instrumentation-httpx has not been installed
+      3 <ID>		[12]      WARNING:  telemetry enabled but proceeding without gRPC instrumentation, because opentelemetry-instrumentation-grpc has not been installed
+      3 <ID>		[12]      WARNING:  telemetry enabled but proceeding without Google GenAI instrumentation, because opentelemetry-instrumentation-google-genai has not been installed
+      2 <ID>  File "/code/app/api/telemetry_utils.py", line 234, in _fetch_project
+      2 <ID>  File "/code/app/api/telemetry_utils.py", line 186, in _get_project
+
+## get_project の PermissionDenied
+<ID>	2026-12-06T13:29:30.429278Z
+<ID>	2026-12-06T13:29:30.429269Z
+<ID>	2026-12-06T13:29:30.422232Z
+ts=2026-12-06T13:23:06.629921Z
+    raise final_exc from source_exc
+  File "/code/.venv/lib/python3.13/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+  File "/code/.venv/lib/python3.13/site-packages/google/api_core/timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "/code/.venv/lib/python3.13/site-packages/google/api_core/grpc_helpers.py", line 57, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.PermissionDenied: 403 Permission 'resourcemanager.projects.get' denied on resource '//cloudresourcemanager.googleapis.com/projects/<P>' (or it may not exist). …
+domain: "cloudresourcemanager.googleapis.com"
+metadata {
+  key: "troubleshooter_url"
+  value: "https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=<REMOVED>"
+}
+metadata {

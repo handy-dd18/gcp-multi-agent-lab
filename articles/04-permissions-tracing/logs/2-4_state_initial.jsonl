@@ -1,0 +1,8 @@
+{"label": "initial", "op": "create_session", "http": 200, "denied": null, "error": null}
+{"label": "initial", "op": "get_session", "http": 200, "denied": null, "error": null}
+{"label": "initial", "op": "list_sessions", "http": 200, "denied": null, "error": null}
+{"label": "initial", "op": "append_event", "http": 403, "denied": "aiplatform.sessionEvents.append", "error": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Permission 'aiplatform.sessionEvents.append' denied on resource 'projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/sessio"}
+{"label": "initial", "op": "list_events", "http": 403, "denied": "aiplatform.sessionEvents.list", "error": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Permission 'aiplatform.sessionEvents.list' denied on resource 'projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/sessions"}
+{"label": "initial", "op": "update_session", "http": 200, "denied": null, "error": null}
+{"label": "initial", "op": "generate_memories", "http": 200, "denied": null, "error": null}
+{"label": "initial", "op": "retrieve_memories", "http": 200, "denied": null, "error": null}

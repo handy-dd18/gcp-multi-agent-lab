@@ -1,0 +1,6 @@
+{"label": "removed", "at_jst": "22:39:53", "uc": "UC-1", "i": 0, "http": 200, "seconds": 1.12, "state": "TASK_STATE_COMPLETED", "has_expected": false, "failure_text": true, "error": null}
+{"label": "removed", "at_jst": "22:40:09", "uc": "UC-2", "i": 0, "http": 200, "seconds": 0.56, "state": "TASK_STATE_COMPLETED", "has_expected": false, "failure_text": true, "error": null}
+{"label": "removed", "at_jst": "22:40:24", "uc": "UC-3", "i": 0, "http": 200, "seconds": 0.36, "state": "TASK_STATE_COMPLETED", "has_expected": false, "failure_text": true, "error": null}
+{"label": "removed", "at_jst": "22:40:39", "uc": "UC-1", "i": 1, "http": 200, "seconds": 0.31, "state": "TASK_STATE_COMPLETED", "has_expected": false, "failure_text": true, "error": null}
+{"label": "removed", "at_jst": "22:40:55", "uc": "UC-2", "i": 1, "http": 200, "seconds": 0.41, "state": "TASK_STATE_COMPLETED", "has_expected": false, "failure_text": true, "error": null}
+{"label": "removed", "at_jst": "22:41:10", "uc": "UC-3", "i": 1, "http": 200, "seconds": 0.34, "state": "TASK_STATE_COMPLETED", "has_expected": false, "failure_text": true, "error": null}

@@ -1,0 +1,34 @@
+# 時刻（日本時間）と HTTP ステータス。## の行は説明として足した
+## 外す(a) apply 完了 21:45:08
+21:45:15	200
+21:45:28	200
+21:45:41	200
+21:45:54	200
+21:46:07	403
+## 戻す（1回目。反映の時間は測れていない） apply 完了 21:46:34
+21:51:57	200
+## 外す(b) apply 完了 21:52:31、戻す apply 完了 21:53:40
+21:52:34	removed	200
+21:52:42	removed	200
+21:52:59	removed	200
+21:53:08	removed	200
+21:53:16	removed	200
+21:53:22	removed	403
+restored done 21:53:40
+21:53:41	restored	403
+21:53:48	restored	403
+21:53:54	restored	403
+21:54:01	restored	403
+21:54:07	restored	403
+21:54:14	restored	403
+21:54:20	restored	403
+21:54:27	restored	403
+21:54:33	restored	403
+21:54:40	restored	403
+21:54:46	restored	403
+21:54:52	restored	403
+21:54:59	restored	403
+21:55:05	restored	403
+21:55:12	restored	403
+21:55:18	restored	403
+21:55:26	restored	200

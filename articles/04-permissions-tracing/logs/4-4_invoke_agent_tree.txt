@@ -1,0 +1,19 @@
+# 環境変数のみの構成の orchestrator のトレースで、invoke_agent orchestrator の下を API の値から並べた
+invoke_agent orchestrator
+  generate_content stub
+  execute_tool policy_agent
+    invoke_workflow policy_agent
+      invoke_agent policy_agent
+        a2a.client.transports.rest.RestTransport.send_message_streaming
+        a2a.client.transports.rest.RestTransport._send_stream_request
+        a2a.client.transports.rest.RestTransport._get_path
+        a2a.server.tasks.task_manager.append_artifact_to_task
+  execute_tool status_agent
+    invoke_workflow status_agent
+      invoke_agent status_agent
+        a2a.client.transports.rest.RestTransport.send_message_streaming
+        a2a.client.transports.rest.RestTransport._send_stream_request
+        a2a.client.transports.rest.RestTransport._get_path
+        a2a.server.tasks.task_manager.append_artifact_to_task
+  execute_tool (merged)
+  generate_content stub

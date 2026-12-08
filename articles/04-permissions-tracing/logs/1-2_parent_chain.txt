@@ -1,0 +1,16 @@
+# 保存したスパンのファイルで、policy_agent の invoke_agent から根まで親をたどった結果（根が先頭）
+# trace_id 162f3332…、スパン数 305
+orchestrator: POST / (SERVER)
+orchestrator: a2a.server.routes.jsonrpc_dispatcher.JsonRpcDispatcher.handle_requests (SERVER)
+orchestrator: a2a.server.routes.jsonrpc_dispatcher.JsonRpcDispatcher._process_streaming_request (SERVER)
+orchestrator: invoke_workflow orchestrator (INTERNAL)
+orchestrator: invoke_agent orchestrator (INTERNAL)
+orchestrator: execute_tool policy_agent (INTERNAL)
+orchestrator: invoke_workflow policy_agent (INTERNAL)
+orchestrator: invoke_agent policy_agent (INTERNAL)
+orchestrator: POST (CLIENT)
+policy_agent: POST / (SERVER)
+policy_agent: a2a.server.routes.jsonrpc_dispatcher.JsonRpcDispatcher.handle_requests (SERVER)
+policy_agent: a2a.server.routes.jsonrpc_dispatcher.JsonRpcDispatcher._process_streaming_request (SERVER)
+policy_agent: invoke_workflow policy_agent (INTERNAL)
+policy_agent: invoke_agent policy_agent (INTERNAL)

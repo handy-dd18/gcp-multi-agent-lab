@@ -1,0 +1,5 @@
+traces since 2026-12-06T14:27:46Z : 3
+1 (('lab-a04-orchestrator', 'lab-a04-status-agent'), ('orchestrator', 'status_agent'), 162)
+1 (('lab-a04-orchestrator', 'lab-a04-policy-agent'), ('orchestrator', 'policy_agent'), 162)
+1 (('lab-a04-orchestrator', 'lab-a04-policy-agent', 'lab-a04-status-agent'), ('orchestrator', 'policy_agent', 'status_agent'), 249)
+traces with spans from more than one engine: 3 [(['lab-a04-orchestrator', 'lab-a04-status-agent'], 162), (['lab-a04-orchestrator', 'lab-a04-policy-agent'], 162), (['lab-a04-orchestrator', 'lab-a04-policy-agent', 'lab-a04-status-agent'], 249)]

@@ -1,0 +1,4 @@
+{
+  "status": 403,
+  "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Permission 'aiplatform.reasoningEngines.query' denied on resource '//aiplatform.googleapis.com/projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>' (or it may not exist). …",\n    \"status\": \"PERMISSION_DENIED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"IAM_PERMISSION_DENIED\",\n        \"domain\": \"aiplatform.googleapis.com\",\n        \"metadata\": {\n          \"error_info_id\": \"<REMOVED>\",\n          \"resource\": \"projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>\",\n          \"permission\": \"aiplatform.reasoningEngines.query\",\n          \"troubleshooter_url\": \"https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=<REMOVED>\"\n        }\n      }\n    ]\n  }\n}\n"
+}

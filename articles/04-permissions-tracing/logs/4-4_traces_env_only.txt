@@ -1,0 +1,16 @@
+# 行の意味: 本数 (リソース, invoke_agent のエージェント, スパン数)
+traces total: 51
+--- attributed ONLY to lab-a04 engines:
+7 (('lab-a04-orchestrator',), ('orchestrator', 'policy_agent'), 83)
+7 (('lab-a04-policy-agent',), (), 1)
+7 (('lab-a04-policy-agent',), ('policy_agent',), 76)
+6 (('lab-a04-status-agent',), ('status_agent',), 76)
+6 (('lab-a04-status-agent',), (), 1)
+5 (('lab-a04-orchestrator',), ('orchestrator', 'policy_agent'), 79)
+4 (('lab-a04-orchestrator',), ('orchestrator', 'status_agent'), 83)
+3 (('lab-a04-orchestrator',), ('orchestrator', 'policy_agent', 'status_agent'), 91)
+1 (('lab-a04-orchestrator',), ('orchestrator', 'policy_agent', 'status_agent'), 83)
+1 (('lab-a04-orchestrator',), ('orchestrator', 'status_agent'), 79)
+1 (('lab-a04-orchestrator',), ('orchestrator', 'policy_agent', 'status_agent'), 87)
+--- involve other engines: 3
+--- no resource id: 0

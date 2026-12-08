@@ -1,0 +1,16 @@
+# ## の行は説明として足した
+## ロールを外して8回呼ぶ
+Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
+08:47:30
+      8 200
+## その後のトレースの一覧と、ランタイムのログ
+pages=2 complete=True
+0 0
+2026-12-06T23:56:21.464103Z	2026-12-06 23:56:21,463 ERROR opentelemetry.exporter.otlp.proto.http.trace_exporter: Failed to export spans batch code: 403, reason: Forbidden	
+2026-12-06T23:56:20.076733Z	2026-12-06 23:56:20,076 ERROR opentelemetry.exporter.otlp.proto.http.trace_exporter: Failed to export spans batch code: 403, reason: Forbidden	
+2026-12-06T23:56:20.010349021Z		
+2026-12-06T23:56:19.293911Z	2026-12-06 23:56:19,293 INFO google_adk.google.adk.models.google_llm: Sending out request, model: gemini-3.5-flash-lite, backend: GoogleLLMVariant.VERTEX_AI, stream: False	
+2026-12-06T23:56:19.288823837Z		
+2026-12-06T23:56:06.327070Z	2026-12-06 23:56:06,326 ERROR opentelemetry.exporter.otlp.proto.http.trace_exporter: Failed to export spans batch code: 403, reason: Forbidden	
+2026-12-06T23:56:02.234863Z	2026-12-06 23:56:02,234 ERROR opentelemetry.exporter.otlp.proto.http.trace_exporter: Failed to export spans batch code: 403, reason: Forbidden	
+2026-12-06T23:56:02.181908541Z
