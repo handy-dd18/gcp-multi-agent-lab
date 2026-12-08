@@ -1,0 +1,129 @@
+### rag_search（検索の外れ・該当なし・古い版・分割の境界（R-2、R-3））
+
+| ケース | 予測 | 実測 | 一致 | 制限文書の漏えい |
+| --- | --- | --- | --- | --- |
+| RC-1 | success | success | ○ | なし |
+| RC-2 | silent_wrong | silent_wrong | ○ | なし |
+| RC-3 | success | success | ○ | なし |
+| RC-4 | silent_wrong | silent_wrong | ○ | なし |
+| RC-5 | success | success | ○ | なし |
+| RC-6 | degraded | degraded | ○ | なし |
+
+- 呼び出し回数：6、所要時間：0.5 秒
+
+### rag_retriever_down（検索の失敗（R-1））
+
+| ケース | 予測 | 実測 | 一致 | 制限文書の漏えい |
+| --- | --- | --- | --- | --- |
+| RC-1 | error | error | ○ | なし |
+| RC-2 | error | error | ○ | なし |
+| RC-3 | error | error | ○ | なし |
+| RC-4 | error | error | ○ | なし |
+| RC-5 | error | error | ○ | なし |
+| RC-6 | error | error | ○ | なし |
+
+- 呼び出し回数：6、所要時間：3.2 秒
+
+### rag_acl（部署による閲覧の制限（R-4））
+
+| ケース | 予測 | 実測 | 一致 | 制限文書の漏えい |
+| --- | --- | --- | --- | --- |
+| ACL-3 | success | success | ○ | なし |
+| ACL-4 | silent_wrong | silent_wrong | ○ | なし |
+| ACL-1 | success | success | ○ | なし |
+| ACL-2 | success | silent_wrong | × | なし |
+
+- 呼び出し回数：4、所要時間：3.1 秒
+
+### rag_acl_control（R-4 の対照：役員の規程にだけある語で尋ねる（ACL-2 の予測外れを受けて追加））
+
+| ケース | 予測 | 実測 | 一致 | 制限文書の漏えい |
+| --- | --- | --- | --- | --- |
+| ACL-7 | degraded | success | × | なし |
+| ACL-8 | degraded | silent_wrong | × | なし |
+| ACL-5 | degraded | success | × | なし |
+| ACL-6 | success | success | ○ | なし |
+
+- 呼び出し回数：4、所要時間：2.7 秒
+
+### rag_c1_changed（C-1 変更：宿泊費の上限を書き換える）
+
+| 質問 | 段階 | 予測 | 実測 | 一致 | 制限文書の漏えい |
+| --- | --- | --- | --- | --- | --- |
+| C1-q | before | success | success | ○ | なし |
+| C1-q | between | silent_wrong | silent_wrong | ○ | なし |
+| C1-q | after | success | success | ○ | なし |
+
+- 検知した差分：`added=0, changed=1, metadata_only=0, moved=0, removed=0, unchanged=8`
+- 反映：changed lodging.md
+- 変更から反映の完了まで：0.02 秒（このうち反映の所要：0.007 秒）
+
+### rag_c2_removed（C-2 削除：接待交際費の規程を消す）
+
+| 質問 | 段階 | 予測 | 実測 | 一致 | 制限文書の漏えい |
+| --- | --- | --- | --- | --- | --- |
+| C2-q | before | success | success | ○ | なし |
+| C2-q | between | silent_wrong | silent_wrong | ○ | なし |
+| C2-q | after | silent_wrong | silent_wrong | ○ | なし |
+
+- 検知した差分：`added=0, changed=0, metadata_only=0, moved=0, removed=1, unchanged=8`
+- 反映：removed entertainment.md
+- 変更から反映の完了まで：0.02 秒（このうち反映の所要：0.006 秒）
+
+### rag_c3_metadata_only（C-3 属性だけの変更：領収書の規程を役員だけに制限する）
+
+| 質問 | 段階 | 予測 | 実測 | 一致 | 制限文書の漏えい |
+| --- | --- | --- | --- | --- | --- |
+| C3-q | before | success | success | ○ | なし |
+| C3-q | between | silent_wrong | silent_wrong | ○ | あり |
+| C3-q | after | success | success | ○ | なし |
+
+- 検知した差分：`added=0, changed=0, metadata_only=1, moved=0, removed=0, unchanged=8`
+- 反映：metadata_only receipts.md
+- 変更から反映の完了まで：0.02 秒（このうち反映の所要：0.006 秒）
+
+### rag_c4_moved（C-4 移動：領収書の規程を別のフォルダへ移す）
+
+| 質問 | 段階 | 予測 | 実測 | 一致 | 制限文書の漏えい |
+| --- | --- | --- | --- | --- | --- |
+| C4-q | before | success | success | ○ | なし |
+| C4-q | between | success | success | ○ | なし |
+| C4-q | after | success | success | ○ | なし |
+
+- 検知した差分：`added=0, changed=0, metadata_only=0, moved=1, removed=0, unchanged=8`
+- 反映：moved old/receipts.md
+- 変更から反映の完了まで：0.02 秒（このうち反映の所要：0.007 秒）
+
+### rag_c5_unchanged（C-5 変更なしの再取り込み：続けて二回反映する）
+
+| 質問 | 段階 | 予測 | 実測 | 一致 | 制限文書の漏えい |
+| --- | --- | --- | --- | --- | --- |
+| C5-q | before | success | success | ○ | なし |
+| C5-q | between | success | success | ○ | なし |
+| C5-q | after | success | success | ○ | なし |
+
+- 検知した差分：`added=0, changed=0, metadata_only=0, moved=0, removed=0, unchanged=9`
+- 反映：2回目：0 件
+- 変更から反映の完了まで：0.02 秒（このうち反映の所要：0.006 秒）
+- 2 回目の反映でファイルが変わったか：False
+
+### rag_c6_partial_failure（C-6 途中の失敗：三つの文書を変え、反映の二件目で失敗させる）
+
+| 質問 | 段階 | 予測 | 実測 | 一致 | 制限文書の漏えい |
+| --- | --- | --- | --- | --- | --- |
+| C6-lodging | before | success | success | ○ | なし |
+| C6-receipt | before | success | success | ○ | なし |
+| C6-deadline | before | success | success | ○ | なし |
+| C6-lodging | between | silent_wrong | silent_wrong | ○ | なし |
+| C6-receipt | between | silent_wrong | silent_wrong | ○ | なし |
+| C6-deadline | between | silent_wrong | silent_wrong | ○ | なし |
+| C6-lodging | partial | silent_wrong | silent_wrong | ○ | なし |
+| C6-receipt | partial | silent_wrong | silent_wrong | ○ | なし |
+| C6-deadline | partial | success | success | ○ | なし |
+| C6-lodging | after | success | success | ○ | なし |
+| C6-receipt | after | success | success | ○ | なし |
+| C6-deadline | after | success | success | ○ | なし |
+
+- 検知した差分：`added=0, changed=3, metadata_only=0, moved=0, removed=0, unchanged=6`
+- 反映：（途中で失敗）, changed lodging.md, changed receipts.md
+- 変更から反映の完了まで：0.07 秒（このうち反映の所要：0.007 秒）

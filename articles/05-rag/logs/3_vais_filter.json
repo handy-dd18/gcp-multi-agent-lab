@@ -1,0 +1,84 @@
+[
+ {
+  "tag": "baseline_import",
+  "t_jst": "23:33:05",
+  "seconds": 335.8,
+  "counts": {
+   "@type": "type.googleapis.com/google.cloud.discoveryengine.v1.ImportDocumentsResponse",
+   "errorConfig": {
+    "gcsPrefix": "gs://<NUMBER>_906808359_us_central1_import_document/errors11281586849389843512"
+   }
+  },
+  "error": null
+ },
+ {
+  "tag": "schema_default",
+  "t_jst": "23:33:05",
+  "schema": "{\"type\":\"object\",\"properties\":{\"allowed_departments\":{\"type\":\"array\",\"items\":{\"indexable\":true,\"dynamicFacetable\":true,\"searchable\":true,\"retrievable\":true,\"type\":\"string\"}},\"version\":{\"type\":\"number\",\"dynamicFacetable\":true,\"retrievable\":true,\"indexable\":true},\"status\":{\"retrievable\":true,\"type\":\"string\",\"dynamicFacetable\":true,\"indexable\":true,\"searchable\":true},\"title\":{\"retrievable\":true,\"type\":\"string\",\"keyPropertyMapping\":\"title\"},\"updated\":{\"type\":\"datetime\",\"retrievable\":true,\"indexable\":true},\"doc_id\":{\"retrievable\":true,\"indexable\":true,\"dynamicFacetable\":true,\"type\":\"string\",\"searchable\":true}},\"$schema\":\"https://json-schema.org/draft/2020-12/schema\"}"
+ },
+ {
+  "tag": "filter_default_schema",
+  "t_jst": "23:33:06",
+  "filter": "allowed_departments: ANY(\"all\", \"sales\")",
+  "results": [
+   "receipts-v1",
+   "meeting-v1",
+   "entertainment-v1"
+  ]
+ },
+ {
+  "tag": "c3_filter_before_import",
+  "t_jst": "23:42:50",
+  "q": "領収書の提出は何円からですか",
+  "filter": "allowed_departments: ANY(\"all\", \"sales\")",
+  "results": [
+   "receipts-v1",
+   "meeting-v1",
+   "entertainment-v1"
+  ]
+ },
+ {
+  "tag": "c3_import",
+  "t_jst": "23:44:13",
+  "seconds": 82.6,
+  "error": null
+ },
+ {
+  "tag": "c3_filter_after_import",
+  "t_jst": "23:44:14",
+  "q": "領収書の提出は何円からですか",
+  "filter": "allowed_departments: ANY(\"all\", \"sales\")",
+  "results": [
+   "meeting-v1",
+   "entertainment-v1"
+  ]
+ },
+ {
+  "tag": "c3_nofilter_after_import",
+  "t_jst": "23:44:15",
+  "q": "領収書の提出は何円からですか",
+  "filter": null,
+  "results": [
+   "receipts-v1",
+   "meeting-v1",
+   "entertainment-v1"
+  ]
+ },
+ {
+  "tag": "full_import",
+  "t_jst": "23:45:40",
+  "seconds": 74.7,
+  "error": null,
+  "n_docs": 8
+ },
+ {
+  "tag": "full_search_lag",
+  "t_jst": "23:45:42",
+  "seconds_after_import_done": 0.9,
+  "polled_until": 0.9,
+  "top": [
+   "meeting-v1",
+   "lodging-v1"
+  ]
+ }
+]

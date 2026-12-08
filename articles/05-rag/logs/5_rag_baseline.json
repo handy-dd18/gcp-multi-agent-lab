@@ -1,0 +1,81 @@
+{
+ "step": "rag_baseline",
+ "corpus_create_seconds": 10.7,
+ "import": {
+  "seconds": 16.0,
+  "imported": 9,
+  "skipped": 0,
+  "failed": 0
+ },
+ "files": [
+  [
+   "deadline.md",
+   "5847282173524481085"
+  ],
+  [
+   "entertainment.md",
+   "5847282175206301207"
+  ],
+  [
+   "exec_travel.md",
+   "5847282174672345472"
+  ],
+  [
+   "lodging.md",
+   "5847282248244948013"
+  ],
+  [
+   "long_rules.md",
+   "5847282255253890663"
+  ],
+  [
+   "meeting.md",
+   "5847282246332264641"
+  ],
+  [
+   "receipts.md",
+   "5847282252060436465"
+  ],
+  [
+   "travel-v1.md",
+   "5847282188916528767"
+  ],
+  [
+   "travel-v2.md",
+   "5847282188495044309"
+  ]
+ ],
+ "config": {
+  "name": "projects/<PROJECT>/locations/us-central1/ragEngineConfig",
+  "ragManagedDbConfig": {
+   "serverless": {}
+  }
+ },
+ "taxi": [
+  [
+   "travel-v1.md",
+   0.248,
+   "doc_id: travel\ntitle: 交通費規程\nversion: 1\ns"
+  ],
+  [
+   "travel-v2.md",
+   0.253,
+   "doc_id: travel\ntitle: 交通費規程\nversion: 2\ns"
+  ],
+  [
+   "long_rules.md",
+   0.304,
+   "事前の手続き\n出張者は、出発の2週間前までに、行き先、期間、目的、概算の費用を記"
+  ],
+  [
+   "exec_travel.md",
+   0.334,
+   "doc_id: exec_travel\ntitle: 役員の出張規程\nversi"
+  ],
+  [
+   "long_rules.md",
+   0.355,
+   "安全の確保\n渡航先の安全情報を、出発前に必ず確認する。危険度の高い地域への出張は"
+  ]
+ ]
+}

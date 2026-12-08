@@ -1,0 +1,30 @@
+[
+ {
+  "model": "gemini-2.5-flash",
+  "location": "us-central1",
+  "t_jst": "23:41:46",
+  "ok": false,
+  "error": "ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/<PROJECT>/locations/us-central1/publishers/google/models/gemin"
+ },
+ {
+  "model": "gemini-2.5-flash",
+  "location": "global",
+  "t_jst": "23:41:48",
+  "ok": false,
+  "error": "ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/<PROJECT>/locations/global/publishers/google/models/gemini-2.5"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "location": "us-central1",
+  "t_jst": "23:41:48",
+  "ok": false,
+  "error": "ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/<PROJECT>/locations/us-central1/publishers/google/models/gemin"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "location": "global",
+  "t_jst": "23:41:49",
+  "ok": true,
+  "text": "2"
+ }
+]

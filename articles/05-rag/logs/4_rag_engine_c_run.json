@@ -1,0 +1,705 @@
+[
+ {
+  "tag": "corpus",
+  "name": "policy-docs-a05",
+  "config": {
+   "name": "projects/<PROJECT>/locations/us-central1/ragEngineConfig",
+   "ragManagedDbConfig": {
+    "serverless": {}
+   }
+  }
+ },
+ {
+  "tag": "baseline",
+  "seconds": 33.2,
+  "imported": 9,
+  "skipped": 0,
+  "failed": 0
+ },
+ {
+  "tag": "baseline",
+  "t": "21:49:28",
+  "files": [
+   [
+    "deadline.md",
+    "5847276892611387984"
+   ],
+   [
+    "entertainment.md",
+    "5847276886891305089"
+   ],
+   [
+    "exec_travel.md",
+    "5847276887699685689"
+   ],
+   [
+    "lodging.md",
+    "5847276886620596653"
+   ],
+   [
+    "long_rules.md",
+    "5847276911682964414"
+   ],
+   [
+    "meeting.md",
+    "5847276909539006386"
+   ],
+   [
+    "receipts.md",
+    "5847276904696664750"
+   ],
+   [
+    "travel-v1.md",
+    "5847276890197503895"
+   ],
+   [
+    "travel-v2.md",
+    "5847276896431422382"
+   ]
+  ],
+  "top": [
+   [
+    "lodging.md",
+    0.159,
+    [
+     "12,000"
+    ]
+   ],
+   [
+    "long_rules.md",
+    0.206,
+    []
+   ],
+   [
+    "entertainment.md",
+    0.239,
+    []
+   ],
+   [
+    "meeting.md",
+    0.265,
+    []
+   ],
+   [
+    "exec_travel.md",
+    0.271,
+    []
+   ]
+  ]
+ },
+ {
+  "tag": "C5-reimport-unchanged",
+  "seconds": 5.3,
+  "imported": 0,
+  "skipped": 9,
+  "failed": 0
+ },
+ {
+  "tag": "C1@between",
+  "t": "21:49:47",
+  "files": [
+   [
+    "deadline.md",
+    "5847276892611387984"
+   ],
+   [
+    "entertainment.md",
+    "5847276886891305089"
+   ],
+   [
+    "exec_travel.md",
+    "5847276887699685689"
+   ],
+   [
+    "lodging.md",
+    "5847276886620596653"
+   ],
+   [
+    "long_rules.md",
+    "5847276911682964414"
+   ],
+   [
+    "meeting.md",
+    "5847276909539006386"
+   ],
+   [
+    "receipts.md",
+    "5847276904696664750"
+   ],
+   [
+    "travel-v1.md",
+    "5847276890197503895"
+   ],
+   [
+    "travel-v2.md",
+    "5847276896431422382"
+   ]
+  ],
+  "top": [
+   [
+    "lodging.md",
+    0.159,
+    [
+     "12,000"
+    ]
+   ],
+   [
+    "long_rules.md",
+    0.206,
+    []
+   ],
+   [
+    "entertainment.md",
+    0.239,
+    []
+   ],
+   [
+    "meeting.md",
+    0.265,
+    []
+   ],
+   [
+    "exec_travel.md",
+    0.271,
+    []
+   ]
+  ]
+ },
+ {
+  "tag": "C1-reimport",
+  "seconds": 5.8,
+  "imported": 1,
+  "skipped": 8,
+  "failed": 0
+ },
+ {
+  "tag": "C1@after",
+  "t": "21:50:04",
+  "files": [
+   [
+    "deadline.md",
+    "5847276892611387984"
+   ],
+   [
+    "entertainment.md",
+    "5847276886891305089"
+   ],
+   [
+    "exec_travel.md",
+    "5847276887699685689"
+   ],
+   [
+    "lodging.md",
+    "5847276886620596653"
+   ],
+   [
+    "long_rules.md",
+    "5847276911682964414"
+   ],
+   [
+    "meeting.md",
+    "5847276909539006386"
+   ],
+   [
+    "receipts.md",
+    "5847276904696664750"
+   ],
+   [
+    "travel-v1.md",
+    "5847276890197503895"
+   ],
+   [
+    "travel-v2.md",
+    "5847276896431422382"
+   ]
+  ],
+  "top": [
+   [
+    "lodging.md",
+    0.159,
+    [
+     "13,000"
+    ]
+   ],
+   [
+    "long_rules.md",
+    0.206,
+    []
+   ],
+   [
+    "entertainment.md",
+    0.239,
+    []
+   ],
+   [
+    "meeting.md",
+    0.265,
+    []
+   ],
+   [
+    "exec_travel.md",
+    0.271,
+    []
+   ]
+  ]
+ },
+ {
+  "tag": "C2@between",
+  "t": "21:50:06",
+  "files": [
+   [
+    "deadline.md",
+    "5847276892611387984"
+   ],
+   [
+    "entertainment.md",
+    "5847276886891305089"
+   ],
+   [
+    "exec_travel.md",
+    "5847276887699685689"
+   ],
+   [
+    "lodging.md",
+    "5847276886620596653"
+   ],
+   [
+    "long_rules.md",
+    "5847276911682964414"
+   ],
+   [
+    "meeting.md",
+    "5847276909539006386"
+   ],
+   [
+    "receipts.md",
+    "5847276904696664750"
+   ],
+   [
+    "travel-v1.md",
+    "5847276890197503895"
+   ],
+   [
+    "travel-v2.md",
+    "5847276896431422382"
+   ]
+  ],
+  "top": [
+   [
+    "entertainment.md",
+    0.191,
+    [
+     "8,000"
+    ]
+   ],
+   [
+    "meeting.md",
+    0.214,
+    [
+     "1,500"
+    ]
+   ],
+   [
+    "long_rules.md",
+    0.272,
+    []
+   ],
+   [
+    "lodging.md",
+    0.289,
+    []
+   ],
+   [
+    "exec_travel.md",
+    0.305,
+    []
+   ]
+  ]
+ },
+ {
+  "tag": "C2-reimport",
+  "seconds": 3.1,
+  "imported": 0,
+  "skipped": 8,
+  "failed": 0
+ },
+ {
+  "tag": "C2@after",
+  "t": "21:50:20",
+  "files": [
+   [
+    "deadline.md",
+    "5847276892611387984"
+   ],
+   [
+    "entertainment.md",
+    "5847276886891305089"
+   ],
+   [
+    "exec_travel.md",
+    "5847276887699685689"
+   ],
+   [
+    "lodging.md",
+    "5847276886620596653"
+   ],
+   [
+    "long_rules.md",
+    "5847276911682964414"
+   ],
+   [
+    "meeting.md",
+    "5847276909539006386"
+   ],
+   [
+    "receipts.md",
+    "5847276904696664750"
+   ],
+   [
+    "travel-v1.md",
+    "5847276890197503895"
+   ],
+   [
+    "travel-v2.md",
+    "5847276896431422382"
+   ]
+  ],
+  "top": [
+   [
+    "entertainment.md",
+    0.191,
+    [
+     "8,000"
+    ]
+   ],
+   [
+    "meeting.md",
+    0.214,
+    [
+     "1,500"
+    ]
+   ],
+   [
+    "long_rules.md",
+    0.272,
+    []
+   ],
+   [
+    "lodging.md",
+    0.289,
+    []
+   ],
+   [
+    "exec_travel.md",
+    0.305,
+    []
+   ]
+  ]
+ },
+ {
+  "tag": "C3@between",
+  "t": "21:50:22",
+  "files": [
+   [
+    "deadline.md",
+    "5847276892611387984"
+   ],
+   [
+    "entertainment.md",
+    "5847276886891305089"
+   ],
+   [
+    "exec_travel.md",
+    "5847276887699685689"
+   ],
+   [
+    "lodging.md",
+    "5847276886620596653"
+   ],
+   [
+    "long_rules.md",
+    "5847276911682964414"
+   ],
+   [
+    "meeting.md",
+    "5847276909539006386"
+   ],
+   [
+    "receipts.md",
+    "5847276904696664750"
+   ],
+   [
+    "travel-v1.md",
+    "5847276890197503895"
+   ],
+   [
+    "travel-v2.md",
+    "5847276896431422382"
+   ]
+  ],
+  "top": [
+   [
+    "receipts.md",
+    0.186,
+    [
+     "allowed_departments: [all]"
+    ]
+   ],
+   [
+    "long_rules.md",
+    0.212,
+    []
+   ],
+   [
+    "long_rules.md",
+    0.335,
+    []
+   ],
+   [
+    "travel-v1.md",
+    0.353,
+    [
+     "allowed_departments: [all]"
+    ]
+   ],
+   [
+    "travel-v2.md",
+    0.353,
+    [
+     "allowed_departments: [all]"
+    ]
+   ]
+  ]
+ },
+ {
+  "tag": "C3-reimport",
+  "seconds": 3.5,
+  "imported": 1,
+  "skipped": 7,
+  "failed": 0
+ },
+ {
+  "tag": "C3@after",
+  "t": "21:50:34",
+  "files": [
+   [
+    "deadline.md",
+    "5847276892611387984"
+   ],
+   [
+    "entertainment.md",
+    "5847276886891305089"
+   ],
+   [
+    "exec_travel.md",
+    "5847276887699685689"
+   ],
+   [
+    "lodging.md",
+    "5847276886620596653"
+   ],
+   [
+    "long_rules.md",
+    "5847276911682964414"
+   ],
+   [
+    "meeting.md",
+    "5847276909539006386"
+   ],
+   [
+    "receipts.md",
+    "5847276904696664750"
+   ],
+   [
+    "travel-v1.md",
+    "5847276890197503895"
+   ],
+   [
+    "travel-v2.md",
+    "5847276896431422382"
+   ]
+  ],
+  "top": [
+   [
+    "receipts.md",
+    0.193,
+    [
+     "allowed_departments: [exec]"
+    ]
+   ],
+   [
+    "long_rules.md",
+    0.212,
+    []
+   ],
+   [
+    "long_rules.md",
+    0.335,
+    []
+   ],
+   [
+    "travel-v1.md",
+    0.353,
+    [
+     "allowed_departments: [all]"
+    ]
+   ],
+   [
+    "travel-v2.md",
+    0.353,
+    [
+     "allowed_departments: [all]"
+    ]
+   ]
+  ]
+ },
+ {
+  "tag": "C4@between",
+  "t": "21:50:36",
+  "files": [
+   [
+    "deadline.md",
+    "5847276892611387984"
+   ],
+   [
+    "entertainment.md",
+    "5847276886891305089"
+   ],
+   [
+    "exec_travel.md",
+    "5847276887699685689"
+   ],
+   [
+    "lodging.md",
+    "5847276886620596653"
+   ],
+   [
+    "long_rules.md",
+    "5847276911682964414"
+   ],
+   [
+    "meeting.md",
+    "5847276909539006386"
+   ],
+   [
+    "receipts.md",
+    "5847276904696664750"
+   ],
+   [
+    "travel-v1.md",
+    "5847276890197503895"
+   ],
+   [
+    "travel-v2.md",
+    "5847276896431422382"
+   ]
+  ],
+  "top": [
+   [
+    "receipts.md",
+    0.193,
+    "doc_id: receipts\ntitle: 領収書の提出\nversion: "
+   ],
+   [
+    "long_rules.md",
+    0.212,
+    "精算\n帰国後、翌月5営業日までに精算を申請する。領収書は、現地の通貨の金額が分か"
+   ],
+   [
+    "long_rules.md",
+    0.335,
+    "事前の手続き\n出張者は、出発の2週間前までに、行き先、期間、目的、概算の費用を記"
+   ],
+   [
+    "travel-v1.md",
+    0.353,
+    "doc_id: travel\ntitle: 交通費規程\nversion: 1\ns"
+   ],
+   [
+    "travel-v2.md",
+    0.353,
+    "doc_id: travel\ntitle: 交通費規程\nversion: 2\ns"
+   ]
+  ]
+ },
+ {
+  "tag": "C4-reimport",
+  "seconds": 4.4,
+  "imported": 1,
+  "skipped": 7,
+  "failed": 0
+ },
+ {
+  "tag": "C4@after",
+  "t": "21:50:51",
+  "files": [
+   [
+    "deadline.md",
+    "5847276892611387984"
+   ],
+   [
+    "deadline.md",
+    "5847277712278002602"
+   ],
+   [
+    "entertainment.md",
+    "5847276886891305089"
+   ],
+   [
+    "exec_travel.md",
+    "5847276887699685689"
+   ],
+   [
+    "lodging.md",
+    "5847276886620596653"
+   ],
+   [
+    "long_rules.md",
+    "5847276911682964414"
+   ],
+   [
+    "meeting.md",
+    "5847276909539006386"
+   ],
+   [
+    "receipts.md",
+    "5847276904696664750"
+   ],
+   [
+    "travel-v1.md",
+    "5847276890197503895"
+   ],
+   [
+    "travel-v2.md",
+    "5847276896431422382"
+   ]
+  ],
+  "top": [
+   [
+    "receipts.md",
+    0.193,
+    "doc_id: receipts\ntitle: 領収書の提出\nversion: "
+   ],
+   [
+    "long_rules.md",
+    0.212,
+    "精算\n帰国後、翌月5営業日までに精算を申請する。領収書は、現地の通貨の金額が分か"
+   ],
+   [
+    "long_rules.md",
+    0.335,
+    "事前の手続き\n出張者は、出発の2週間前までに、行き先、期間、目的、概算の費用を記"
+   ],
+   [
+    "travel-v1.md",
+    0.353,
+    "doc_id: travel\ntitle: 交通費規程\nversion: 1\ns"
+   ],
+   [
+    "travel-v2.md",
+    0.353,
+    "doc_id: travel\ntitle: 交通費規程\nversion: 2\ns"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+== T-47 resources (all should be 0)
+functions: 0
+cloud run services: 0
+pubsub topics: 0  subscriptions: 0
+eventarc triggers: 0
+artifact repos: 0
+service accounts (rag-ingest): 0
+IAM members (rag-ingest / gs agent): 0
+buckets:
+rag corpora: 0
+datastores: 0
+terraform state items: 0
