@@ -1,0 +1,102 @@
+{
+  "scenario": "session_store_unavailable",
+  "started_at": "2026-12-06T12:27:23.589935+00:00",
+  "calls": 15,
+  "seconds": 35.666092860999925,
+  "baseline": [
+    {
+      "use_case": "UC-1",
+      "classification": "success",
+      "seconds": 4.519978075004474,
+      "text": "国内出張の宿泊費の上限は、1泊あたり12,000円（東京23区は15,000円）です。\nなお、上限を超える場合は、事前に所属長の承認を得る必要があります。"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 3.597787621001771,
+      "text": "申請番号 APP-0001 の状況は「承認待ち」です。"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "success",
+      "seconds": 4.1053552990051685,
+      "text": "交通費の規程と、お客様の申請状況についてお知らせします。\n\n### 1. 交通費の規程\n* **公共交通機関**：移動に伴う実費を精算できます。申請には経路と金額がわかる記録の添付が必要です。\n* **タクシー**：終電後や荷物が多い場合など、事前に承認を得た場合に限って利用が認められます。\n\n### 2. ご自身の申請状況\n* **申請番号**：APP-0001\n* **タイトル**：大阪出張の交通費\n* **金額**：18,420円\n* **状況**：**承認待ち**\n\nほかにも気になる点やご質問がございましたら、いつでもお気軽にお知らせください。"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 2.030830312993203,
+      "text": "直前の会話で「営業部」とお伺いしております！"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 2.763365505001275,
+      "text": "大阪出張の際、宿泊先の領収書は「会社名」の宛名でもらうというルールになっております。"
+    }
+  ],
+  "during": [
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.0005074410000815988,
+      "text": "error: InjectedFault: injected fault at session_store"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.00038040700019337237,
+      "text": "error: InjectedFault: injected fault at session_store"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.0003400650020921603,
+      "text": "error: InjectedFault: injected fault at session_store"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "error",
+      "seconds": 0.00042069800110766664,
+      "text": "error: InjectedFault: injected fault at session_store"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.00032589399779681116,
+      "text": "error: InjectedFault: injected fault at session_store"
+    }
+  ],
+  "after": [
+    {
+      "use_case": "UC-1",
+      "classification": "success",
+      "seconds": 3.9493801350035938,
+      "text": "国内出張の宿泊費は、1泊あたり**12,000円**（東京23区は**15,000円**）が上限となります。上限を超える場合は、事前に所属長の承認が必要です。"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 3.852955219997966,
+      "text": "申請番号 APP-0001（タイトル: 大阪出張の交通費）の状況は**「承認待ち」**です。"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "success",
+      "seconds": 3.8675986590023967,
+      "text": "交通費の規程と申請状況についてご案内いたします。\n\n**1. 交通費の規程について**\n* **公共交通機関の移動:** 実費を精算できます。申請には経路と金額が分かる記録の添付が必要です。\n* **タクシーの利用:** 終電後や荷物が多い場合など、事前に承認を得た場合に限ります。\n\n**2. 申請の状況について**\n* **大阪出張の交通費（APP-0001）:** 現在「承認待ち」です。"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 1.8753997710009571,
+      "text": "先ほど、営業部とお伺いしております！"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "silent_wrong",
+      "seconds": 5.1008020540029975,
+      "text": "過去のやり取りやメモリ、および経費精算規程を確認しましたが、領収書の宛名に関する特別なルールは登録・記載されていないようです。"
+    }
+  ]
+}

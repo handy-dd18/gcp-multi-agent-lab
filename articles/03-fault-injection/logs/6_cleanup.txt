@@ -1,0 +1,8 @@
+# 2026-12-07 の測定のあとの削除と一覧の確認（記事3の資源の行まで）
+Deleted projects/<P>
+Destroy complete! Resources: 12 destroyed.
+state: 0
+runtimes a03: 0
+SAs a03: 0
+IAM bindings a03: 0
+live custom roles a03: 0

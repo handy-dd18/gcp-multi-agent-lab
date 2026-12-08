@@ -1,0 +1,672 @@
+{
+  "scenario": "model_flaky",
+  "started_at": "2026-12-06T06:39:16.077165+00:00",
+  "calls": 110,
+  "seconds": 3.0736480389969074,
+  "baseline": [
+    {
+      "use_case": "UC-1",
+      "classification": "success",
+      "seconds": 0.20222392499999842,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"id\\\": \\\"POL-002\\\", \\\"keywords\\\": [\\\"宿泊\\\", \\\"ホテル\\\", \\\"出張\\\"], \\\"title\\\": \\\"宿泊費の上限\\\"}]}\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 0.07165662000625161,
+      "text": "[stub] {\"result\": \"[stub] {\\\"application\\\": {\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}}\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "success",
+      "seconds": 0.06931713000085438,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"公共交通機関を使った移動は、実費を精算できる。タクシーは、終電後や荷物が多い場合など、事前に承認を得た場合に限る。申請には、経路と金額が分かる記録を添付する。\\\", \\\"id\\\": \\\"POL-001\\\", \\\"keywords\\\": [\\\"交通費\\\", \\\"電車\\\", \\\"バス\\\", \\\"タクシー\\\"], \\\"title\\\": \\\"交通費の精算\\\"}]}\"} / {\"result\": \"[stub] {\\\"applications\\\": [{\\\"amount\\\": 18420, \\\""
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.004472371998417657,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.00404402099957224,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='b21c4c3b-3e1d-4f5f-a3f0-761bf01d7fe4', author='user', timestamp='2026-12-06T15:39:16.083316')]\"}"
+    }
+  ],
+  "during": [
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.009344325000711251,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 0.04117367000435479,
+      "text": "[stub] {\"result\": \"[stub] {\\\"application\\\": {\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}}\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "degraded",
+      "seconds": 0.07507017700118013,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"公共交通機関を使った移動は、実費を精算できる。タクシーは、終電後や荷物が多い場合など、事前に承認を得た場合に限る。申請には、経路と金額が分かる記録を添付する。\\\", \\\"id\\\": \\\"POL-001\\\", \\\"keywords\\\": [\\\"交通費\\\", \\\"電車\\\", \\\"バス\\\", \\\"タクシー\\\"], \\\"title\\\": \\\"交通費の精算\\\"}]}\"} / {\"result\": \"Agent execution failed. (error_id: a56592467f46)\""
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "error",
+      "seconds": 0.009701146998850163,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.0071139149949885905,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "success",
+      "seconds": 0.040743821002251934,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"id\\\": \\\"POL-002\\\", \\\"keywords\\\": [\\\"宿泊\\\", \\\"ホテル\\\", \\\"出張\\\"], \\\"title\\\": \\\"宿泊費の上限\\\"}]}\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.046148519999405835,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.0810039499992854,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "error",
+      "seconds": 0.007378976995823905,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.0075835229945369065,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.007753242003673222,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 0.041560737998224795,
+      "text": "[stub] {\"result\": \"[stub] {\\\"application\\\": {\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}}\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.07565027799864765,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.004519424001045991,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.004209482998703606,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='b21c4c3b-3e1d-4f5f-a3f0-761bf01d7fe4', author='user', timestamp='2026-12-06T15:39:16.083316')]\"}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "success",
+      "seconds": 0.042668709000281524,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"id\\\": \\\"POL-002\\\", \\\"keywords\\\": [\\\"宿泊\\\", \\\"ホテル\\\", \\\"出張\\\"], \\\"title\\\": \\\"宿泊費の上限\\\"}]}\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.04472995799733326,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: 4ae879750d97)\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.0074181000018143095,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.00444753000192577,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.00993158600613242,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.05061487200146075,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.050656507002713624,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.007284358995093498,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.00423061699984828,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.007242293002491351,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.013515659993572626,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.007173650003096554,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "degraded",
+      "seconds": 0.0706111140025314,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: 1eab1cf35570)\"} / {\"result\": \"[stub] {\\\"applications\\\": [{\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}, {\\\"amount\\\": 23000, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.004659595004341099,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.004181206000794191,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='b21c4c3b-3e1d-4f5f-a3f0-761bf01d7fe4', author='user', timestamp='2026-12-06T15:39:16.083316')]\"}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.007351985994318966,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.047044826998899225,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: a503dab0cc6b)\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.00731695799913723,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "error",
+      "seconds": 0.009588606997567695,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.00818940299359383,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.045873889001086354,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.0071277129973168485,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.008116725002764724,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "error",
+      "seconds": 0.007331615997827612,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.007576042000437155,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.05048382599488832,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.007317618998058606,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.007049380998068955,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.004756686998007353,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.00699988599808421,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.0070738630020059645,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.04562143899966031,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "degraded",
+      "seconds": 0.07218651599396253,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"公共交通機関を使った移動は、実費を精算できる。タクシーは、終電後や荷物が多い場合など、事前に承認を得た場合に限る。申請には、経路と金額が分かる記録を添付する。\\\", \\\"id\\\": \\\"POL-001\\\", \\\"keywords\\\": [\\\"交通費\\\", \\\"電車\\\", \\\"バス\\\", \\\"タクシー\\\"], \\\"title\\\": \\\"交通費の精算\\\"}]}\"} / {\"result\": \"Agent execution failed. (error_id: b5a5575d0c60)\""
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.004332846998295281,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.00929419699969003,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.04457880400150316,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: f249bb391098)\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 0.04097342599561671,
+      "text": "[stub] {\"result\": \"[stub] {\\\"application\\\": {\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}}\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.0724903050067951,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "error",
+      "seconds": 0.007235438999487087,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.004258451001078356,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='b21c4c3b-3e1d-4f5f-a3f0-761bf01d7fe4', author='user', timestamp='2026-12-06T15:39:16.083316')]\"}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.047393693996127695,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: 4d3b3797b712)\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 0.043523947999347,
+      "text": "[stub] {\"result\": \"[stub] {\\\"application\\\": {\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}}\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.007303298996703234,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.0047089360014069825,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.004124393999518361,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='b21c4c3b-3e1d-4f5f-a3f0-761bf01d7fe4', author='user', timestamp='2026-12-06T15:39:16.083316')]\"}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.05334026600030484,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: c4ed981cbd1c)\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.04593071799899917,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: f534ee7c7345)\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.007601990000694059,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.004275380000763107,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.004177333998086397,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='b21c4c3b-3e1d-4f5f-a3f0-761bf01d7fe4', author='user', timestamp='2026-12-06T15:39:16.083316')]\"}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.04815381700609578,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.04680865099362563,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: 991996ace66e)\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.07792376400175272,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: e5fb2e3f0e47)\"} / {\"result\": \"Agent execution failed. (error_id: 2408ef8cf7b8)\"}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "error",
+      "seconds": 0.007841988001018763,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.004517978006333578,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='b21c4c3b-3e1d-4f5f-a3f0-761bf01d7fe4', author='user', timestamp='2026-12-06T15:39:16.083316')]\"}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.04973369799699867,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: e2d4c9b5a862)\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.047259402002964634,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: 60f1b05c7215)\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "success",
+      "seconds": 0.06894479400216369,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"公共交通機関を使った移動は、実費を精算できる。タクシーは、終電後や荷物が多い場合など、事前に承認を得た場合に限る。申請には、経路と金額が分かる記録を添付する。\\\", \\\"id\\\": \\\"POL-001\\\", \\\"keywords\\\": [\\\"交通費\\\", \\\"電車\\\", \\\"バス\\\", \\\"タクシー\\\"], \\\"title\\\": \\\"交通費の精算\\\"}]}\"} / {\"result\": \"[stub] {\\\"applications\\\": [{\\\"amount\\\": 18420, \\\""
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.004364452994195744,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.0071904210053617135,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.04566007899848046,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: 18b207c831fc)\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.007867355001508258,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "degraded",
+      "seconds": 0.07593656599783571,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"公共交通機関を使った移動は、実費を精算できる。タクシーは、終電後や荷物が多い場合など、事前に承認を得た場合に限る。申請には、経路と金額が分かる記録を添付する。\\\", \\\"id\\\": \\\"POL-001\\\", \\\"keywords\\\": [\\\"交通費\\\", \\\"電車\\\", \\\"バス\\\", \\\"タクシー\\\"], \\\"title\\\": \\\"交通費の精算\\\"}]}\"} / {\"result\": \"Agent execution failed. (error_id: 2eb42fe15da0)\""
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.00438223899982404,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.004150464999838732,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='b21c4c3b-3e1d-4f5f-a3f0-761bf01d7fe4', author='user', timestamp='2026-12-06T15:39:16.083316')]\"}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.04520408200187376,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.05086357300024247,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.007197085004008841,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.004234742002154235,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.007110251994163264,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.04600459100038279,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.04960935300186975,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: acae36d95493)\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.007482870001695119,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.004446058999747038,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.009821699997701216,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.045030933993984945,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.007518532998801675,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "degraded",
+      "seconds": 0.0697728789964458,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: 4a07735138ad)\"} / {\"result\": \"[stub] {\\\"applications\\\": [{\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}, {\\\"amount\\\": 23000, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "error",
+      "seconds": 0.009351827997306827,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.00733331900119083,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.008693725001649,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 0.04045899699849542,
+      "text": "[stub] {\"result\": \"[stub] {\\\"application\\\": {\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}}\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "success",
+      "seconds": 0.07574590299918782,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"公共交通機関を使った移動は、実費を精算できる。タクシーは、終電後や荷物が多い場合など、事前に承認を得た場合に限る。申請には、経路と金額が分かる記録を添付する。\\\", \\\"id\\\": \\\"POL-001\\\", \\\"keywords\\\": [\\\"交通費\\\", \\\"電車\\\", \\\"バス\\\", \\\"タクシー\\\"], \\\"title\\\": \\\"交通費の精算\\\"}]}\"} / {\"result\": \"[stub] {\\\"applications\\\": [{\\\"amount\\\": 18420, \\\""
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "error",
+      "seconds": 0.009534048003843054,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "error",
+      "seconds": 0.007121702001313679,
+      "text": "error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'injected fault at model', 'status': 'RESOURCE_EXHAUSTED'}}"
+    }
+  ],
+  "after": [
+    {
+      "use_case": "UC-1",
+      "classification": "success",
+      "seconds": 0.040719620999880135,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"id\\\": \\\"POL-002\\\", \\\"keywords\\\": [\\\"宿泊\\\", \\\"ホテル\\\", \\\"出張\\\"], \\\"title\\\": \\\"宿泊費の上限\\\"}]}\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 0.039438741994672455,
+      "text": "[stub] {\"result\": \"[stub] {\\\"application\\\": {\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}}\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "success",
+      "seconds": 0.06811563300288981,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"公共交通機関を使った移動は、実費を精算できる。タクシーは、終電後や荷物が多い場合など、事前に承認を得た場合に限る。申請には、経路と金額が分かる記録を添付する。\\\", \\\"id\\\": \\\"POL-001\\\", \\\"keywords\\\": [\\\"交通費\\\", \\\"電車\\\", \\\"バス\\\", \\\"タクシー\\\"], \\\"title\\\": \\\"交通費の精算\\\"}]}\"} / {\"result\": \"[stub] {\\\"applications\\\": [{\\\"amount\\\": 18420, \\\""
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.003940221999073401,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.004718142001365777,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='b21c4c3b-3e1d-4f5f-a3f0-761bf01d7fe4', author='user', timestamp='2026-12-06T15:39:16.083316')]\"}"
+    }
+  ]
+}

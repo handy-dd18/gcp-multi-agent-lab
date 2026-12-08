@@ -1,0 +1,25 @@
+# 2026-12-06 の最初の実行（get が拒否されると query に進まない版のスクリプト）の端末の出力。行は200文字で打ち切った
+revoke start 21:37:44 JST
+Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
+revoke applied 21:38:01 JST
+21:38:02   3.4s  ok: events=1 text='こんにちは！社内検証用アシスタントの sample_agent です。何かお手伝いできることはありますか？' first="{'output': {'model_version': 'gemini-3.5-flash-lite', 
+21:38:16   3.6s  ok: events=1 text='こんにちは！社内向け検証用のアシスタントです。何かお手伝いできることはありますか？' first="{'output': {'model_version': 'gemini-3.5-flash-lite', 'content
+21:38:29   3.5s  ok: events=1 text='こんにちは！社内向け検証用のアシスタントです。何かお手伝いできることはありますか？' first="{'output': {'model_version': 'gemini-3.5-flash-lite', 'content
+21:38:43   3.5s  ok: events=1 text='こんにちは！社内向け検証用アシスタントです。何かお手伝いできることはありますか？' first="{'output': {'model_version': 'gemini-3.5-flash-lite', 'content': 
+21:38:57   3.5s  ok: events=1 text='こんにちは！社内検証用アシスタントのsample_agentです。何かお手伝いできることはありますか？' first="{'output': {'model_version': 'gemini-3.5-flash-lite', 'c
+21:39:10   3.3s  ok: events=1 text='こんにちは！社内検証用アシスタントの sample_agent です。何かお手伝いできることはありますか？' first="{'output': {'model_version': 'gemini-3.5-flash-lite', 
+21:39:24   3.5s  ok: events=1 text='こんにちは！社内検証用アシスタントの sample_agent です。何かお手伝いできることはありますか？' first="{'output': {'model_version': 'gemini-3.5-flash-lite', 
+21:39:37   1.8s  ClientError: '403 PERMISSION_DENIED. {\'error\': {\'code\': 403, \'message\': "Permission \'aiplatform.reasoningEngines.get\' denied on resource \'//aiplatform.googleapis.com/projects
+21:39:49   1.8s  ClientError: '403 PERMISSION_DENIED. {\'error\': {\'code\': 403, \'message\': "Permission \'aiplatform.reasoningEngines.get\' denied on resource \'//aiplatform.googleapis.com/projects
+21:40:01   1.7s  ClientError: '403 PERMISSION_DENIED. {\'error\': {\'code\': 403, \'message\': "Permission \'aiplatform.reasoningEngines.get\' denied on resource \'//aiplatform.googleapis.com/projects
+
+restore start 21:40:12 JST
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+restore applied 21:40:29 JST
+21:40:30   2.8s  ClientError: '403 PERMISSION_DENIED. {\'error\': {\'code\': 403, \'message\': "Permission \'aiplatform.
+21:40:43   2.8s  ClientError: '403 PERMISSION_DENIED. {\'error\': {\'code\': 403, \'message\': "Permission \'aiplatform.
+21:40:56   3.0s  ClientError: '403 PERMISSION_DENIED. {\'error\': {\'code\': 403, \'message\': "Permission \'aiplatform.
+21:41:09   2.8s  ClientError: '403 PERMISSION_DENIED. {\'error\': {\'code\': 403, \'message\': "Permission \'aiplatform.
+21:41:22   3.6s  ok: events=1 text='こんにちは！社内検証用アシスタントの sample_agent です。何か�
+21:41:36   3.3s  ok: events=1 text='こんにちは！社内検証用のアシスタントです。何かお手伝いで
+21:41:49   3.6s  ok: events=1 text='こんにちは！社内向け検証用のアシスタントです。何かお手伝

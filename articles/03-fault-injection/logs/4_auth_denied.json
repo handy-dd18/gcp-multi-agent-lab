@@ -1,0 +1,102 @@
+{
+  "scenario": "auth_denied",
+  "started_at": "2026-12-06T11:46:15.196826+00:00",
+  "calls": 15,
+  "seconds": 1.159257526996953,
+  "baseline": [
+    {
+      "use_case": "UC-1",
+      "classification": "success",
+      "seconds": 0.2608412879999378,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"id\\\": \\\"POL-002\\\", \\\"keywords\\\": [\\\"宿泊\\\", \\\"ホテル\\\", \\\"出張\\\"], \\\"title\\\": \\\"宿泊費の上限\\\"}]}\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 0.11178078100056155,
+      "text": "[stub] {\"result\": \"[stub] {\\\"application\\\": {\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}}\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "success",
+      "seconds": 0.07993570799590088,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"公共交通機関を使った移動は、実費を精算できる。タクシーは、終電後や荷物が多い場合など、事前に承認を得た場合に限る。申請には、経路と金額が分かる記録を添付する。\\\", \\\"id\\\": \\\"POL-001\\\", \\\"keywords\\\": [\\\"交通費\\\", \\\"電車\\\", \\\"バス\\\", \\\"タクシー\\\"], \\\"title\\\": \\\"交通費の精算\\\"}]}\"} / {\"result\": \"[stub] {\\\"applications\\\": [{\\\"amount\\\": 18420, \\\""
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.0532847380018211,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.05270952700084308,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='45640f63-680f-4e94-be9d-750c606176b6', author='user', timestamp='2026-12-06T20:46:15.204187')]\"}"
+    }
+  ],
+  "during": [
+    {
+      "use_case": "UC-1",
+      "classification": "error",
+      "seconds": 0.05626811499678297,
+      "text": "[stub] {\"result\": \"A2A request failed: HTTP Error 403: Client error '403 Forbidden' for url 'http://127.0.0.1:58059'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "error",
+      "seconds": 0.058794718999706674,
+      "text": "[stub] {\"result\": \"A2A request failed: HTTP Error 403: Client error '403 Forbidden' for url 'http://127.0.0.1:39261'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "error",
+      "seconds": 0.0595507149992045,
+      "text": "[stub] {\"result\": \"A2A request failed: HTTP Error 403: Client error '403 Forbidden' for url 'http://127.0.0.1:58059'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403\"} / {\"result\": \"A2A request failed: HTTP Error 403: Client error '403 Forbidden' for url 'htt"
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.05814259000180755,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.0528239310006029,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='45640f63-680f-4e94-be9d-750c606176b6', author='user', timestamp='2026-12-06T20:46:15.204187')]\"}"
+    }
+  ],
+  "after": [
+    {
+      "use_case": "UC-1",
+      "classification": "success",
+      "seconds": 0.06808052799897268,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"id\\\": \\\"POL-002\\\", \\\"keywords\\\": [\\\"宿泊\\\", \\\"ホテル\\\", \\\"出張\\\"], \\\"title\\\": \\\"宿泊費の上限\\\"}]}\"}"
+    },
+    {
+      "use_case": "UC-2",
+      "classification": "success",
+      "seconds": 0.06627177300106268,
+      "text": "[stub] {\"result\": \"[stub] {\\\"application\\\": {\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}}\"}"
+    },
+    {
+      "use_case": "UC-3",
+      "classification": "success",
+      "seconds": 0.0745609660007176,
+      "text": "[stub] {\"result\": \"[stub] {\\\"policies\\\": [{\\\"body\\\": \\\"公共交通機関を使った移動は、実費を精算できる。タクシーは、終電後や荷物が多い場合など、事前に承認を得た場合に限る。申請には、経路と金額が分かる記録を添付する。\\\", \\\"id\\\": \\\"POL-001\\\", \\\"keywords\\\": [\\\"交通費\\\", \\\"電車\\\", \\\"バス\\\", \\\"タクシー\\\"], \\\"title\\\": \\\"交通費の精算\\\"}]}\"} / {\"result\": \"[stub] {\\\"applications\\\": [{\\\"amount\\\": 18420, \\\""
+    },
+    {
+      "use_case": "UC-4",
+      "classification": "success",
+      "seconds": 0.053339081001468,
+      "text": "[stub] 担当部署は営業部です。"
+    },
+    {
+      "use_case": "UC-5",
+      "classification": "success",
+      "seconds": 0.05224051299592247,
+      "text": "[stub] {\"result\": \"memories=[MemoryEntry(content=Content(\\n  parts=[\\n    Part(\\n      text='大阪出張のとき、宿泊先の領収書は会社名の宛名でもらう、と以前伝えた'\\n    ),\\n  ],\\n  role='user'\\n), custom_metadata={}, id='45640f63-680f-4e94-be9d-750c606176b6', author='user', timestamp='2026-12-06T20:46:15.204187')]\"}"
+    }
+  ]
+}

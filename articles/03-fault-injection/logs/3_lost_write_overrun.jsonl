@@ -1,0 +1,3 @@
+{"cancel_at": 13.58, "ended_at": 20.9, "ended_as": "cancelled", "orchestrator_calls_before_cancel": 1, "orchestrator_calls_after_cancel": 0, "last_call_at": 0.14, "max_event_loop_gap": 7.31}
+{"cancel_at": 13.73, "ended_at": 20.15, "ended_as": "cancelled", "orchestrator_calls_before_cancel": 1, "orchestrator_calls_after_cancel": 0, "last_call_at": 0.0, "max_event_loop_gap": 6.42}
+{"cancel_at": 13.99, "ended_at": 18.34, "ended_as": "cancelled", "orchestrator_calls_before_cancel": 1, "orchestrator_calls_after_cancel": 0, "last_call_at": 0.0, "max_event_loop_gap": 4.79}
