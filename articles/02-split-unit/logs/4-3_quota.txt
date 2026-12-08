@@ -1,0 +1,4 @@
+# Service Usage API の出力のうち A2A の3行（ほかの行は省略）
+A2A Agent get requests like getTask, agent card, getPushNotificationConfigs. | 1/min/{project}/{region} | 100 
+A2A Agent post requests like sendMessage, cancelTask, and createPushNotificationConfig. | 1/min/{project}/{region} | 10 
+A2A Agent stream post requests like sendMessageStream, resubscribe. | 1/min/{project}/{region} | 10 

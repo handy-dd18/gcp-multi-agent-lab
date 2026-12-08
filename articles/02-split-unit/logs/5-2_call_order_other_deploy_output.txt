@@ -1,0 +1,10 @@
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+RESOURCE_NAME=projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>
+RESOURCE_NAME=projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>
+RESOURCE_NAME=projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>
+cycle 0: idle 1000s
+{'label': 'chain_cold', 'start': 1796659071.2456722, 'end': 1796659156.1075213, 'seconds': 87.68, 'http': 200, 'state': 'TASK_STATE_COMPLETED', 'answered': True}
+{'label': 'chain_warm', 'start': 1796659169.1100032, 'end': 1796659170.9411657, 'seconds': 1.83, 'http': 200, 'state': 'TASK_STATE_COMPLETED', 'answered': True}
+cycle 1: idle 1000s
+
+[killed]

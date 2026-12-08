@@ -1,0 +1,12 @@
+# experiments.taskstore_compare run の出力（準備の行は省略）
+memory median 0.008 per round [0.0078, 0.0084, 0.0077] max 0.0138
+memory [{'states': ['TASK_STATE_COMPLETED'], 'read_on_a': 'found_completed', 'read_on_b': 'not_found', 'read_on_a_after_restart': 'not_found'}, {'states': ['TASK_STATE_COMPLETED'], 'read_on_a': 'found_completed', 'read_on_b': 'not_found', 'read_on_a_after_restart': 'not_found'}, {'states': ['TASK_STATE_COMPLETED'], 'read_on_a': 'found_completed', 'read_on_b': 'not_found', 'read_on_a_after_restart': 'not_found'}]
+sql median 0.0307 per round [0.031299999999999994, 0.0303, 0.030600000000000002] max 0.0425
+sql [{'states': ['TASK_STATE_COMPLETED'], 'read_on_a': 'found_completed', 'read_on_b': 'found_completed', 'read_on_a_after_restart': 'found_completed'}, {'states': ['TASK_STATE_COMPLETED'], 'read_on_a': 'found_completed', 'read_on_b': 'found_completed', 'read_on_a_after_restart': 'found_completed'}, {'states': ['TASK_STATE_COMPLETED'], 'read_on_a': 'found_completed', 'read_on_b': 'found_completed', 'read_on_a_after_restart': 'found_completed'}]
+{"read_on_b_while_running": "found_working", "origin_on_a": [[0.09, "http:200"], [0.09, "task:TASK_STATE_SUBMITTED"], [0.1, "status:TASK_STATE_WORKING"], [4.11, "status:TASK_STATE_WORKING"], [4.11, "status:TASK_STATE_WORKING"], [8.12, "status:TASK_STATE_WORKING"], [8.13, "artifact"], [8.13, "status:TASK_STATE_COMPLETED"], [8.13, "stream_closed"]], "subscribe_on_a": [[0.04, "http:200"], [0.04, "task:TASK_STATE_WORKING"], [3.85, "status:TASK_STATE_WORKING"], [3.86, "status:TASK_STATE_WORKING"], [7.86, "status:TASK_STATE_WORKING"], [7.87, "artifact"], [7.88, "status:TASK_STATE_COMPLETED"], [7.88, "stream_closed"]], "subscribe_on_b": [[0.04, "http:200"], [0.04, "task:TASK_STATE_WORKING"], [60.3, "stream_closed"]], "read_on_b_after": "found_completed"}
+P-1 not_found -> not_found
+P-2 found_completed -> found_completed
+P-3 not_found -> not_found
+P-4 found_completed -> found_completed
+P-5 0.05 秒未満 -> 0.05 秒未満
+P-6 no_terminal_event -> no_terminal_event

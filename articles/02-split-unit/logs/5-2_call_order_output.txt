@@ -1,0 +1,13 @@
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+RESOURCE_NAME=projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>
+RESOURCE_NAME=projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>
+RESOURCE_NAME=projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>
+cycle 0: idle 1000s
+{'label': 'chain_cold', 'start': 1796691672.9384754, 'end': 1796691783.4738247, 'seconds': 110.53, 'http': 200, 'state': 'TASK_STATE_COMPLETED', 'answered': True}
+{'label': 'chain_warm', 'start': 1796691796.478665, 'end': 1796691798.06069, 'seconds': 1.58, 'http': 200, 'state': 'TASK_STATE_COMPLETED', 'answered': True}
+cycle 1: idle 1000s
+{'label': 'chain_cold', 'start': 1796692798.0703163, 'end': 1796692894.9570332, 'seconds': 96.89, 'http': 200, 'state': 'TASK_STATE_COMPLETED', 'answered': True}
+{'label': 'chain_warm', 'start': 1796692907.9580758, 'end': 1796692910.036569, 'seconds': 2.08, 'http': 200, 'state': 'TASK_STATE_COMPLETED', 'answered': True}
+<HOME>/work/wt/lab-02/articles/02-split-unit/results/call-order-20261208T012321.json
+
+[exited with code 0]

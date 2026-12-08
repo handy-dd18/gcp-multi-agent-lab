@@ -1,0 +1,27 @@
+# 2つの送信パスへの POST（HTTP ステータス、所要時間、本文の先頭）
+--- POST /a2a/message:send
+200 1.84s
+{
+  "task": {
+    "metadata": {
+      "adk_app_name": "policy_agent",
+      "adk_event_id": "92d10d46-5a4f-495e-b553-8f01674c5b36",
+      "adk_actions": {
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {},
+        "stateDelta": {}
+      },
+      "adk_user_id": "user-a",
+      "adk_invocation_id": "e-dea201f3-ab5a-4833-81e8-d6b41561f823",
+      "adk_custom_metadata": "{\"a2a_metadata\": {\"user_id\": \"user-a\"}}",
+      "adk_author": "polic
+--- POST /a2a/v1/message:send
+404 1.10s
+{
+  "error": {
+    "code": 404,
+    "message": "Reasoning Engine Execution failed.\nPlease refer to our documentation (https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/agent-usage) for checking logs and other troubleshooting tips.\nError Details: {\"detail\":\"Not Found\"}",
+    "status": "NOT_FOUND"
+  }
+}

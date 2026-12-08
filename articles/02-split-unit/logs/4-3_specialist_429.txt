@@ -1,0 +1,4 @@
+# 1秒間隔の集計と、その直後に追加で呼んだ2回の答え（各行は900文字で打ち切り）
+Counter({('UC-1', 200, 'TASK_STATE_COMPLETED', True): 10, ('UC-3', 429, None, False): 8, ('UC-2', 200, 'TASK_STATE_COMPLETED', True): 6, ('UC-2', 200, 'TASK_STATE_COMPLETED', False): 3, ('UC-3', 200, 'TASK_STATE_COMPLETED', False): 2, ('UC-2', 429, None, False): 1})
+200 1.39 TASK_STATE_COMPLETED ['[stub] {"result": "[stub] {\\"policies\\": [{\\"body\\": \\"公共交通機関を使った移動は、実費を精算できる。タクシーは、終電後や荷物が多い場合など、事前に承認を得た場合に限る。申請には、経路と金額が分かる記録を添付する。\\", \\"id\\": \\"POL-001\\", \\"keywords\\": [\\"交通費\\", \\"電車\\", \\"バス\\", \\"タクシー\\"], \\"title\\": \\"交通費の精算\\"}]}"} / {"result": "A2A request failed: HTTP Error 429: Client error \'429 Too Many Requests\' for url \'https://us-central1-aiplatform.googleapis.com/v1beta1/projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/a2a/message:stream\'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"}'] None
+429 0.96 None [] None

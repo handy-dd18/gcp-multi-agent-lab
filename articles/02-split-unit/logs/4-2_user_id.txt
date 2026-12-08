@@ -1,0 +1,6 @@
+# orchestrator に TRUST_CALLER_USER_ID が無いときの UC-2 と、status_agent を直接呼んだ結果
+UC-1 TASK_STATE_COMPLETED
+UC-2 TASK_STATE_COMPLETED
+UC-3 TASK_STATE_COMPLETED
+orchestrator 1.47 TASK_STATE_COMPLETED ['[stub] {"result": "[stub] {\\"error\\": \\"APP-0001 は見つかりません。\\"}"}'] None
+status_agent 1.04 TASK_STATE_COMPLETED ['[stub] {"application": {"amount": 18420, "applicant": "user-a", "id": "APP-0001", "note": "", "status": "承認待ち", "title": "大阪出張の交通費"}}'] None

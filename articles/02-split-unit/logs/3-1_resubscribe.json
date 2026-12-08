@@ -1,0 +1,94 @@
+{
+  "started_at": "2026-12-06T06:42:56.710231+00:00",
+  "observed": {
+    "model_delay_seconds": 4.0,
+    "origin_stream_on_a": [
+      [
+        0.12,
+        "http:200"
+      ],
+      [
+        0.12,
+        "task:TASK_STATE_SUBMITTED"
+      ],
+      [
+        0.13,
+        "status:TASK_STATE_WORKING"
+      ],
+      [
+        4.14,
+        "status:TASK_STATE_WORKING"
+      ],
+      [
+        4.15,
+        "status:TASK_STATE_WORKING"
+      ],
+      [
+        8.15,
+        "status:TASK_STATE_WORKING"
+      ],
+      [
+        8.16,
+        "artifact"
+      ],
+      [
+        8.17,
+        "status:TASK_STATE_COMPLETED"
+      ],
+      [
+        8.17,
+        "stream_closed"
+      ]
+    ],
+    "get_task_on_b_while_running": "TASK_STATE_WORKING",
+    "subscribe_on_a_control": [
+      [
+        0.03,
+        "http:200"
+      ],
+      [
+        0.03,
+        "task:TASK_STATE_WORKING"
+      ],
+      [
+        3.91,
+        "status:TASK_STATE_WORKING"
+      ],
+      [
+        3.92,
+        "status:TASK_STATE_WORKING"
+      ],
+      [
+        7.91,
+        "status:TASK_STATE_WORKING"
+      ],
+      [
+        7.92,
+        "artifact"
+      ],
+      [
+        7.93,
+        "status:TASK_STATE_COMPLETED"
+      ],
+      [
+        7.93,
+        "stream_closed"
+      ]
+    ],
+    "subscribe_on_b": [
+      [
+        0.03,
+        "http:200"
+      ],
+      [
+        0.03,
+        "task:TASK_STATE_WORKING"
+      ],
+      [
+        60.67,
+        "stream_closed"
+      ]
+    ],
+    "get_task_on_b_after_finish": "TASK_STATE_COMPLETED"
+  }
+}

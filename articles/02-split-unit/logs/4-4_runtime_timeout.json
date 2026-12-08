@@ -1,0 +1,63 @@
+{
+  "started_at": "2026-12-06T23:58:21.693062+00:00",
+  "stream": {
+    "http": 200,
+    "seconds": 54.8,
+    "lines": [
+      [
+        2.4,
+        "data: {\"task\": {\"id\": \"b342d24f-341f-45e6-909d-b8de132e817b\""
+      ],
+      [
+        2.4,
+        "data: {\"statusUpdate\": {\"taskId\": \"b342d24f-341f-45e6-909d-b"
+      ],
+      [
+        18.1,
+        ": ping - 2026-12-06 23:58:38.795327+00:00"
+      ],
+      [
+        28.6,
+        "data: {\"statusUpdate\": {\"taskId\": \"b342d24f-341f-45e6-909d-b"
+      ],
+      [
+        28.6,
+        "data: {\"statusUpdate\": {\"taskId\": \"b342d24f-341f-45e6-909d-b"
+      ],
+      [
+        33.7,
+        ": ping - 2026-12-06 23:58:53.796500+00:00"
+      ],
+      [
+        49.5,
+        ": ping - 2026-12-06 23:59:08.797412+00:00"
+      ],
+      [
+        54.7,
+        "data: {\"statusUpdate\": {\"taskId\": \"b342d24f-341f-45e6-909d-b"
+      ],
+      [
+        54.7,
+        "data: {\"artifactUpdate\": {\"taskId\": \"b342d24f-341f-45e6-909d"
+      ],
+      [
+        54.7,
+        "data: {\"statusUpdate\": {\"taskId\": \"b342d24f-341f-45e6-909d-b"
+      ]
+    ]
+  },
+  "timeouts": [
+    {
+      "a2a_timeout": 10.0,
+      "seconds": 12.0,
+      "answered": false,
+      "text": "[stub] {\"result\": \"A2A request failed: Client Request timed out\"}"
+    },
+    {
+      "a2a_timeout": 20.0,
+      "seconds": 54.4,
+      "answered": true,
+      "text": "[stub] {\"result\": \"[stub] {\\\"application\\\": {\\\"amount\\\": 18420, \\\"applicant\\\": \\\"user-a\\\", \\\"id\\\": \\\"APP-0001\\\", \\\"note\\\": \\\"\\\", \\\"status\\\": \\\"承認待ち\\\", \\\"title\\\": \\\"大阪出張の交通費\\\"}}\"}"
+    }
+  ]
+}

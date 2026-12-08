@@ -1,0 +1,7 @@
+# テストと policy_agent のデプロイの出力（時刻は JST）
+All checks passed!
+5 passed in 0.01s
+deploy start 21:28:52
+The following requirements are missing: {'cloudpickle', 'pydantic'}
+RESOURCE_NAME=projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>
+end 21:32:19
