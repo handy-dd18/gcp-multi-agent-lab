@@ -1,0 +1,28 @@
+# Counter の行は（リソース ID、スパン数）ごとのトレースの本数。## の行は説明として足した
+## デプロイ後の環境変数（true を指定した1台と、指定しない1台）
+sample-agent-a04-tel [{'name': 'AGENT_NAME', 'value': 'sample_agent'}, {'name': 'MODEL', 'value': 'gemini-3.5-flash-lite'}, {'name': 'MODEL_LOCATION', 'value': 'global'}, {'name': 'SESSION_BACKEND', 'value': 'memory'}, {'name': 'LOG_LEVEL', 'value': 'INFO'}, {'name': 'GOOGLE_GENAI_USE_VERTEXAI', 'value': 'TRUE'}, {'name': 'GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY', 'value': 'true'}]
+sample-agent-a04-noenv [{'name': 'AGENT_NAME', 'value': 'sample_agent'}, {'name': 'MODEL', 'value': 'gemini-3.5-flash-lite'}, {'name': 'MODEL_LOCATION', 'value': 'global'}, {'name': 'SESSION_BACKEND', 'value': 'memory'}, {'name': 'LOG_LEVEL', 'value': 'INFO'}, {'name': 'GOOGLE_GENAI_USE_VERTEXAI', 'value': 'TRUE'}, {'name': 'GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY', 'value': 'true'}]
+pages=2 complete=True
+8 ['<ID>'] 00000000
+8 ['<ID>'] 00000000
+## 3台を3回ずつ呼んだ後
+off 08:20:54 "status": 200
+off 08:20:58 "status": 200
+off 08:21:00 "status": 200
+tel 08:21:03 "status": 200
+tel 08:21:06 "status": 200
+tel 08:21:10 "status": 200
+noenv 08:21:16 "status": 200
+noenv 08:21:19 "status": 200
+noenv 08:21:23 "status": 200
+pages=2 complete=True
+Counter({(('<ID>',), 8): 1, (('<ID>',), 8): 1})
+          "name": "GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY",
+          "value": "false"
+## 同じ条件の呼び出しを続けた実行（12回、続けて 15秒間隔で8回）
+     12 200
+pages=3 complete=True
+3
+      8 200
+pages=3 complete=True
+8

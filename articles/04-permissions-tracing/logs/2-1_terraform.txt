@@ -1,0 +1,4 @@
+# terraform plan と apply の末尾の行
+Plan: 23 to add, 0 to change, 0 to destroy.
+Plan: 27 to add, 0 to change, 0 to destroy.
+Apply complete! Resources: 27 added, 0 changed, 0 destroyed.

@@ -1,0 +1,5 @@
+# gcloud iam roles describe の出力から該当する権限の行を抜き出した
+== roles/aiplatform.user
+aiplatform.endpoints.predict
+aiplatform.reasoningEngines.get
+aiplatform.reasoningEngines.query

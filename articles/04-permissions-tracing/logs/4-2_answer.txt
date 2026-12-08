@@ -1,0 +1,2 @@
+'宿泊費の上限を教えて'
+'[stub] {"result": "A2A request failed: HTTP Error 403: Client error \'403 Forbidden\' for url \'https://us-central1-aiplatform.googleapis.com/v1beta1/projects/<P>/locations/us-central1/reasoningEngines/<ID>/a2a/message:stream\'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"}'

@@ -1,0 +1,15 @@
+# gcloud network-services agent-gateways list の出力と、有効な API の一覧から作った表
+== us-central1
+Listed 0 items.
+exit=0
+== global
+Listed 0 items.
+exit=0
+
+## 必要な6つの API のうち有効なもの
+compute: not enabled
+networksecurity: not enabled
+networkservices: enabled
+iam: enabled
+iap: not enabled
+agentregistry: not enabled

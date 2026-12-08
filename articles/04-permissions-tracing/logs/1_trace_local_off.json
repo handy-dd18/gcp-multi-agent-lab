@@ -1,0 +1,94 @@
+{
+  "trace_count": 6,
+  "traces": [
+    {
+      "trace": "7e357db9",
+      "services": [
+        "orchestrator"
+      ],
+      "spans": 102,
+      "roots": 1,
+      "orphans": 0
+    },
+    {
+      "trace": "8cc5ee50",
+      "services": [
+        "policy_agent"
+      ],
+      "spans": 76,
+      "roots": 1,
+      "orphans": 0
+    },
+    {
+      "trace": "08b6475a",
+      "services": [
+        "status_agent"
+      ],
+      "spans": 76,
+      "roots": 1,
+      "orphans": 0
+    },
+    {
+      "trace": "85dd0dd8",
+      "services": [
+        "orchestrator"
+      ],
+      "spans": 1,
+      "roots": 1,
+      "orphans": 0
+    },
+    {
+      "trace": "24907463",
+      "services": [
+        "policy_agent"
+      ],
+      "spans": 1,
+      "roots": 1,
+      "orphans": 0
+    },
+    {
+      "trace": "6620eb78",
+      "services": [
+        "status_agent"
+      ],
+      "spans": 1,
+      "roots": 1,
+      "orphans": 0
+    }
+  ],
+  "span_names": [
+    "a2a.client.transports.jsonrpc.JsonRpcTransport._check_jsonrpc_response",
+    "a2a.client.transports.jsonrpc.JsonRpcTransport._send_stream_request",
+    "a2a.client.transports.jsonrpc.JsonRpcTransport.send_message_streaming",
+    "a2a.server.events.event_queue_v2.EventQueueSource._deliver_to_sink",
+    "a2a.server.events.event_queue_v2.EventQueueSource._dispatch_loop",
+    "a2a.server.events.event_queue_v2.EventQueueSource._join_incoming_queue",
+    "a2a.server.events.event_queue_v2.EventQueueSource.close",
+    "a2a.server.events.event_queue_v2.EventQueueSource.dequeue_event",
+    "a2a.server.events.event_queue_v2.EventQueueSource.enqueue_event",
+    "a2a.server.events.event_queue_v2.EventQueueSource.remove_sink",
+    "a2a.server.events.event_queue_v2.EventQueueSource.tap",
+    "a2a.server.events.event_queue_v2.EventQueueSource.task_done",
+    "a2a.server.request_handlers.default_request_handler_v2.DefaultRequestHandlerV2._setup_active_task",
+    "a2a.server.request_handlers.default_request_handler_v2.DefaultRequestHandlerV2._validate_task_id_match",
+    "a2a.server.request_handlers.default_request_handler_v2.DefaultRequestHandlerV2.on_message_send_stream",
+    "a2a.server.routes.jsonrpc_dispatcher.JsonRpcDispatcher._create_response",
+    "a2a.server.routes.jsonrpc_dispatcher.JsonRpcDispatcher._process_streaming_request",
+    "a2a.server.routes.jsonrpc_dispatcher.JsonRpcDispatcher.handle_requests",
+    "a2a.server.tasks.task_manager.append_artifact_to_task",
+    "execute_tool (merged)",
+    "execute_tool list_my_applications_tool",
+    "execute_tool policy_agent",
+    "execute_tool search_policies_tool",
+    "execute_tool status_agent",
+    "generate_content stub",
+    "invoke_agent orchestrator",
+    "invoke_agent policy_agent",
+    "invoke_agent status_agent",
+    "invoke_workflow orchestrator",
+    "invoke_workflow policy_agent",
+    "invoke_workflow status_agent"
+  ],
+  "propagation": false,
+  "answer_has_both": true
+}

@@ -1,0 +1,9 @@
+# Cloud Trace API で取得した 8 スパンのトレース1本の、スパン名
+POST /api/stream_reasoning_engine
+execute_tool get_current_time
+fastapi.dependencies
+fastapi.endpoint
+generate_content gemini-3.5-flash-lite
+generate_content gemini-3.5-flash-lite
+invoke_agent sample_agent
+invoke_workflow sample_agent

@@ -1,0 +1,8 @@
+{"label": "candidate", "op": "create_session", "http": 200, "denied": null, "operation_error": null, "error": null}
+{"label": "candidate", "op": "get_session", "http": 200, "denied": null, "operation_error": null, "error": null}
+{"label": "candidate", "op": "list_sessions", "http": 200, "denied": null, "operation_error": null, "error": null}
+{"label": "candidate", "op": "append_event", "http": 200, "denied": null, "operation_error": null, "error": null}
+{"label": "candidate", "op": "list_events", "http": 200, "denied": null, "operation_error": null, "error": null}
+{"label": "candidate", "op": "update_session", "http": 200, "denied": null, "operation_error": null, "error": null}
+{"label": "candidate", "op": "generate_memories", "http": 200, "denied": null, "operation_error": null, "error": null}
+{"label": "candidate", "op": "retrieve_memories", "http": 200, "denied": null, "operation_error": null, "error": null}
