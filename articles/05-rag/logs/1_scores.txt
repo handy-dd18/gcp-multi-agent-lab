@@ -1,0 +1,13 @@
+Q: タクシーは事前の承認なしで使えますか (department=sales)
+  travel-v1-0  score=14.12  shared=['の承', 'クシ', 'シー', 'タク', 'ーは', '事前', '前の', '承認']
+  travel-v2-0  score=10.66  shared=['クシ', 'シー', 'タク', 'ーは', '事前', '承認']
+  long_rules-v1-1  score=6.63  shared=['は事', '事前', '前の', '承認']
+Q: 海外出張でアジアの宿泊費の上限は？ (department=sales)
+  lodging-v1-0  score=11.67  shared=['の上', 'の宿', '上限', '出張', '宿泊', '泊費', '費の']
+  long_rules-v1-2  score=10.28  shared=['の上', '上限', '出張', '宿泊', '泊費', '限は']
+  long_rules-v1-3  score=8.17  shared=['アジ', 'ジア', '宿泊', '泊費']
+Q: 役員の出張でグリーン車は使えますか (department=None)
+  long_rules-v1-1  score=4.97  shared=['の出', '出張', '張で']
+  long_rules-v1-2  score=2.96  shared=['の出', '出張']
+long_rules chunks containing 18,000:
+  long_rules-v1-3  contains 海外: False

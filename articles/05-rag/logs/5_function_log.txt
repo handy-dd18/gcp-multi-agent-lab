@@ -1,0 +1,8 @@
+2026-12-06T13:10:58.941388Z	event type=google.cloud.storage.object.v1.finalized object=rag/lodging.md
+2026-12-06T13:11:18.610294Z	imported=9 skipped=0 failed=0 seconds=19.7
+2026-12-06T13:11:19.499185Z	event type=google.cloud.storage.object.v1.finalized object=rag/lodging.md
+2026-12-06T13:11:24.164918Z	imported=1 skipped=8 failed=0 seconds=4.7
+2026-12-06T13:11:25.999621Z	event type=google.cloud.storage.object.v1.finalized object=rag/lodging.md
+2026-12-06T13:11:31.754791Z	imported=1 skipped=8 failed=0 seconds=5.8
+2026-12-06T13:11:35.316767Z	event type=google.cloud.storage.object.v1.finalized object=rag/lodging.md
+2026-12-06T13:11:40.825255Z	imported=1 skipped=7 failed=0 seconds=5.5

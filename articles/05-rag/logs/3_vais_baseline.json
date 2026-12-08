@@ -1,0 +1,40 @@
+{
+ "step": "baseline",
+ "seconds": 77.2,
+ "error": null,
+ "metadata": {
+  "@type": "type.googleapis.com/google.cloud.discoveryengine.v1.ImportDocumentsMetadata",
+  "createTime": "2026-12-06T12:36:31.568050Z",
+  "updateTime": "2026-12-06T12:37:39.973187Z",
+  "successCount": "9",
+  "totalCount": "9"
+ },
+ "docs": [
+  "deadline",
+  "deadline-v1",
+  "entertainment",
+  "entertainment-v1",
+  "exec_travel",
+  "exec_travel-v1",
+  "lodging",
+  "lodging-v1",
+  "long_rules",
+  "long_rules-v1",
+  "meeting",
+  "meeting-v1",
+  "receipts",
+  "receipts-v1",
+  "travel-v1",
+  "travel-v2"
+ ],
+ "search_taxi": [
+  [
+   "travel-v2",
+   2
+  ],
+  [
+   "travel-v1",
+   1
+  ]
+ ]
+}

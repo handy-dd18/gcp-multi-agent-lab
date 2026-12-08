@@ -1,0 +1,36 @@
+{
+  "scenario": "rag_c5_unchanged",
+  "started_at": "2026-12-06T13:46:49.402988+00:00",
+  "calls": 3,
+  "seconds": 0.19122946399875218,
+  "plan": "unchanged      deadline.md\nunchanged      entertainment.md\nunchanged      exec_travel.md\nunchanged      lodging.md\nunchanged      long_rules.md\nunchanged      meeting.md\nunchanged      receipts.md\nunchanged      travel-v1.md\nunchanged      travel-v2.md\nadded=0, changed=0, metadata_only=0, moved=0, removed=0, unchanged=9",
+  "applied": [
+    "2回目：0 件"
+  ],
+  "apply_seconds": 0.00632427600066876,
+  "stale_seconds": 0.018258378993778024,
+  "second_apply_changed_file": false,
+  "observations": [
+    {
+      "stage": "before",
+      "case": "C5-q",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"lodging\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:49+00:00\\\", \\\"text\\\": \\\"# 宿泊費の上限\\\\n\\\\n国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"title\\\": \\\"宿泊費の上限\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-"
+    },
+    {
+      "stage": "between",
+      "case": "C5-q",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"lodging\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:49+00:00\\\", \\\"text\\\": \\\"# 宿泊費の上限\\\\n\\\\n国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"title\\\": \\\"宿泊費の上限\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-"
+    },
+    {
+      "stage": "after",
+      "case": "C5-q",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"lodging\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:49+00:00\\\", \\\"text\\\": \\\"# 宿泊費の上限\\\\n\\\\n国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"title\\\": \\\"宿泊費の上限\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-"
+    }
+  ]
+}

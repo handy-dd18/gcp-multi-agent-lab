@@ -1,0 +1,15 @@
+{"t_jst": "08:13:19", "trial": 1, "proc": "A", "step": "restore", "import_seconds": 338.2, "error": null, "searchable": true, "n_docs": 9}
+{"t_jst": "08:13:43", "trial": 1, "proc": "A", "step": "full", "import_seconds": 11.0, "error": null, "hit_right_after": false, "n_docs": 8}
+{"t_jst": "08:15:32", "trial": 1, "proc": "A", "step": "poll", "last_hit_seconds_after_import": 34.9, "polled_seconds": 110, "still_hit": false}
+{"t_jst": "08:16:58", "trial": 2, "proc": "B", "step": "restore", "import_seconds": 75.4, "error": null, "searchable": true, "n_docs": 9}
+{"t_jst": "08:17:17", "trial": 2, "proc": "B", "step": "incremental", "import_seconds": 7.4, "error": null, "search_hit": true, "n_docs": 9}
+{"t_jst": "08:17:37", "trial": 2, "proc": "B", "step": "full", "import_seconds": 10.2, "error": null, "hit_right_after": true, "n_docs": 8}
+{"t_jst": "08:19:26", "trial": 2, "proc": "B", "step": "poll", "last_hit_seconds_after_import": 34.9, "polled_seconds": 109, "still_hit": false}
+{"t_jst": "08:21:09", "trial": 3, "proc": "A", "step": "restore", "import_seconds": 91.2, "error": null, "searchable": true, "n_docs": 9}
+{"t_jst": "08:21:33", "trial": 3, "proc": "A", "step": "full", "import_seconds": 13.6, "error": null, "hit_right_after": true, "n_docs": 8}
+{"t_jst": "08:23:17", "trial": 3, "proc": "A", "step": "poll", "last_hit_seconds_after_import": 31.1, "polled_seconds": 104, "still_hit": false}
+{"t_jst": "08:24:50", "trial": 4, "proc": "B", "step": "restore", "import_seconds": 80.2, "error": null, "searchable": true, "n_docs": 9}
+{"t_jst": "08:25:15", "trial": 4, "proc": "B", "step": "incremental", "import_seconds": 13.4, "error": null, "search_hit": true, "n_docs": 9}
+{"t_jst": "08:25:43", "trial": 4, "proc": "B", "step": "full", "import_seconds": 17.0, "error": null, "hit_right_after": true, "n_docs": 8}
+{"t_jst": "08:27:02", "trial": 4, "proc": "B", "step": "poll", "last_hit_seconds_after_import": 5.4, "polled_seconds": 79, "still_hit": false}
+{"t_jst": "08:27:02", "step": "done"}

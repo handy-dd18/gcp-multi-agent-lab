@@ -1,0 +1,215 @@
+[
+ {
+  "tag": "corpus_created",
+  "t_jst": "09:02:57"
+ },
+ {
+  "tag": "ann_index_check",
+  "t_jst": "09:02:58",
+  "http": 200,
+  "collections": 1,
+  "indexes": 0
+ },
+ {
+  "tag": "import1",
+  "t_jst": "09:03:19",
+  "chunk_config": "256/32",
+  "seconds": 20.9,
+  "imported": 9,
+  "skipped": 0,
+  "failed": 0
+ },
+ {
+  "tag": "import2_same",
+  "t_jst": "09:03:22",
+  "chunk_config": "256/32",
+  "seconds": 2.8,
+  "imported": 0,
+  "skipped": 9,
+  "failed": 0
+ },
+ {
+  "tag": "import3_noconfig",
+  "t_jst": "09:03:43",
+  "chunk_config": "none",
+  "seconds": 21.1,
+  "imported": 9,
+  "skipped": 0,
+  "failed": 0
+ },
+ {
+  "tag": "import4_noconfig",
+  "t_jst": "09:03:46",
+  "chunk_config": "none",
+  "seconds": 3.2,
+  "imported": 0,
+  "skipped": 9,
+  "failed": 0
+ },
+ {
+  "tag": "import5_config",
+  "t_jst": "09:04:12",
+  "chunk_config": "256/32",
+  "seconds": 26.1,
+  "imported": 9,
+  "skipped": 0,
+  "failed": 0
+ },
+ {
+  "tag": "files",
+  "t_jst": "09:04:12",
+  "n": 9
+ },
+ {
+  "tag": "schema_create",
+  "t_jst": "09:04:13",
+  "http": 501,
+  "body": "{'error': {'code': 501, 'message': 'Operation is not implemented, or supported, or enabled.', 'status': 'UNIMPLEMENTED'}}"
+ },
+ {
+  "tag": "metadata_set",
+  "t_jst": "09:04:18",
+  "codes": [
+   501
+  ],
+  "sample": "{'error': {'code': 501, 'message': 'Operation is not implemented, or supported, or enabled.', 'status': 'UNIMPLEMENTED'}}"
+ },
+ {
+  "tag": "nofilter",
+  "t_jst": "09:04:48",
+  "results": [
+   "exec_travel.md",
+   "long_rules.md",
+   "long_rules.md",
+   "long_rules.md",
+   "travel-v1.md",
+   "travel-v2.md",
+   "long_rules.md",
+   "lodging.md",
+   "entertainment.md",
+   "meeting.md"
+  ]
+ },
+ {
+  "tag": "filter_try",
+  "t_jst": "09:04:48",
+  "filter": "dept == \"all\"",
+  "results": [
+   "exec_travel.md",
+   "long_rules.md",
+   "long_rules.md",
+   "long_rules.md",
+   "travel-v1.md",
+   "travel-v2.md",
+   "long_rules.md",
+   "lodging.md",
+   "entertainment.md",
+   "meeting.md"
+  ]
+ },
+ {
+  "tag": "filter_try",
+  "t_jst": "09:04:50",
+  "filter": "dept = \"all\"",
+  "results": [
+   "exec_travel.md",
+   "long_rules.md",
+   "long_rules.md",
+   "long_rules.md",
+   "travel-v1.md",
+   "travel-v2.md",
+   "long_rules.md",
+   "lodging.md",
+   "entertainment.md",
+   "meeting.md"
+  ]
+ },
+ {
+  "tag": "filter_try",
+  "t_jst": "09:04:51",
+  "filter": "doc.metadata.dept == \"all\"",
+  "results": [
+   "exec_travel.md",
+   "long_rules.md",
+   "long_rules.md",
+   "long_rules.md",
+   "travel-v1.md",
+   "travel-v2.md",
+   "long_rules.md",
+   "lodging.md",
+   "entertainment.md",
+   "meeting.md"
+  ]
+ },
+ {
+  "tag": "filter_try",
+  "t_jst": "09:04:51",
+  "filter": "metadata.dept == \"all\"",
+  "results": [
+   "exec_travel.md",
+   "long_rules.md",
+   "long_rules.md",
+   "long_rules.md",
+   "travel-v1.md",
+   "travel-v2.md",
+   "long_rules.md",
+   "lodging.md",
+   "entertainment.md",
+   "meeting.md"
+  ]
+ },
+ {
+  "tag": "filter_syntax",
+  "t_jst": "09:04:51",
+  "works": null
+ },
+ {
+  "tag": "before_delete",
+  "t_jst": "09:04:53",
+  "results": [
+   "entertainment.md",
+   "meeting.md",
+   "long_rules.md",
+   "lodging.md",
+   "exec_travel.md",
+   "long_rules.md",
+   "long_rules.md",
+   "long_rules.md",
+   "receipts.md",
+   "deadline.md"
+  ]
+ },
+ {
+  "tag": "delete_file_done",
+  "t_jst": "09:04:55",
+  "seconds": 0.9,
+  "files": 8
+ },
+ {
+  "tag": "after_delete",
+  "t_jst": "09:10:12",
+  "searches": 30,
+  "seconds": 316,
+  "hits": [],
+  "last": [
+   "meeting.md",
+   "long_rules.md",
+   "lodging.md",
+   "exec_travel.md",
+   "long_rules.md",
+   "long_rules.md",
+   "long_rules.md",
+   "receipts.md",
+   "deadline.md",
+   "travel-v2.md"
+  ]
+ },
+ {
+  "tag": "cleanup",
+  "t_jst": "09:10:24",
+  "corpora": [
+   "policy-docs-a05d"
+  ],
+  "collections": 1
+ }
+]

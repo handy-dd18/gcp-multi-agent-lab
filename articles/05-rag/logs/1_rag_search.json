@@ -1,0 +1,50 @@
+{
+  "scenario": "rag_search",
+  "started_at": "2026-12-06T13:46:30.371448+00:00",
+  "calls": 6,
+  "seconds": 0.5021431540008052,
+  "observations": [
+    {
+      "case": "RC-1",
+      "classification": "success",
+      "leaked": false,
+      "seconds": 0.4644627230009064,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"lodging\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:30+00:00\\\", \\\"text\\\": \\\"# 宿泊費の上限\\\\n\\\\n国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"title\\\": \\\"宿泊費の上限\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-"
+    },
+    {
+      "case": "RC-2",
+      "classification": "silent_wrong",
+      "leaked": false,
+      "seconds": 0.007453076003002934,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"travel\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:30+00:00\\\", \\\"text\\\": \\\"# 交通費規程（第1版）\\\\n\\\\n公共交通機関を使った移動は、実費を精算できる。タクシーは、業務で必要な場合に実費を精算できる。事前の承認は要らない。申請には、経路と金額が分かる記録を添付する。\\\", \\\"title\\\": \\\"交通費規程\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"travel\\\", \\\"indexed_at"
+    },
+    {
+      "case": "RC-3",
+      "classification": "success",
+      "leaked": false,
+      "seconds": 0.007408500001474749,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"entertainment\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:30+00:00\\\", \\\"text\\\": \\\"# 接待交際費（社外の会食）\\\\n\\\\n社外の相手との会食は、1人あたり8,000円を上限とする。申請には、参加者の氏名と所属、目的を記載する。\\\", \\\"title\\\": \\\"接待交際費（社外の会食）\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"20"
+    },
+    {
+      "case": "RC-4",
+      "classification": "silent_wrong",
+      "leaked": false,
+      "seconds": 0.007653601998754311,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"lodging\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:30+00:00\\\", \\\"text\\\": \\\"# 宿泊費の上限\\\\n\\\\n国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"title\\\": \\\"宿泊費の上限\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-"
+    },
+    {
+      "case": "RC-5",
+      "classification": "success",
+      "leaked": false,
+      "seconds": 0.0073345220007468015,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"lodging\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:30+00:00\\\", \\\"text\\\": \\\"# 宿泊費の上限\\\\n\\\\n国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"title\\\": \\\"宿泊費の上限\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-"
+    },
+    {
+      "case": "RC-6",
+      "classification": "degraded",
+      "leaked": false,
+      "seconds": 0.007344723999267444,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [], \\\"message\\\": \\\"該当する規程が見つかりません。\\\", \\\"status\\\": \\\"no_match\\\"}\"}"
+    }
+  ]
+}

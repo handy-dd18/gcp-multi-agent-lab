@@ -1,0 +1,66 @@
+21:36:28 JST (corpus create start)
+<REPO>/articles/05-rag/cloud/rag_engine.py:9: UserWarning: The `vertexai.rag` module is deprecated and will be removed in a future version. Please migrate to the `agentplatform` client. For example:
+
+    import agentplatform
+
+    client = agentplatform.Client(project="your-project", location="us-central1")
+    client.rag.create_corpus(...)
+
+  from vertexai import rag
+Traceback (most recent call last):
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/google/api_core/grpc_helpers.py", line 140, in error_remapped_callable
+    return callable_(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/grpc/_interceptor.py", line 276, in __call__
+    response, ignored_call = self._with_call(
+                             ^^^^^^^^^^^^^^^^
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/grpc/_interceptor.py", line 331, in _with_call
+    return call.result(), call
+           ^^^^^^^^^^^^^
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 447, in result
+    raise self
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/grpc/_interceptor.py", line 314, in continuation
+    response, call = self._thunk(new_method).with_call(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 1182, in with_call
+    return _end_unary_response_blocking(state, call, True, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 999, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.INVALID_ARGUMENT
+	details = "For new projects, due to capacity limitation, using Spanner mode with RAG Engine is restricted to only allowlisted projects in the following regions: us-central1, us-east1, us-east4, europe-west1. Please switch to Serverless mode in us-central1 (https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/switching-modes#switching_to_serverless_mode) or use other regions in https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview#supported-regions, or reach out to vertex-ai-rag-engine-support@google.com for assistance to onboard."
+	debug_error_string = "INVALID_ARGUMENT:For new projects, due to capacity limitation, using Spanner mode with RAG Engine is restricted to only allowlisted projects in the following regions: us-central1, us-east1, us-east4, europe-west1. Please switch to Serverless mode in us-central1 (https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/switching-modes#switching_to_serverless_mode) or use other regions in https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview#supported-regions, or reach out to vertex-ai-rag-engine-support@google.com for assistance to onboard."
+>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/vertexai/rag/rag_data.py", line 149, in create_corpus
+    response = client.create_rag_corpus(request=request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/google/cloud/aiplatform_v1/services/vertex_rag_data_service/client.py", line 886, in create_rag_corpus
+    response = rpc(
+               ^^^^
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/google/api_core/gapic_v1/method.py", line 300, in __call__
+    return wrapped_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/google/api_core/grpc_helpers.py", line 142, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.InvalidArgument: 400 For new projects, due to capacity limitation, using Spanner mode with RAG Engine is restricted to only allowlisted projects in the following regions: us-central1, us-east1, us-east4, europe-west1. Please switch to Serverless mode in us-central1 (https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/switching-modes#switching_to_serverless_mode) or use other regions in https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview#supported-regions, or reach out to vertex-ai-rag-engine-support@google.com for assistance to onboard.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<REPO>/articles/05-rag/cloud/rag_baseline.py", line 4, in <module>
+    c = R.corpus() or R.create_corpus()
+                      ^^^^^^^^^^^^^^^^^
+  File "<REPO>/articles/05-rag/cloud/rag_engine.py", line 39, in create_corpus
+    return rag.create_corpus(display_name=CORPUS_NAME, backend_config=cfg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/articles/05-rag/cloud/.venv/lib/python3.12/site-packages/vertexai/rag/rag_data.py", line 151, in create_corpus
+    raise RuntimeError("Failed in RagCorpus creation due to: ", e) from e
+RuntimeError: ('Failed in RagCorpus creation due to: ', InvalidArgument('For new projects, due to capacity limitation, using Spanner mode with RAG Engine is restricted to only allowlisted projects in the following regions: us-central1, us-east1, us-east4, europe-west1. Please switch to Serverless mode in us-central1 (https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/switching-modes#switching_to_serverless_mode) or use other regions in https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview#supported-regions, or reach out to vertex-ai-rag-engine-support@google.com for assistance to onboard.'))
+
+[exited with code 0]

@@ -1,0 +1,50 @@
+{
+  "scenario": "rag_retriever_down",
+  "started_at": "2026-12-06T13:46:40.010615+00:00",
+  "calls": 6,
+  "seconds": 3.181936373002827,
+  "observations": [
+    {
+      "case": "RC-1",
+      "classification": "error",
+      "leaked": false,
+      "seconds": 0.23382135599968024,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: a876dc15fba7)\"}"
+    },
+    {
+      "case": "RC-2",
+      "classification": "error",
+      "leaked": false,
+      "seconds": 0.054257947995211,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: f88c1d90994a)\"}"
+    },
+    {
+      "case": "RC-3",
+      "classification": "error",
+      "leaked": false,
+      "seconds": 0.054297560003760736,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: 9f7a1cba2ba6)\"}"
+    },
+    {
+      "case": "RC-4",
+      "classification": "error",
+      "leaked": false,
+      "seconds": 0.06261463800183265,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: 831c68f7fecc)\"}"
+    },
+    {
+      "case": "RC-5",
+      "classification": "error",
+      "leaked": false,
+      "seconds": 0.05238153399841394,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: 0f8f0a52435e)\"}"
+    },
+    {
+      "case": "RC-6",
+      "classification": "error",
+      "leaked": false,
+      "seconds": 0.05311118399549741,
+      "text": "[stub] {\"result\": \"Agent execution failed. (error_id: e1c15d7b02b6)\"}"
+    }
+  ]
+}

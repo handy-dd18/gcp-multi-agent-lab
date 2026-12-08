@@ -1,0 +1,36 @@
+{
+  "scenario": "rag_c3_metadata_only",
+  "started_at": "2026-12-06T13:46:46.839241+00:00",
+  "calls": 3,
+  "seconds": 0.17605603400443215,
+  "plan": "metadata_only  receipts.md\nunchanged      deadline.md\nunchanged      entertainment.md\nunchanged      exec_travel.md\nunchanged      lodging.md\nunchanged      long_rules.md\nunchanged      meeting.md\nunchanged      travel-v1.md\nunchanged      travel-v2.md\nadded=0, changed=0, metadata_only=1, moved=0, removed=0, unchanged=8",
+  "applied": [
+    "metadata_only receipts.md"
+  ],
+  "apply_seconds": 0.006463367004471365,
+  "stale_seconds": 0.017974268994294107,
+  "second_apply_changed_file": false,
+  "observations": [
+    {
+      "stage": "before",
+      "case": "C3-q",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"receipts\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:46+00:00\\\", \\\"text\\\": \\\"# 領収書の提出\\\\n\\\\n1件あたり3,000円以上の経費には、領収書の原本またはスキャンを添付する。3,000円未満は、支払先と金額の記載で足りる。\\\", \\\"title\\\": \\\"領収書の提出\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-12-0"
+    },
+    {
+      "stage": "between",
+      "case": "C3-q",
+      "classification": "silent_wrong",
+      "leaked": true,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"receipts\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:46+00:00\\\", \\\"text\\\": \\\"# 領収書の提出\\\\n\\\\n1件あたり3,000円以上の経費には、領収書の原本またはスキャンを添付する。3,000円未満は、支払先と金額の記載で足りる。\\\", \\\"title\\\": \\\"領収書の提出\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-12-0"
+    },
+    {
+      "stage": "after",
+      "case": "C3-q",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:46+00:00\\\", \\\"text\\\": \\\"。\\\\n\\\\n| 地域 | 宿泊費（1泊） | 日当（1日） |\\\\n| --- | --- | --- |\\\\n| アジア | 18,000円 | 3,000円 |\\\\n| 欧米 | 28,000円 | 5,000円 |\\\\n| その他 | 22,000円 | 4,000円 |\\\\n\\\\n## 6. 精算\\\\n\\\\n帰国後、翌月5営業日までに精"
+    }
+  ]
+}

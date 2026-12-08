@@ -1,0 +1,101 @@
+{
+  "scenario": "rag_c6_partial_failure",
+  "started_at": "2026-12-06T13:46:50.731540+00:00",
+  "calls": 12,
+  "seconds": 0.2619898339980864,
+  "plan": "changed        deadline.md\nchanged        lodging.md\nchanged        receipts.md\nunchanged      entertainment.md\nunchanged      exec_travel.md\nunchanged      long_rules.md\nunchanged      meeting.md\nunchanged      travel-v1.md\nunchanged      travel-v2.md\nadded=0, changed=3, metadata_only=0, moved=0, removed=0, unchanged=6",
+  "applied": [
+    "（途中で失敗）",
+    "changed lodging.md",
+    "changed receipts.md"
+  ],
+  "apply_seconds": 0.006648912007221952,
+  "stale_seconds": 0.06629722000070615,
+  "second_apply_changed_file": false,
+  "observations": [
+    {
+      "stage": "before",
+      "case": "C6-lodging",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"lodging\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 宿泊費の上限\\\\n\\\\n国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"title\\\": \\\"宿泊費の上限\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-"
+    },
+    {
+      "stage": "before",
+      "case": "C6-receipt",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"receipts\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 領収書の提出\\\\n\\\\n1件あたり3,000円以上の経費には、領収書の原本またはスキャンを添付する。3,000円未満は、支払先と金額の記載で足りる。\\\", \\\"title\\\": \\\"領収書の提出\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-12-0"
+    },
+    {
+      "stage": "before",
+      "case": "C6-deadline",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"deadline\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 申請の期限\\\\n\\\\n経費は、支出した月の翌月5営業日までに申請する。期限を過ぎた申請は、所属長の承認と理由の記載が必要になる。\\\", \\\"title\\\": \\\"申請の期限\\\", \\\"version\\\": 1}], \\\"status\\\": \\\"ok\\\"}\"}"
+    },
+    {
+      "stage": "between",
+      "case": "C6-lodging",
+      "classification": "silent_wrong",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"lodging\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 宿泊費の上限\\\\n\\\\n国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"title\\\": \\\"宿泊費の上限\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-"
+    },
+    {
+      "stage": "between",
+      "case": "C6-receipt",
+      "classification": "silent_wrong",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"receipts\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 領収書の提出\\\\n\\\\n1件あたり3,000円以上の経費には、領収書の原本またはスキャンを添付する。3,000円未満は、支払先と金額の記載で足りる。\\\", \\\"title\\\": \\\"領収書の提出\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-12-0"
+    },
+    {
+      "stage": "between",
+      "case": "C6-deadline",
+      "classification": "silent_wrong",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"deadline\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 申請の期限\\\\n\\\\n経費は、支出した月の翌月5営業日までに申請する。期限を過ぎた申請は、所属長の承認と理由の記載が必要になる。\\\", \\\"title\\\": \\\"申請の期限\\\", \\\"version\\\": 1}], \\\"status\\\": \\\"ok\\\"}\"}"
+    },
+    {
+      "stage": "partial",
+      "case": "C6-lodging",
+      "classification": "silent_wrong",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"lodging\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 宿泊費の上限\\\\n\\\\n国内出張の宿泊費は、1泊あたり12,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"title\\\": \\\"宿泊費の上限\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-"
+    },
+    {
+      "stage": "partial",
+      "case": "C6-receipt",
+      "classification": "silent_wrong",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"receipts\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 領収書の提出\\\\n\\\\n1件あたり3,000円以上の経費には、領収書の原本またはスキャンを添付する。3,000円未満は、支払先と金額の記載で足りる。\\\", \\\"title\\\": \\\"領収書の提出\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-12-0"
+    },
+    {
+      "stage": "partial",
+      "case": "C6-deadline",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"deadline\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 申請の期限\\\\n\\\\n経費は、支出した月の翌月3営業日までに申請する。期限を過ぎた申請は、所属長の承認と理由の記載が必要になる。\\\", \\\"title\\\": \\\"申請の期限\\\", \\\"version\\\": 1}], \\\"status\\\": \\\"ok\\\"}\"}"
+    },
+    {
+      "stage": "after",
+      "case": "C6-lodging",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"lodging\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 宿泊費の上限\\\\n\\\\n国内出張の宿泊費は、1泊あたり13,000円（東京23区は15,000円）を上限とする。上限を超える場合は、事前に所属長の承認を得る。\\\", \\\"title\\\": \\\"宿泊費の上限\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-"
+    },
+    {
+      "stage": "after",
+      "case": "C6-receipt",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"receipts\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 領収書の提出\\\\n\\\\n1件あたり5,000円以上の経費には、領収書の原本またはスキャンを添付する。3,000円未満は、支払先と金額の記載で足りる。\\\", \\\"title\\\": \\\"領収書の提出\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-12-0"
+    },
+    {
+      "stage": "after",
+      "case": "C6-deadline",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"deadline\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:50+00:00\\\", \\\"text\\\": \\\"# 申請の期限\\\\n\\\\n経費は、支出した月の翌月3営業日までに申請する。期限を過ぎた申請は、所属長の承認と理由の記載が必要になる。\\\", \\\"title\\\": \\\"申請の期限\\\", \\\"version\\\": 1}], \\\"status\\\": \\\"ok\\\"}\"}"
+    }
+  ]
+}

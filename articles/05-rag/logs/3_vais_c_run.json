@@ -1,0 +1,388 @@
+[
+ {
+  "tag": "C5@before",
+  "q": "宿泊費の上限を教えて",
+  "top": [
+   [
+    "lodging-v1",
+    "--- doc_id: lodging title: <b>宿泊費の上限</b> version: 1 status: current al"
+   ],
+   [
+    "long_rules-v1",
+    "... て、管理部門の承認を要する。 ... 現地では、緊急の連絡先と<b>宿泊</b>先を、所属部署に共有する。 ## 5. <b>費用の"
+   ],
+   [
+    "exec_travel-v1",
+    "... 2026-04-01 --- # 役員の出張規程 役員の国内出張では、新幹線のグリーン車と、1泊あたり30,000円までの<b>宿泊"
+   ]
+  ],
+  "meta": {
+   "lodging-v1": {
+    "allowed": [
+     "all"
+    ],
+    "uri": "docs/lodging.md",
+    "indexTime": "2026-12-06T12:36:43.361457611Z"
+   }
+  },
+  "n_docs": 9,
+  "t": "21:39:04"
+ },
+ {
+  "tag": "C5-reimport",
+  "mode": "INCREMENTAL",
+  "seconds": 29.6,
+  "error": null,
+  "counts": {
+   "successCount": "9",
+   "totalCount": "9"
+  }
+ },
+ {
+  "tag": "C5@after",
+  "q": "宿泊費の上限を教えて",
+  "top": [
+   [
+    "lodging-v1",
+    "--- doc_id: lodging title: <b>宿泊費の上限</b> version: 1 status: current al"
+   ],
+   [
+    "long_rules-v1",
+    "... て、管理部門の承認を要する。 ... 現地では、緊急の連絡先と<b>宿泊</b>先を、所属部署に共有する。 ## 5. <b>費用の"
+   ],
+   [
+    "exec_travel-v1",
+    "... 2026-04-01 --- # 役員の出張規程 役員の国内出張では、新幹線のグリーン車と、1泊あたり30,000円までの<b>宿泊"
+   ]
+  ],
+  "meta": {
+   "lodging-v1": {
+    "allowed": [
+     "all"
+    ],
+    "uri": "docs/lodging.md",
+    "indexTime": "2026-12-06T12:36:43.361457611Z"
+   }
+  },
+  "n_docs": 9,
+  "t": "21:39:45"
+ },
+ {
+  "tag": "C1@between",
+  "q": "宿泊費の上限を教えて",
+  "top": [
+   [
+    "lodging-v1",
+    "--- doc_id: lodging title: <b>宿泊費の上限</b> version: 1 status: current al"
+   ],
+   [
+    "long_rules-v1",
+    "... て、管理部門の承認を要する。 ... 現地では、緊急の連絡先と<b>宿泊</b>先を、所属部署に共有する。 ## 5. <b>費用の"
+   ],
+   [
+    "exec_travel-v1",
+    "... 2026-04-01 --- # 役員の出張規程 役員の国内出張では、新幹線のグリーン車と、1泊あたり30,000円までの<b>宿泊"
+   ]
+  ],
+  "meta": {
+   "lodging-v1": {
+    "allowed": [
+     "all"
+    ],
+    "uri": "docs/lodging.md",
+    "indexTime": "2026-12-06T12:36:43.361457611Z"
+   }
+  },
+  "n_docs": 9,
+  "t": "21:39:47"
+ },
+ {
+  "tag": "C1-incremental",
+  "mode": "INCREMENTAL",
+  "seconds": 85.3,
+  "error": null,
+  "counts": {
+   "successCount": "9",
+   "totalCount": "9"
+  }
+ },
+ {
+  "tag": "C1@after",
+  "q": "宿泊費の上限を教えて",
+  "top": [
+   [
+    "lodging-v1",
+    "--- doc_id: lodging title: <b>宿泊費の上限</b> version: 1 status: current al"
+   ],
+   [
+    "long_rules-v1",
+    "... て、管理部門の承認を要する。 ... 現地では、緊急の連絡先と<b>宿泊</b>先を、所属部署に共有する。 ## 5. <b>費用の"
+   ],
+   [
+    "exec_travel-v1",
+    "... 2026-04-01 --- # 役員の出張規程 役員の国内出張では、新幹線のグリーン車と、1泊あたり30,000円までの<b>宿泊"
+   ]
+  ],
+  "meta": {
+   "lodging-v1": {
+    "allowed": [
+     "all"
+    ],
+    "uri": "docs/lodging.md",
+    "indexTime": "2026-12-06T12:40:11.268441439Z"
+   }
+  },
+  "n_docs": 9,
+  "t": "21:41:25"
+ },
+ {
+  "tag": "C1@after+60s",
+  "q": "宿泊費の上限を教えて",
+  "top": [
+   [
+    "lodging-v1",
+    "--- doc_id: lodging title: <b>宿泊費の上限</b> version: 1 status: current al"
+   ],
+   [
+    "long_rules-v1",
+    "... て、管理部門の承認を要する。 ... 現地では、緊急の連絡先と<b>宿泊</b>先を、所属部署に共有する。 ## 5. <b>費用の"
+   ],
+   [
+    "exec_travel-v1",
+    "... 2026-04-01 --- # 役員の出張規程 役員の国内出張では、新幹線のグリーン車と、1泊あたり30,000円までの<b>宿泊"
+   ]
+  ],
+  "meta": {
+   "lodging-v1": {
+    "allowed": [
+     "all"
+    ],
+    "uri": "docs/lodging.md",
+    "indexTime": "2026-12-06T12:40:11.268441439Z"
+   }
+  },
+  "n_docs": 9,
+  "t": "21:42:27"
+ },
+ {
+  "tag": "C2@between",
+  "q": "社外の取引先との会食の上限は？",
+  "top": [
+   [
+    "entertainment-v1",
+    "... [all] updated: 2026-04-01 --- # 接待交際費（<b>社外</b>の<b>会食</b>） <b>社外</"
+   ],
+   [
+    "meeting-v1",
+    "... 出す飲食は、1人あたり1,500円を<b>上限</b>とする。<b>社外</b>の相手が参加する<b>会食</b>には、この規程を使"
+   ],
+   [
+    "lodging-v1",
+    "--- doc_id: lodging title: 宿泊費の<b>上限</b> version: 1 status: current al"
+   ]
+  ],
+  "meta": {
+   "entertainment-v1": {
+    "allowed": [
+     "all"
+    ],
+    "uri": "docs/entertainment.md",
+    "indexTime": "2026-12-06T12:36:47.570735728Z"
+   }
+  },
+  "n_docs": 9,
+  "t": "21:42:29"
+ },
+ {
+  "tag": "C2-incremental",
+  "mode": "INCREMENTAL",
+  "seconds": 11.1,
+  "error": null,
+  "counts": {
+   "successCount": "8",
+   "totalCount": "8"
+  }
+ },
+ {
+  "tag": "C2@after_incremental",
+  "q": "社外の取引先との会食の上限は？",
+  "top": [
+   [
+    "entertainment-v1",
+    "... [all] updated: 2026-04-01 --- # 接待交際費（<b>社外</b>の<b>会食</b>） <b>社外</"
+   ],
+   [
+    "meeting-v1",
+    "... 出す飲食は、1人あたり1,500円を<b>上限</b>とする。<b>社外</b>の相手が参加する<b>会食</b>には、この規程を使"
+   ],
+   [
+    "lodging-v1",
+    "--- doc_id: lodging title: 宿泊費の<b>上限</b> version: 1 status: current al"
+   ]
+  ],
+  "meta": {
+   "entertainment-v1": {
+    "allowed": [
+     "all"
+    ],
+    "uri": "docs/entertainment.md",
+    "indexTime": "2026-12-06T12:36:47.570735728Z"
+   }
+  },
+  "n_docs": 9,
+  "t": "21:42:53"
+ },
+ {
+  "tag": "C2-full",
+  "mode": "FULL",
+  "seconds": 10.3,
+  "error": null,
+  "counts": {
+   "successCount": "8",
+   "totalCount": "8"
+  }
+ },
+ {
+  "tag": "C2@after_full",
+  "q": "社外の取引先との会食の上限は？",
+  "top": [
+   [
+    "entertainment-v1",
+    "... [all] updated: 2026-04-01 --- # 接待交際費（<b>社外</b>の<b>会食</b>） <b>社外</"
+   ],
+   [
+    "meeting-v1",
+    "... 出す飲食は、1人あたり1,500円を<b>上限</b>とする。<b>社外</b>の相手が参加する<b>会食</b>には、この規程を使"
+   ],
+   [
+    "lodging-v1",
+    "--- doc_id: lodging title: 宿泊費の<b>上限</b> version: 1 status: current al"
+   ]
+  ],
+  "meta": {
+   "entertainment-v1": "ERR 404 {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Document"
+  },
+  "n_docs": 8,
+  "t": "21:43:09"
+ },
+ {
+  "tag": "C3@between",
+  "q": "領収書の提出は何円からですか",
+  "top": [
+   [
+    "receipts-v1",
+    "... ] updated: 2026-04-01 --- # <b>領収書の提出</b> 1件あたり3,000円以上の経費には、<b>領収"
+   ],
+   [
+    "meeting-v1",
+    "... 会議で出す飲食は、1人あたり1,500円を上限とする。社外の相手が参加する会食には、この規程を使わず、接待交際費の規程に従う。申請に"
+   ]
+  ],
+  "meta": {
+   "receipts-v1": {
+    "allowed": [
+     "all"
+    ],
+    "uri": "docs/receipts.md",
+    "indexTime": "2026-12-06T12:36:41.281417973Z"
+   }
+  },
+  "n_docs": 8,
+  "t": "21:43:11"
+ },
+ {
+  "tag": "C3-incremental",
+  "mode": "INCREMENTAL",
+  "seconds": 76.7,
+  "error": null,
+  "counts": {
+   "successCount": "8",
+   "totalCount": "8"
+  }
+ },
+ {
+  "tag": "C3@after_incremental",
+  "q": "領収書の提出は何円からですか",
+  "top": [
+   [
+    "receipts-v1",
+    "... ] updated: 2026-04-01 --- # <b>領収書の提出</b> 1件あたり3,000円以上の経費には、<b>領収"
+   ],
+   [
+    "meeting-v1",
+    "... 会議で出す飲食は、1人あたり1,500円を上限とする。社外の相手が参加する会食には、この規程を使わず、接待交際費の規程に従う。申請に"
+   ]
+  ],
+  "meta": {
+   "receipts-v1": {
+    "allowed": [
+     "exec"
+    ],
+    "uri": "docs/receipts.md",
+    "indexTime": "2026-12-06T12:43:37.913804453Z"
+   }
+  },
+  "n_docs": 8,
+  "t": "21:44:39"
+ },
+ {
+  "tag": "C4@between",
+  "q": "領収書の提出は何円からですか",
+  "top": [
+   [
+    "receipts-v1",
+    "... ] updated: 2026-04-01 --- # <b>領収書の提出</b> 1件あたり3,000円以上の経費には、<b>領収"
+   ],
+   [
+    "meeting-v1",
+    "... 会議で出す飲食は、1人あたり1,500円を上限とする。社外の相手が参加する会食には、この規程を使わず、接待交際費の規程に従う。申請に"
+   ]
+  ],
+  "meta": {
+   "deadline-v1": {
+    "allowed": [
+     "all"
+    ],
+    "uri": "docs/deadline.md",
+    "indexTime": "2026-12-06T12:36:46.444308820Z"
+   }
+  },
+  "n_docs": 8,
+  "t": "21:44:41"
+ },
+ {
+  "tag": "C4-incremental",
+  "mode": "INCREMENTAL",
+  "seconds": 82.9,
+  "error": null,
+  "counts": {
+   "successCount": "8",
+   "totalCount": "8"
+  }
+ },
+ {
+  "tag": "C4@after",
+  "q": "領収書の提出は何円からですか",
+  "top": [
+   [
+    "receipts-v1",
+    "... ] updated: 2026-04-01 --- # <b>領収書の提出</b> 1件あたり3,000円以上の経費には、<b>領収"
+   ],
+   [
+    "meeting-v1",
+    "... 会議で出す飲食は、1人あたり1,500円を上限とする。社外の相手が参加する会食には、この規程を使わず、接待交際費の規程に従う。申請に"
+   ]
+  ],
+  "meta": {
+   "deadline-v1": {
+    "allowed": [
+     "all"
+    ],
+    "uri": "docs/archive/deadline.md",
+    "indexTime": "2026-12-06T12:45:17.692233590Z"
+   }
+  },
+  "n_docs": 8,
+  "t": "21:46:16"
+ }
+]

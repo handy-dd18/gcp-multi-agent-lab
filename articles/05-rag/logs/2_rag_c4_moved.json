@@ -1,0 +1,36 @@
+{
+  "scenario": "rag_c4_moved",
+  "started_at": "2026-12-06T13:46:48.104579+00:00",
+  "calls": 3,
+  "seconds": 0.1810594649941777,
+  "plan": "moved          old/receipts.md  (from receipts.md)\nunchanged      deadline.md\nunchanged      entertainment.md\nunchanged      exec_travel.md\nunchanged      lodging.md\nunchanged      long_rules.md\nunchanged      meeting.md\nunchanged      travel-v1.md\nunchanged      travel-v2.md\nadded=0, changed=0, metadata_only=0, moved=1, removed=0, unchanged=8",
+  "applied": [
+    "moved old/receipts.md"
+  ],
+  "apply_seconds": 0.006522597002913244,
+  "stale_seconds": 0.018995361002453137,
+  "second_apply_changed_file": false,
+  "observations": [
+    {
+      "stage": "before",
+      "case": "C4-q",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"receipts\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:48+00:00\\\", \\\"text\\\": \\\"# 領収書の提出\\\\n\\\\n1件あたり3,000円以上の経費には、領収書の原本またはスキャンを添付する。3,000円未満は、支払先と金額の記載で足りる。\\\", \\\"title\\\": \\\"領収書の提出\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-12-0"
+    },
+    {
+      "stage": "between",
+      "case": "C4-q",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"receipts\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:48+00:00\\\", \\\"text\\\": \\\"# 領収書の提出\\\\n\\\\n1件あたり3,000円以上の経費には、領収書の原本またはスキャンを添付する。3,000円未満は、支払先と金額の記載で足りる。\\\", \\\"title\\\": \\\"領収書の提出\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-12-0"
+    },
+    {
+      "stage": "after",
+      "case": "C4-q",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"receipts\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:48+00:00\\\", \\\"text\\\": \\\"# 領収書の提出\\\\n\\\\n1件あたり3,000円以上の経費には、領収書の原本またはスキャンを添付する。3,000円未満は、支払先と金額の記載で足りる。\\\", \\\"title\\\": \\\"領収書の提出\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"2026-12-0"
+    }
+  ]
+}

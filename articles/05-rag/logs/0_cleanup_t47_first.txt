@@ -1,0 +1,12 @@
+2026-12-06 22:14:58 JST (verify)
+buckets:
+gcf-v2-sources-<NUMBER>-us-central1
+AR repos:
+0
+functions: 0  SAs (rag-ingest): 0
+IAM members of mine/gs agent:
+0
+corpora:
+0
+datastores:
+0

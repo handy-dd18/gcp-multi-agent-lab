@@ -1,0 +1,29 @@
+22:00:31 JST deploy start
+ERROR: (gcloud.functions.deploy) ResponseError: status=[400], code=[], message=[Validation failed for trigger projects/<PROJECT>/locations/us-central1/triggers/rag-ingest-a05-<ID>: Invalid resource state for "": Permission denied while using the Eventarc Service Agent. If you recently started to use Eventarc, it may take a few minutes before all necessary permissions are propagated to the Service Agent. Otherwise, verify that it has Eventarc Service Agent role.]
+22:01:06 JST deploy end
+
+22:01:21 JST deploy start
+ERROR: (gcloud.functions.deploy) ResponseError: status=[400], code=[], message=[Validation failed for trigger projects/<PROJECT>/locations/us-central1/triggers/rag-ingest-a05-<ID>: Invalid resource state for "": Permission denied while using the Eventarc Service Agent. If you recently started to use Eventarc, it may take a few minutes before all necessary permissions are propagated to the Servic
+22:01:47 JST deploy end
+
+22:06:04 JST deploy start
+Failed.
+ERROR: (gcloud.functions.deploy) OperationError: code=3, message=Build failed with status: FAILURE. Could not build the function due to a missing permission on the build service account. If you didn't revoke that permission explicitly, this could be caused by a change in the organization policies. Please refer to the following documentation for more details and resolution: https://cloud.google.com
+ You can also view the logs at https://console.cloud.google.com/cloud-build/builds;region=us-central1/<ID>?project=<NUMBER>.
+22:07:01 JST deploy end
+
+22:07:15 JST deploy start
+Failed.
+ERROR: (gcloud.functions.deploy) OperationError: code=3, message=Could not create or update Cloud Run service rag-ingest-a05, Container Healthcheck failed. The user-provided container failed to start and listen on the port defined provided by the PORT=8080 environment variable within the allocated timeout. This can happen when the container port is misconfigured or if the timeout is too short. The health check timeout can be extended. Logs for this revision might contain more information.
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+22:08:54 JST deploy end
+
+# Cloud Logging (22:08 JST)
+  File "/workspace/main.py", line 10, in <module>
+    PROJECT = os.environ["GOOGLE_CLOUD_PROJECT"]
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 715, in __getitem__
+KeyError: 'GOOGLE_CLOUD_PROJECT'
+Container called exit(1).
+Default STARTUP TCP probe failed 1 time consecutively for container "worker" on port 8080. The instance was not started.
+Connection failed with status CANCELLED.

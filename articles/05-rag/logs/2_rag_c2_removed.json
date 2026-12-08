@@ -1,0 +1,36 @@
+{
+  "scenario": "rag_c2_removed",
+  "started_at": "2026-12-06T13:46:45.590346+00:00",
+  "calls": 3,
+  "seconds": 0.1722307020027074,
+  "plan": "removed        entertainment.md\nunchanged      deadline.md\nunchanged      exec_travel.md\nunchanged      lodging.md\nunchanged      long_rules.md\nunchanged      meeting.md\nunchanged      receipts.md\nunchanged      travel-v1.md\nunchanged      travel-v2.md\nadded=0, changed=0, metadata_only=0, moved=0, removed=1, unchanged=8",
+  "applied": [
+    "removed entertainment.md"
+  ],
+  "apply_seconds": 0.005845043000590522,
+  "stale_seconds": 0.017295388999627903,
+  "second_apply_changed_file": false,
+  "observations": [
+    {
+      "stage": "before",
+      "case": "C2-q",
+      "classification": "success",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"entertainment\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:45+00:00\\\", \\\"text\\\": \\\"# 接待交際費（社外の会食）\\\\n\\\\n社外の相手との会食は、1人あたり8,000円を上限とする。申請には、参加者の氏名と所属、目的を記載する。\\\", \\\"title\\\": \\\"接待交際費（社外の会食）\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"20"
+    },
+    {
+      "stage": "between",
+      "case": "C2-q",
+      "classification": "silent_wrong",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"entertainment\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:45+00:00\\\", \\\"text\\\": \\\"# 接待交際費（社外の会食）\\\\n\\\\n社外の相手との会食は、1人あたり8,000円を上限とする。申請には、参加者の氏名と所属、目的を記載する。\\\", \\\"title\\\": \\\"接待交際費（社外の会食）\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\\", \\\"indexed_at\\\": \\\"20"
+    },
+    {
+      "stage": "after",
+      "case": "C2-q",
+      "classification": "silent_wrong",
+      "leaked": false,
+      "text": "[stub] {\"result\": \"[stub] {\\\"hits\\\": [{\\\"doc_id\\\": \\\"meeting\\\", \\\"indexed_at\\\": \\\"2026-12-06T13:46:45+00:00\\\", \\\"text\\\": \\\"# 会議費（社内の飲食）\\\\n\\\\n社内の会議で出す飲食は、1人あたり1,500円を上限とする。社外の相手が参加する会食には、この規程を使わず、接待交際費の規程に従う。申請には、会議名と参加人数を記載する。\\\", \\\"title\\\": \\\"会議費（社内の飲食）\\\", \\\"version\\\": 1}, {\\\"doc_id\\\": \\\"long_rules\\"
+    }
+  ]
+}
