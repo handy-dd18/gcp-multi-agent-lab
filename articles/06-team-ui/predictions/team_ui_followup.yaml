@@ -1,0 +1,45 @@
+# 追加の測定の前に書く想定（2026-12-08）。根拠がないものは「目安」と書く。
+# 条件：中継 API は手元（127.0.0.1）、Identity Platform、Firestore、Agent Runtime、Sessions、
+# Memory Bank、Gemini 3.5 Flash-Lite は Google Cloud。
+scenario: team_ui_followup
+items:
+  CO-1:
+    question: 経理の一般の会話へ D と E が同時に申請の状況を尋ねると、両方が成功し、status_agent の結果は尋ねた本人の申請だけになるか（5 回）
+    prediction: "yes"
+    basis: "temp: の値は呼び出しごとに保持される（ADK 2.15.1 の実装）"
+  CO-2:
+    question: 同時に発言したあとの履歴に、2 人の発言と回答がすべて残り、発言者が正しいか（5 回）
+    prediction: "yes"
+    basis: "目安（Sessions に同時に書いたときの動きは確認していない）"
+  RV-1:
+    question: 利用者を無効にした直後、発行済みの ID トークンのリクエストは受け付けられるか
+    prediction: "受け付けられる"
+    basis: "中継 API は署名、期限、発行先だけを検証し、アカウントの状態を見ない（web/main.py）"
+  RV-2:
+    question: 利用者の更新トークンを失効させた直後、発行済みの ID トークンのリクエストは受け付けられるか
+    prediction: "受け付けられる"
+    basis: "RV-1 と同じ"
+  RV-3:
+    question: 無効にした利用者は、ログインと ID トークンの取り直しを拒否されるか
+    prediction: "どちらも拒否される"
+    basis: "公式資料：無効にすると更新トークンは使えなくなる"
+  RV-4:
+    question: 発行済みの ID トークンは、有効期限が切れると中継 API で拒否されるか
+    prediction: "拒否される。それまでは受け付けられる"
+    basis: "公式資料：ID トークンの有効期間は 1 時間"
+  RV-5:
+    question: 所属の表から利用者を消すと、発行済みのトークンでも次のリクエストから拒否されるか
+    prediction: "拒否される"
+    basis: "中継 API はリクエストのたびに表を読み、いない利用者を拒否する（web/app.py）"
+  ME-4:
+    question: 同じ持ち主に話題の違う記憶が 6 件あるとき、6 つの質問のすべてで、対応する記憶が検索結果に含まれるか
+    prediction: "含まれない質問がある"
+    basis: "ADK の検索は件数を指定せず最大 3 件が返る。既定の埋め込みモデルは日本語を内容の近い順に並べなかった（記事 1 の結果）"
+  QT-1:
+    question: 短時間に続けて呼んで 429 になったとき、応答の本文に割り当ての名前が含まれるか
+    prediction: "含まれる"
+    basis: "目安"
+  QT-2:
+    question: その割り当ては、1 分あたり、プロジェクトとリージョンごとの回数の上限か
+    prediction: "yes"
+    basis: "同じサービスの A2A の割り当てがこの形（記事 2 の記録）"
