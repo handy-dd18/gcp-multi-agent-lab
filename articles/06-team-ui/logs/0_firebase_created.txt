@@ -1,0 +1,4 @@
+Browser key (auto created by Firebase)	2026-12-07T15:10:15.813331Z	27
+2026-12-07T15:11:30.550792538Z	google.iam.admin.v1.CreateServiceAccount	firebase-adminsdk-<省略>		firebase-adminsdk
+2026-12-07T15:10:18.019556228Z	google.api.apikeys.v2.ApiKeys.CreateKey
+2026-12-07T15:10:15.476548Z	google.api.apikeys.v2.ApiKeys.CreateKey

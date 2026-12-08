@@ -12,5 +12,6 @@
 | `tasks.md` | 実測の記録と残りの作業 |
 | `infra/` | この記事のためのクラウドのリソース（名前は `lab-a06-`） |
 | `results/` | 実測の結果。Git の管理外 |
+| `logs/` | 記事の根拠にした出力（識別子は伏せた） |
 
 要件と設計は `specs/003-team-agent-ui/`、コードは `shared/expense/` の `expense/team/` と `web/` にある。

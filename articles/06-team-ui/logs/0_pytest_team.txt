@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0 -- shared/expense/.venv/bin/python
+rootdir: shared/expense
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 31 items
+
+tests/test_team.py::test_conversation_access[a-sales-member-True] PASSED [  3%]
+tests/test_team.py::test_conversation_access[c-sales-member-True] PASSED [  6%]
+tests/test_team.py::test_conversation_access[c-sales-manager-True] PASSED [  9%]
+tests/test_team.py::test_conversation_access[a-sales-manager-False] PASSED [ 12%]
+tests/test_team.py::test_conversation_access[a-accounting-member-False] PASSED [ 16%]
+tests/test_team.py::test_conversation_access[e-sales-member-False] PASSED [ 19%]
+tests/test_team.py::test_conversation_access[c-sales-owner-False] PASSED [ 22%]
+tests/test_team.py::test_conversation_access[c-hr-member-False] PASSED   [ 25%]
+tests/test_team.py::test_allowed_agents_follow_the_conversation_owner PASSED [ 29%]
+tests/test_team.py::test_every_conversation_route_needs_a_valid_token[headers0] PASSED [ 32%]
+tests/test_team.py::test_every_conversation_route_needs_a_valid_token[headers1] PASSED [ 35%]
+tests/test_team.py::test_ids_in_the_request_are_ignored PASSED           [ 38%]
+tests/test_team.py::test_same_role_shares_a_conversation_and_speakers_are_recorded PASSED [ 41%]
+tests/test_team.py::test_other_roles_and_teams_are_refused[a-/api/conversations/sales/manager] PASSED [ 45%]
+tests/test_team.py::test_other_roles_and_teams_are_refused[d-/api/conversations/sales/member] PASSED [ 48%]
+tests/test_team.py::test_other_roles_and_teams_are_refused[e-/api/conversations/sales/member] PASSED [ 51%]
+tests/test_team.py::test_a_session_id_does_not_open_under_another_owner PASSED [ 54%]
+tests/test_team.py::test_manager_conversation_calls_status_agent_as_the_speaker PASSED [ 58%]
+tests/test_team.py::test_member_conversation_never_calls_status_agent[a] PASSED [ 61%]
+tests/test_team.py::test_member_conversation_never_calls_status_agent[c] PASSED [ 64%]
+tests/test_team.py::test_ui_only_leaks_through_the_api_and_the_shared_history PASSED [ 67%]
+tests/test_team.py::test_shared_history_still_shows_the_speakers_own_records_to_peers PASSED [ 70%]
+tests/test_team.py::test_per_message_values_are_not_stored_in_the_session PASSED [ 74%]
+tests/test_team.py::test_nothing_passed_means_nothing_allowed PASSED     [ 77%]
+tests/test_team.py::test_a_transfer_applies_to_the_next_request PASSED   [ 80%]
+tests/test_team.py::test_memory_stays_with_its_owner PASSED              [ 83%]
+tests/test_team.py::test_only_a_missing_session_is_not_found[400-Session 1 does not belong to user sales.member.-True] PASSED [ 87%]
+tests/test_team.py::test_only_a_missing_session_is_not_found[400-404 NOT_FOUND-True] PASSED [ 90%]
+tests/test_team.py::test_only_a_missing_session_is_not_found[400-403 PERMISSION_DENIED aiplatform.sessions.get-False] PASSED [ 93%]
+tests/test_team.py::test_only_a_missing_session_is_not_found[500-does not belong to user-False] PASSED [ 96%]
+tests/test_team.py::test_stored_events_of_agent_runtime_are_camel_case PASSED [100%]
+
+============================== 31 passed in 1.35s ==============================

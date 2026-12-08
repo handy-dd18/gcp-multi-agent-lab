@@ -1,0 +1,13 @@
+      1     raise ClientError(status_code, response_json, response)
+      2     raise utils.InvocationFailureError(
+      1 The above exception was the direct cause of the following exception:
+      1 [12]      ERROR:    Agent Engine Error: An error occurred during invocation. Exception: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.sessions.get' denied on resource 'projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/sessions/<SESSION>'", 'status': 'PERMISSION_DENIED'}}
+      1 [12]      ERROR:    Error when invoking Agent Engine: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.sessions.get' denied on resource 'projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/sessions/<SESSION>'", 'status': 'PERMISSION_DENIED'}}. Request is: `{'user_id': 'sales.member'}`
+      1 [12]      INFO:     <ADDR> - "POST /api/reasoning_engine HTTP/1.1" 400 Bad Request
+      1 [13]      ERROR:    Agent Engine Error: An error occurred during invocation. Exception: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.sessions.get' denied on resource 'projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/sessions/<SESSION>'", 'status': 'PERMISSION_DENIED'}}
+      1 [13]      ERROR:    Error when invoking Agent Engine: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.sessions.get' denied on resource 'projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/sessions/<SESSION>'", 'status': 'PERMISSION_DENIED'}}. Request is: `{'session_id': '<SESSION>', 'user_id': 'sales.member'
+      1 [13]      INFO:     <ADDR> - "POST /api/reasoning_engine HTTP/1.1" 400 Bad Request
+      1 app.api.factory.utils.InvocationFailureError: Agent Engine Error: An error occurred during invocation. Exception: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.sessions.get' denied on resource 'projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/sessions/<SESSION>'", 'status': 'PERMISSION_DENIED'}}
+      2 google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.sessions.get' denied on resource 'projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/sessions/<SESSION>'", 'status': 'PERMISSION_DENIED'}}
+      2 google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': "Permission 'aiplatform.sessions.get' denied on resource 'projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/sessions/<SESSION>'", 'status': 'PERMISSION_DENIED'}}
+INFO:     <ADDR> - "POST /api/conversations/sales/member HTTP/1.1" 200 OK
