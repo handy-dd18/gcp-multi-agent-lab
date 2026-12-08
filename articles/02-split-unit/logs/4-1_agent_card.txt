@@ -1,0 +1,56 @@
+# エージェントカードの取得（HTTP ステータスと本文の先頭700バイト）
+--- GET /a2a/v1/card
+200
+{
+  "supportedInterfaces": [
+    {
+      "protocolBinding": "HTTP+JSON",
+      "url": "https://us-central1-aiplatform.googleapis.com/v1beta1/projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>/a2a",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "version": "1.0.0",
+  "capabilities": {
+    "extendedAgentCard": true,
+    "streaming": true
+  },
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "tags": [
+        "expense"
+      ],
+      "description": "経費精算の規程（交通費、宿泊費、会食費、領収書、申請期限）について答える。",
+      "id": 
+--- GET /a2a/card
+200
+{
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "capabilities": {
+    "extendedAgentCard": true,
+    "streaming": true
+  },
+  "version": "1.0.0",
+  "description": "経費精算の規程（交通費、宿泊費、会食費、領収書、申請期限）について答える。",
+  "name": "policy_agent",
+  "skills": [
+    {
+      "name": "policy_agent",
+      "tags": [
+        "expense"
+      ],
+      "id": "policy_agent",
+      "description": "経費精算の規程（交通費、宿泊費、会食費、領収書、申請期限）について答える。"
+    }
+  ],
+  "supportedInterfaces": [
+    {
+      "protocolBinding": "HTTP+JSON",
+      "url": "https://us-central1-aiplatform.goo

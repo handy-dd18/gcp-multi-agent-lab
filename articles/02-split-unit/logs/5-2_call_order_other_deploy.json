@@ -1,0 +1,278 @@
+{
+  "rows": [
+    {
+      "label": "chain_cold",
+      "start": 1796659071.2456722,
+      "end": 1796659156.1075213,
+      "seconds": 87.68
+    }
+  ],
+  "events": [
+    {
+      "role": "orchestrator",
+      "t": 1796659111.572065,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "orchestrator",
+      "t": 1796659111.5721083,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "orchestrator",
+      "t": 1796659111.5722501,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "orchestrator",
+      "t": 1796659111.5733094,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "orchestrator",
+      "t": 1796659111.8878913,
+      "trace_calls": "execute"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "t": 1796659113.574171,
+      "target": "policy_agent",
+      "trace_calls": "request_sent"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "t": 1796659113.5817783,
+      "target": "status_agent",
+      "trace_calls": "request_sent"
+    },
+    {
+      "role": "policy_agent",
+      "t": 1796659147.4811146,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "policy_agent",
+      "t": 1796659147.4812944,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "policy_agent",
+      "t": 1796659147.4892735,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "policy_agent",
+      "t": 1796659147.4899232,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "status_agent",
+      "t": 1796659147.7317894,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "status_agent",
+      "t": 1796659147.7322996,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "status_agent",
+      "t": 1796659147.734122,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "role": "status_agent",
+      "t": 1796659147.7343297,
+      "trace_calls": "executor_ready"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "status": 200,
+      "t": 1796659153.8116007,
+      "target": "policy_agent",
+      "trace_calls": "response_headers"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "t": 1796659153.8133607,
+      "target": "policy_agent",
+      "trace_calls": "response_closed"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "t": 1796659153.8158298,
+      "target": "policy_agent",
+      "trace_calls": "request_sent"
+    },
+    {
+      "role": "policy_agent",
+      "t": 1796659153.9353073,
+      "trace_calls": "execute"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "status": 200,
+      "t": 1796659153.9655042,
+      "target": "status_agent",
+      "trace_calls": "response_headers"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "t": 1796659153.9668944,
+      "target": "status_agent",
+      "trace_calls": "response_closed"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "t": 1796659153.9728389,
+      "target": "status_agent",
+      "trace_calls": "request_sent"
+    },
+    {
+      "role": "status_agent",
+      "t": 1796659154.0974793,
+      "trace_calls": "execute"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "status": 200,
+      "t": 1796659155.4681392,
+      "target": "policy_agent",
+      "trace_calls": "response_headers"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "t": 1796659155.5071702,
+      "target": "policy_agent",
+      "trace_calls": "response_closed"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "status": 200,
+      "t": 1796659155.6027982,
+      "target": "status_agent",
+      "trace_calls": "response_headers"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "t": 1796659155.6304734,
+      "target": "status_agent",
+      "trace_calls": "response_closed"
+    },
+    {
+      "role": "orchestrator",
+      "t": 1796659169.4273176,
+      "trace_calls": "execute"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "t": 1796659169.6312988,
+      "target": "policy_agent",
+      "trace_calls": "request_sent"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "t": 1796659169.6406584,
+      "target": "status_agent",
+      "trace_calls": "request_sent"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "status": 200,
+      "t": 1796659169.7789488,
+      "target": "policy_agent",
+      "trace_calls": "response_headers"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "t": 1796659169.781292,
+      "target": "policy_agent",
+      "trace_calls": "response_closed"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "t": 1796659169.7851343,
+      "target": "policy_agent",
+      "trace_calls": "request_sent"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "status": 200,
+      "t": 1796659169.786252,
+      "target": "status_agent",
+      "trace_calls": "response_headers"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/card",
+      "t": 1796659169.7878072,
+      "target": "status_agent",
+      "trace_calls": "response_closed"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "t": 1796659169.789622,
+      "target": "status_agent",
+      "trace_calls": "request_sent"
+    },
+    {
+      "role": "policy_agent",
+      "t": 1796659169.852602,
+      "trace_calls": "execute"
+    },
+    {
+      "role": "status_agent",
+      "t": 1796659169.8654048,
+      "trace_calls": "execute"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "status": 200,
+      "t": 1796659169.8813748,
+      "target": "policy_agent",
+      "trace_calls": "response_headers"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "t": 1796659169.9116535,
+      "target": "policy_agent",
+      "trace_calls": "response_closed"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "status": 200,
+      "t": 1796659170.0951807,
+      "target": "status_agent",
+      "trace_calls": "response_headers"
+    },
+    {
+      "method": "POST",
+      "path": "/message:stream",
+      "t": 1796659170.1125095,
+      "target": "status_agent",
+      "trace_calls": "response_closed"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "started_at": "2026-12-06T12:42:15.239566+00:00",
+  "rows": [
+    {
+      "uc": "UC-1",
+      "i": 0,
+      "http": 200,
+      "seconds": 1.63,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-1",
+      "i": 1,
+      "http": 200,
+      "seconds": 1.53,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-1",
+      "i": 2,
+      "http": 200,
+      "seconds": 1.84,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-1",
+      "i": 3,
+      "http": 200,
+      "seconds": 1.84,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-1",
+      "i": 4,
+      "http": 200,
+      "seconds": 1.23,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-1",
+      "i": 5,
+      "http": 200,
+      "seconds": 1.22,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-1",
+      "i": 6,
+      "http": 200,
+      "seconds": 0.51,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-1",
+      "i": 7,
+      "http": 200,
+      "seconds": 2.38,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-1",
+      "i": 8,
+      "http": 200,
+      "seconds": 1.21,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-1",
+      "i": 9,
+      "http": 200,
+      "seconds": 1.18,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-2",
+      "i": 0,
+      "http": 200,
+      "seconds": 1.7,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-2",
+      "i": 1,
+      "http": 200,
+      "seconds": 1.44,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-2",
+      "i": 2,
+      "http": 200,
+      "seconds": 1.42,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-2",
+      "i": 3,
+      "http": 200,
+      "seconds": 1.29,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-2",
+      "i": 4,
+      "http": 200,
+      "seconds": 1.19,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-2",
+      "i": 5,
+      "http": 200,
+      "seconds": 1.31,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-2",
+      "i": 6,
+      "http": 429,
+      "seconds": 0.96,
+      "state": null,
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-2",
+      "i": 7,
+      "http": 200,
+      "seconds": 1.16,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": true,
+      "error": null
+    },
+    {
+      "uc": "UC-2",
+      "i": 8,
+      "http": 200,
+      "seconds": 1.05,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-2",
+      "i": 9,
+      "http": 200,
+      "seconds": 1.14,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-3",
+      "i": 0,
+      "http": 429,
+      "seconds": 0.94,
+      "state": null,
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-3",
+      "i": 1,
+      "http": 429,
+      "seconds": 0.94,
+      "state": null,
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-3",
+      "i": 2,
+      "http": 429,
+      "seconds": 0.96,
+      "state": null,
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-3",
+      "i": 3,
+      "http": 429,
+      "seconds": 1.04,
+      "state": null,
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-3",
+      "i": 4,
+      "http": 429,
+      "seconds": 0.96,
+      "state": null,
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-3",
+      "i": 5,
+      "http": 429,
+      "seconds": 0.95,
+      "state": null,
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-3",
+      "i": 6,
+      "http": 429,
+      "seconds": 0.94,
+      "state": null,
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-3",
+      "i": 7,
+      "http": 200,
+      "seconds": 1.22,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-3",
+      "i": 8,
+      "http": 429,
+      "seconds": 0.96,
+      "state": null,
+      "answered": false,
+      "error": null
+    },
+    {
+      "uc": "UC-3",
+      "i": 9,
+      "http": 200,
+      "seconds": 1.27,
+      "state": "TASK_STATE_COMPLETED",
+      "answered": false,
+      "error": null
+    }
+  ]
+}

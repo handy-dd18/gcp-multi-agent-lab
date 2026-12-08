@@ -1,0 +1,2 @@
+# uv run pytest tests/test_a2a_processes.py -q の出力の末尾
+6 passed, 6 warnings in 6.01s

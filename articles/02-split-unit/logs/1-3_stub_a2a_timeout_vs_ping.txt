@@ -1,0 +1,4 @@
+a2a_timeout=10s delay=25s -> 10.2s answered=False [stub] {"result": "A2A request failed: Client Request timed out"}
+a2a_timeout=14s delay=25s -> 14.1s answered=False [stub] {"result": "A2A request failed: Client Request timed out"}
+a2a_timeout=16s delay=25s -> 50.1s answered=True 
+a2a_timeout=20s delay=25s -> 50.1s answered=True 

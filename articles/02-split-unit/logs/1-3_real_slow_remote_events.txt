@@ -1,0 +1,3 @@
+   1.5s orchestrator: call status_agent
+  54.1s orchestrator: response {'result': 'APP-0001の申請状況は「承認待ち」です。'}
+  55.0s orchestrator: text APP-0001の申請状況は「承認待ち」です。

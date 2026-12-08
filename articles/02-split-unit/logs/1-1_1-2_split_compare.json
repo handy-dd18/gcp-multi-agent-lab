@@ -1,0 +1,107 @@
+{
+  "started_at": "2026-12-06T13:52:58.802468+00:00",
+  "sub_agents": {
+    "latency": {
+      "UC-1": 0.007556626995210536,
+      "UC-2": 0.007744056994852144,
+      "UC-3": 0.011074865004047751
+    },
+    "scenarios": {
+      "specialist_error": [
+        {
+          "use_case": "UC-1",
+          "classification": "success",
+          "seconds": 0.00790808299643686
+        },
+        {
+          "use_case": "UC-2",
+          "classification": "error",
+          "seconds": 0.024467855000693817
+        },
+        {
+          "use_case": "UC-3",
+          "classification": "error",
+          "seconds": 0.025140637000731658
+        }
+      ],
+      "specialist_slow": [
+        {
+          "use_case": "UC-1",
+          "classification": "success",
+          "seconds": 0.008200657997804228
+        },
+        {
+          "use_case": "UC-2",
+          "classification": "hang",
+          "seconds": 10.00697223199677
+        },
+        {
+          "use_case": "UC-3",
+          "classification": "hang",
+          "seconds": 10.008367878996069
+        }
+      ]
+    }
+  },
+  "remote": {
+    "latency": {
+      "UC-1": 0.04486212899792008,
+      "UC-2": 0.044803653996495996,
+      "UC-3": 0.07380904399906285
+    },
+    "scenarios": {
+      "specialist_error": [
+        {
+          "use_case": "UC-1",
+          "classification": "success",
+          "seconds": 0.04423960499843815
+        },
+        {
+          "use_case": "UC-2",
+          "classification": "error",
+          "seconds": 0.05056025899830274
+        },
+        {
+          "use_case": "UC-3",
+          "classification": "degraded",
+          "seconds": 0.07500341599370586
+        }
+      ],
+      "specialist_slow": [
+        {
+          "use_case": "UC-1",
+          "classification": "success",
+          "seconds": 0.04420907200255897
+        },
+        {
+          "use_case": "UC-2",
+          "classification": "error",
+          "seconds": 3.0432977200034657
+        },
+        {
+          "use_case": "UC-3",
+          "classification": "degraded",
+          "seconds": 3.0757579669952975
+        }
+      ],
+      "specialist_down": [
+        {
+          "use_case": "UC-1",
+          "classification": "success",
+          "seconds": 0.05921801200020127
+        },
+        {
+          "use_case": "UC-2",
+          "classification": "error",
+          "seconds": 0.028965573997993488
+        },
+        {
+          "use_case": "UC-3",
+          "classification": "degraded",
+          "seconds": 0.066836368998338
+        }
+      ]
+    }
+  },
+  "calls": 57
+}
