@@ -1,7 +1,7 @@
 """The screen and the relay on 127.0.0.1 with real Identity Platform and Firestore, for the
 browser check. Run from `shared/expense`:
 
-    uv run python ../../articles/06-team-ui/screen.py LAB_FILE AGENT_RESOURCE
+    GOOGLE_CLOUD_PROJECT=... uv run python ../../articles/06-team-ui/screen.py LAB_FILE AGENT_RESOURCE
 
 LAB_FILE holds the login key and the test accounts; keep it outside the repository.
 """
@@ -29,7 +29,7 @@ if __name__ == "__main__":
     from google.cloud import firestore
 
     lab = json.loads(Path(sys.argv[1]).read_text())
-    project = google.auth.default()[1] or os.environ["GOOGLE_CLOUD_PROJECT"]
+    project = os.environ.get("GOOGLE_CLOUD_PROJECT") or google.auth.default()[1]
     app = create_app(
         firebase_verifier(project),
         FirestoreDirectory(firestore.Client(project=project, database="lab-a06-db")),
