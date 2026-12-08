@@ -1,0 +1,42 @@
+{
+  "started_at": "2026-12-04T00:01:17.229407+00:00",
+  "judged": {
+    "F-1": "kept",
+    "F-2": "history_continues",
+    "M-1": "not_found",
+    "M-2": "not_found",
+    "M-3": "not_found",
+    "M-4": "not_found",
+    "M-5": "not_found"
+  },
+  "restart": {
+    "before": {
+      "events": 4,
+      "task_found": true
+    },
+    "after_restart": {
+      "events": 4,
+      "task_found": false
+    },
+    "follow_up": {
+      "error": false,
+      "events": 8
+    }
+  },
+  "controls": {
+    "en": {
+      "M-1": "found",
+      "M-2": "not_found",
+      "M-3": "not_found",
+      "M-4": "not_found",
+      "M-5": "found"
+    },
+    "ja_exact_run": {
+      "M-1": "not_found",
+      "M-2": "not_found",
+      "M-3": "not_found",
+      "M-4": "not_found",
+      "M-5": "not_found"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# ランタイムのログから該当の行だけを取り出した。時刻は UTC。権限エラーの行は、権限名の部分だけにした。
+12:49:19Z 403 PERMISSION_DENIED. Permission 'aiplatform.sessionEvents.append' denied
+12:50:05Z Background ingest_events task failed: 403 PERMISSION_DENIED. Permission 'aiplatform.memories.generate' denied
+12:50:09Z 403 PERMISSION_DENIED. Permission 'aiplatform.sessions.get' denied
+12:50:47Z Background ingest_events task failed: 403 PERMISSION_DENIED. Permission 'aiplatform.memories.generate' denied
+12:50:54Z Background ingest_events task failed: 403 PERMISSION_DENIED. Permission 'aiplatform.memories.generate' denied
+12:51:11Z 403 PERMISSION_DENIED. Permission 'aiplatform.memories.retrieve' denied
+12:53:14Z 403 PERMISSION_DENIED. Permission 'aiplatform.sessionEvents.append' denied
+12:54:06Z 403 PERMISSION_DENIED. Permission 'aiplatform.sessions.get' denied
+12:54:57Z 403 PERMISSION_DENIED. Permission 'aiplatform.sessions.get' denied

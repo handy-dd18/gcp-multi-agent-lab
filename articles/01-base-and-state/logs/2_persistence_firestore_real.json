@@ -1,0 +1,38 @@
+{
+  "target": "firestore-real",
+  "started_at": "2026-12-06T04:40:16.537717+00:00",
+  "memory": {
+    "en": {
+      "write": {
+        "written": true
+      },
+      "search_after_restart": {
+        "found": 1,
+        "documents": 1
+      }
+    },
+    "ja": {
+      "write": {
+        "written": true
+      },
+      "search_after_restart": {
+        "found": 0,
+        "documents": 0
+      }
+    }
+  },
+  "sessions": {
+    "before": {
+      "events": 4,
+      "task_found": true
+    },
+    "after_restart": {
+      "events": 4,
+      "task_found": false
+    },
+    "follow_up": {
+      "error": false,
+      "events": 8
+    }
+  }
+}

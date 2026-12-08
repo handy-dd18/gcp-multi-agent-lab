@@ -1,0 +1,4 @@
+# ランタイムのログから該当の行だけを取り出した。時刻は UTC。権限エラーの行は、権限名の部分だけにした。
+13:04:23Z 403 PERMISSION_DENIED. Permission 'aiplatform.sessions.create' denied
+13:04:46Z 403 PERMISSION_DENIED. Permission 'aiplatform.sessionEvents.append' denied
+13:07:08Z 403 PERMISSION_DENIED. Permission 'aiplatform.sessionEvents.append' denied

@@ -1,0 +1,8 @@
+# ランタイムのログから該当の行だけを取り出した。時刻は UTC。権限エラーの行は、権限名の部分だけにした。
+13:37:18Z INFO: Shutting down
+13:39:54Z 2026-12-06 13:39:54,253 INFO sample_agent.server: session_service: VertexAiSessionService
+13:39:54Z 2026-12-06 13:39:54,253 INFO sample_agent.server: memory_service: VertexAiMemoryBankService
+13:39:54Z 2026-12-06 13:39:54,253 INFO sample_agent.server: ADK app is ready
+13:42:27Z 2026-12-06 13:42:27,768 INFO sample_agent.server: session_service: VertexAiSessionService
+13:42:27Z 2026-12-06 13:42:27,768 INFO sample_agent.server: memory_service: VertexAiMemoryBankService
+13:42:27Z 2026-12-06 13:42:27,768 INFO sample_agent.server: ADK app is ready

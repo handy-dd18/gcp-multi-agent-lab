@@ -1,0 +1,219 @@
+{
+  "started_at": "2026-12-03T23:55:36.648963+00:00",
+  "models": {
+    "default": {
+      "レシートの名義はどうしていたか": {
+        "expected": "receipt",
+        "ranked": [
+          {
+            "fact": "meeting",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "commute",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "receipt",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "lunch",
+            "distance": 1.03276297815572
+          }
+        ]
+      },
+      "通勤の方法": {
+        "expected": "commute",
+        "ranked": [
+          {
+            "fact": "meeting",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "commute",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "receipt",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "lunch",
+            "distance": 1.03276297815572
+          }
+        ]
+      },
+      "昼食の好み": {
+        "expected": "lunch",
+        "ranked": [
+          {
+            "fact": "meeting",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "commute",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "receipt",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "lunch",
+            "distance": 1.03276297815572
+          }
+        ]
+      },
+      "会議室の予約": {
+        "expected": "meeting",
+        "ranked": [
+          {
+            "fact": "meeting",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "commute",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "receipt",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "lunch",
+            "distance": 1.03276297815572
+          }
+        ]
+      },
+      "量子力学": {
+        "expected": null,
+        "ranked": [
+          {
+            "fact": "meeting",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "commute",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "receipt",
+            "distance": 1.03276297815572
+          },
+          {
+            "fact": "lunch",
+            "distance": 1.03276297815572
+          }
+        ]
+      }
+    },
+    "multilingual": {
+      "レシートの名義はどうしていたか": {
+        "expected": "receipt",
+        "ranked": [
+          {
+            "fact": "receipt",
+            "distance": 0.7470545149984147
+          },
+          {
+            "fact": "lunch",
+            "distance": 0.9118498733227577
+          },
+          {
+            "fact": "commute",
+            "distance": 0.9239335110902174
+          },
+          {
+            "fact": "meeting",
+            "distance": 0.935526582820362
+          }
+        ]
+      },
+      "通勤の方法": {
+        "expected": "commute",
+        "ranked": [
+          {
+            "fact": "commute",
+            "distance": 0.6662177620937736
+          },
+          {
+            "fact": "meeting",
+            "distance": 0.8676951529122721
+          },
+          {
+            "fact": "lunch",
+            "distance": 0.8705438494738857
+          },
+          {
+            "fact": "receipt",
+            "distance": 0.8708375288818141
+          }
+        ]
+      },
+      "昼食の好み": {
+        "expected": "lunch",
+        "ranked": [
+          {
+            "fact": "lunch",
+            "distance": 0.6610464380546729
+          },
+          {
+            "fact": "meeting",
+            "distance": 0.8699776037665857
+          },
+          {
+            "fact": "commute",
+            "distance": 0.8939953660610184
+          },
+          {
+            "fact": "receipt",
+            "distance": 0.9199975502976684
+          }
+        ]
+      },
+      "会議室の予約": {
+        "expected": "meeting",
+        "ranked": [
+          {
+            "fact": "meeting",
+            "distance": 0.6260521615450423
+          },
+          {
+            "fact": "receipt",
+            "distance": 0.8502651095686775
+          },
+          {
+            "fact": "lunch",
+            "distance": 0.9312997510280745
+          },
+          {
+            "fact": "commute",
+            "distance": 0.9433071208879599
+          }
+        ]
+      },
+      "量子力学": {
+        "expected": null,
+        "ranked": [
+          {
+            "fact": "meeting",
+            "distance": 0.9790821377135993
+          },
+          {
+            "fact": "lunch",
+            "distance": 1.0121945473783949
+          },
+          {
+            "fact": "commute",
+            "distance": 1.030213904807695
+          },
+          {
+            "fact": "receipt",
+            "distance": 1.0650930738298932
+          }
+        ]
+      }
+    }
+  }
+}

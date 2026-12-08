@@ -1,0 +1,9 @@
+# 1行が1回の繰り返し。時刻は UTC。エラーの文は途中で切れている。
+13:15:07 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:15:30 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:15:55 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:16:20 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:16:43 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:17:07 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:17:30 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:17:54 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
