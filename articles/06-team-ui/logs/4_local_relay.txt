@@ -1,0 +1,35 @@
+INFO:     Started server process [965067]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://<ADDR> (Press CTRL+C to quit)
+INFO:     <ADDR> - "GET /config HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member/<SESSION>/memory HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/accounting/manager HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/accounting/manager/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/manager HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/manager/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/accounting/manager HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/accounting/manager/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/manager HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/manager/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/accounting/manager HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/accounting/manager/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/member/<SESSION>/messages HTTP/1.1" 200 OK
+429 from async_create_session, retrying in 5s
+INFO:     <ADDR> - "POST /api/conversations/sales/manager HTTP/1.1" 200 OK
+INFO:     <ADDR> - "POST /api/conversations/sales/manager/<SESSION>/messages HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [965067]

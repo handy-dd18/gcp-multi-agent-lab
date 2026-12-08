@@ -1,0 +1,16 @@
+      6   File "/app/.venv/lib/python3.13/site-packages/starlette/middleware/errors.py", line 186, in __call__
+      5   File "/app/.venv/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
+      5     raise HTTPStatusError(message, request=request, response=self)
+      3 httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://us-central1-aiplatform.googleapis.com/v1/projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>:query'
+      1 httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://us-central1-aiplatform.googleapis.com/v1/projects/<PROJECT>/locations/us-central1/reasoningEngines/<ID>:query'
+      1 INFO:     <ADDR> - "POST /api/conversations/sales/member HTTP/1.1" 500 Internal Server Error
+      1 INFO:     <ADDR> - "POST /api/conversations/sales/member/<SESSION>/messages HTTP/1.1" 500 Internal Server Error
+      1 INFO:     <ADDR> - "POST /api/conversations/sales/member HTTP/1.1" 500 Internal Server Error
+      6 Error(
+      4 Error: Session N does not belong to user sales.member.
+      2 Exception in ASGI application
+      2 Error: An error occurred during invocation. Exception: Session N does not belong to user sales.member.
+      2 Error: Agent Engine Error: An error occurred during invocation. Exception: Session N does not belong to user sales.member.
+      2 Error when invoking Agent Engine: Session N does not belong to user sales.member.. Request is: `{'session_id': 'N', 'user_id': 'sales.member'}`
+user {"customMetadata": {"speaker": "C"}} | True ['name', 'author', 'content', 'invocationId', 'actions', 'timestamp', 'eventMetadata', 'rawEvent'] {"content": {"parts": [{"text": "私の申請の状況を教えて"}], "role": "user"}, "customMetadata": {"speaker": "C"}, "invocationId": "e-9da620c5-82d6-4815-9e6e-76cbbc710557", "author": "user", "actions": {"stateDelta": {}, "artifactDelta": {}, "requestedAuthConfigs": {}, "requestedToolConfirmations": {}}, "nodeInf
+orchestrator {"customMetadata": {"speaker": "C", "_usage_metadata": {"cache_tokens_details": [{"modality": "TEXT", "token_count": 2759}], "cached_content_token_count": 2759, "candidates_token_count": 21, "candidates_tokens_details": [{"modality": "TEXT", "token_count": 21}], "prompt_token_count": 3588, "prompt_tokens_details": [{"modality": "TEXT", "token_count": 3588}], "total_token_count": 3609, "traffic_typ | True ['name', 'author', 'content', 'invocationId', 'actions', 'timestamp', 'eventMetadata', 'rawEvent'] {"modelVersion": "gemini-3.5-flash-lite", "content": {"parts": [{"functionCall": {"id": "call_6458857366944778913", "args": {"request": "私の申請の状況を教えて"}, "name": "status_agent"}, "thoughtSignature": "<省略>"customMetadata": {"speaker": "C"}} | True ['name', 'author', 'content', 'invocationId', 'actions', 'timestamp', 'eventMetadata', 'rawEvent'] {"content": {"parts": [{"functionResponse": {"id": "call_6458857366944778913", "name": "status_agent", "response": {"error": "この会話では status_agent を使えません。"}}}], "role": "user"}, "customMetadata": {"speaker": "C"}, "invocationId": "e-9da620c5-82d6-4815-9e6e-76cbbc710557", "author": "orchestrator", "ac

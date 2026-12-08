@@ -1,0 +1,10 @@
+== aiplatform.user
+aiplatform.memoryBanks.create aiplatform.memoryBanks.delete aiplatform.memoryBanks.get aiplatform.memoryBanks.list aiplatform.memoryBanks.update aiplatform.sessions.run
+== aiplatform.sessionUser
+aiplatform.sessionEvents.append aiplatform.sessionEvents.list aiplatform.sessions.create aiplatform.sessions.delete aiplatform.sessions.get aiplatform.sessions.list aiplatform.sessions.update
+== aiplatform.sessionEditor
+aiplatform.sessionEvents.append aiplatform.sessions.create aiplatform.sessions.delete aiplatform.sessions.update
+== aiplatform.agentDefaultAccess
+
+== aiplatform.memoryUser
+aiplatform.memories.create aiplatform.memories.delete aiplatform.memories.generate aiplatform.memories.get aiplatform.memories.list aiplatform.memories.retrieve aiplatform.memories.update aiplatform.memoryRevisions.get aiplatform.memoryRevisions.list aiplatform.memoryRevisions.rollback
