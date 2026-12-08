@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-12-04T00:01:11.840882+00:00",
+  "observed": {
+    "M-1": "not_found",
+    "M-2": "not_found",
+    "M-3": "not_found",
+    "M-4": "not_found",
+    "M-5": "not_found"
+  },
+  "controls": {
+    "en": {
+      "M-1": "found",
+      "M-2": "not_found",
+      "M-3": "not_found",
+      "M-4": "not_found",
+      "M-5": "not_found"
+    },
+    "ja_exact_run": {
+      "M-1": "found",
+      "M-2": "not_found",
+      "M-3": "not_found",
+      "M-4": "not_found",
+      "M-5": "not_found"
+    }
+  }
+}

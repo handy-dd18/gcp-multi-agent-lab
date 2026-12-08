@@ -1,0 +1,9 @@
+# 1行が1回の繰り返し。時刻は UTC。エラーの文は途中で切れている。
+13:04:21 {'create': "ClientError:400 FAILED_PRECONDITION. {'error': {'code': 400, 'message': 'Reasoning Engine Ex"}
+13:04:42 {'create': 'ok', 'get': 'ok', 'ask': "AttributeError:'str' object has no attribute 'get'"}
+13:05:05 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:05:29 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:05:52 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:06:16 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:06:40 {'create': 'ok', 'get': 'ok', 'ask': 'ok'}
+13:07:04 {'create': 'ok', 'get': 'ok', 'ask': "AttributeError:'str' object has no attribute 'get'"}

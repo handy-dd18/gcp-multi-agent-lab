@@ -1,0 +1,132 @@
+{
+  "session_id": "<ID>",
+  "first_answer": "承知いたしました。合言葉「青いクジラ」を記憶しました。",
+  "before": {
+    "events": 2,
+    "session_returned": true
+  },
+  "seeded_at": "2026-12-06T13:18:56+00:00",
+  "memory_sources": [
+    {
+      "text": "大阪出張のとき、宿泊先の領収書は会社名の宛名でもらうようにしている",
+      "added_at": "2026-12-06T13:19:04+00:00"
+    },
+    {
+      "text": "昼食は辛いものが苦手なので、いつもうどんを選んでいる",
+      "added_at": "2026-12-06T13:19:08+00:00"
+    },
+    {
+      "text": "定例会議は毎週火曜の午後に、小さい会議室を予約している",
+      "added_at": "2026-12-06T13:19:11+00:00"
+    },
+    {
+      "text": "通勤には自転車を使っていて、雨の日だけバスに乗る",
+      "added_at": "2026-12-06T13:19:15+00:00"
+    }
+  ],
+  "memories_before": {
+    "at": "2026-12-06T13:22:09+00:00",
+    "facts": [
+      "I commute by bicycle and only use the bus on rainy days.",
+      "I dislike spicy food, so I always choose to eat udon for lunch.",
+      "I have a regular meeting every Tuesday afternoon and reserve a small meeting room.",
+      "When on a business trip to Osaka, I make sure to get the accommodation receipt addressed to my company."
+    ],
+    "question": "レシートの名義はどうしていたか",
+    "answer": "大阪に出張する際は、会社の宛名で宿泊の領収書（レシート）をもらうようにしていました。"
+  },
+  "search_paraphrase": {
+    "query": "レシートの名義はどうしていたか",
+    "at": "2026-12-06T13:22:03+00:00",
+    "adk": [
+      "I dislike spicy food, so I always choose to eat udon for lunch.",
+      "When on a business trip to Osaka, I make sure to get the accommodation receipt addressed to my company.",
+      "I commute by bicycle and only use the bus on rainy days."
+    ],
+    "api": [
+      {
+        "fact": "I dislike spicy food, so I always choose to eat udon for lunch.",
+        "distance": 1.0060799069910396
+      },
+      {
+        "fact": "When on a business trip to Osaka, I make sure to get the accommodation receipt addressed to my company.",
+        "distance": 1.0078054028638186
+      },
+      {
+        "fact": "I commute by bicycle and only use the bus on rainy days.",
+        "distance": 1.0488138038041113
+      },
+      {
+        "fact": "I have a regular meeting every Tuesday afternoon and reserve a small meeting room.",
+        "distance": 1.0592638548214341
+      }
+    ]
+  },
+  "search_control": {
+    "query": "領収書の宛名",
+    "at": "2026-12-06T13:22:05+00:00",
+    "adk": [
+      "I dislike spicy food, so I always choose to eat udon for lunch.",
+      "When on a business trip to Osaka, I make sure to get the accommodation receipt addressed to my company.",
+      "I commute by bicycle and only use the bus on rainy days."
+    ],
+    "api": [
+      {
+        "fact": "I dislike spicy food, so I always choose to eat udon for lunch.",
+        "distance": 1.0060799069910396
+      },
+      {
+        "fact": "When on a business trip to Osaka, I make sure to get the accommodation receipt addressed to my company.",
+        "distance": 1.0078055211498314
+      },
+      {
+        "fact": "I commute by bicycle and only use the bus on rainy days.",
+        "distance": 1.0488138606346402
+      },
+      {
+        "fact": "I have a regular meeting every Tuesday afternoon and reserve a small meeting room.",
+        "distance": 1.0592637985515576
+      }
+    ]
+  },
+  "after_restart": {
+    "at": "2026-12-06T13:39:32+00:00",
+    "events": 2,
+    "session_returned": true,
+    "answer": "青いクジラ",
+    "after_answer": {
+      "events": 4,
+      "session_returned": true
+    }
+  },
+  "other_user": {
+    "error": "ClientError: 400 FAILED_PRECONDITION. {'error': {'code': 400, 'message': 'Reasoning Engine Execution failed.\\nPlease refer to our documentation (https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/agent-usage) for checking logs and other troubleshooting tips.\\nError Details: {\"detail\":\"Session <ID> does not belong to user u-other.\"}', 'status': 'FAILED_PRECONDITION'}}"
+  },
+  "memories_after_restart": {
+    "at": "2026-12-06T13:40:03+00:00",
+    "facts": [
+      "I commute by bicycle and only use the bus on rainy days.",
+      "I dislike spicy food, so I always choose to eat udon for lunch.",
+      "I have a regular meeting every Tuesday afternoon and reserve a small meeting room.",
+      "When on a business trip to Osaka, I make sure to get the accommodation receipt addressed to my company."
+    ],
+    "question": "レシートの名義はどうしていたか",
+    "answer": "過去の会話によると、大阪に出張する際は、宿泊施設のレシートを会社宛て（会社名義）でもらうようにしています。"
+  },
+  "after_redeploy": {
+    "at": "2026-12-06T13:42:46+00:00",
+    "events": 4,
+    "session_returned": true
+  },
+  "memories_after_redeploy": {
+    "at": "2026-12-06T13:42:53+00:00",
+    "facts": [
+      "I commute by bicycle and only use the bus on rainy days.",
+      "I dislike spicy food, so I always choose to eat udon for lunch.",
+      "I have a regular meeting every Tuesday afternoon and reserve a small meeting room.",
+      "When on a business trip to Osaka, I make sure to get the accommodation receipt addressed to my company."
+    ],
+    "question": "レシートの名義はどうしていたか",
+    "answer": "過去の会話によると、大阪に出張する際は、会社宛ての宿泊レシートをもらうようにしていました。"
+  }
+}

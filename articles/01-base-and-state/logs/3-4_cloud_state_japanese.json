@@ -1,0 +1,99 @@
+{
+  "session_id": "<ID>",
+  "first_answer": "承知いたしました。「青いクジラ」という合言葉を記憶しました。この会話の中で保持しておきます。",
+  "before": {
+    "events": 2,
+    "session_returned": true
+  },
+  "seeded_at": "2026-12-03T23:34:36+00:00",
+  "memory_sources": [
+    {
+      "text": "大阪出張のとき、宿泊先の領収書は会社名の宛名でもらうようにしている",
+      "added_at": "2026-12-03T23:34:45+00:00"
+    },
+    {
+      "text": "昼食は辛いものが苦手なので、いつもうどんを選んでいる",
+      "added_at": "2026-12-03T23:34:49+00:00"
+    },
+    {
+      "text": "定例会議は毎週火曜の午後に、小さい会議室を予約している",
+      "added_at": "2026-12-03T23:34:53+00:00"
+    },
+    {
+      "text": "通勤には自転車を使っていて、雨の日だけバスに乗る",
+      "added_at": "2026-12-03T23:34:57+00:00"
+    }
+  ],
+  "search_paraphrase": {
+    "query": "レシートの名義はどうしていたか",
+    "at": "2026-12-03T23:35:27+00:00",
+    "adk": [
+      "私は辛いものが苦手なので、昼食にはいつもうどんを選んでいます。",
+      "私は毎週火曜日の午後に定例会議があり、そのために小さい会議室を予約しています。",
+      "大阪出張の際、宿泊先の領収書は会社名の宛名でもらうようにしている。"
+    ],
+    "api": [
+      {
+        "fact": "私は辛いものが苦手なので、昼食にはいつもうどんを選んでいます。",
+        "distance": 1.03276297815572
+      },
+      {
+        "fact": "私は毎週火曜日の午後に定例会議があり、そのために小さい会議室を予約しています。",
+        "distance": 1.03276297815572
+      },
+      {
+        "fact": "大阪出張の際、宿泊先の領収書は会社名の宛名でもらうようにしている。",
+        "distance": 1.03276297815572
+      },
+      {
+        "fact": "I commute by bicycle and only take the bus on rainy days.",
+        "distance": 1.0462513674564153
+      }
+    ]
+  },
+  "search_control": {
+    "query": "領収書の宛名",
+    "at": "2026-12-03T23:35:29+00:00",
+    "adk": [
+      "私は辛いものが苦手なので、昼食にはいつもうどんを選んでいます。",
+      "私は毎週火曜日の午後に定例会議があり、そのために小さい会議室を予約しています。",
+      "大阪出張の際、宿泊先の領収書は会社名の宛名でもらうようにしている。"
+    ],
+    "api": [
+      {
+        "fact": "私は辛いものが苦手なので、昼食にはいつもうどんを選んでいます。",
+        "distance": 1.03276297815572
+      },
+      {
+        "fact": "私は毎週火曜日の午後に定例会議があり、そのために小さい会議室を予約しています。",
+        "distance": 1.03276297815572
+      },
+      {
+        "fact": "大阪出張の際、宿泊先の領収書は会社名の宛名でもらうようにしている。",
+        "distance": 1.03276297815572
+      },
+      {
+        "fact": "I commute by bicycle and only take the bus on rainy days.",
+        "distance": 1.0462513674564153
+      }
+    ]
+  },
+  "after_restart": {
+    "at": "2026-12-03T23:51:44+00:00",
+    "events": 2,
+    "session_returned": true,
+    "answer": "青いクジラ",
+    "after_answer": {
+      "events": 4,
+      "session_returned": true
+    }
+  },
+  "other_user": {
+    "error": "ClientError: 400 FAILED_PRECONDITION. {'error': {'code': 400, 'message': 'Reasoning Engine Execution failed.\\nPlease refer to our documentation (https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/troubleshooting/use) for checking logs and other troubleshooting tips.\\nError Details: {\"detail\":\"Session <ID> does not belong to user u-other.\"}', 'status': 'FAILED_PRECONDITION'}}"
+  },
+  "after_redeploy": {
+    "at": "2026-12-03T23:54:51+00:00",
+    "events": 4,
+    "session_returned": true
+  }
+}

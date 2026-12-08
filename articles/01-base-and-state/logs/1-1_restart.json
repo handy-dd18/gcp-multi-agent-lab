@@ -1,0 +1,47 @@
+{
+  "started_at": "2026-12-04T00:01:04.559153+00:00",
+  "backends": {
+    "memory": {
+      "observed": {
+        "before": {
+          "events": 4,
+          "task_found": true
+        },
+        "after_restart": {
+          "events": 0,
+          "task_found": false
+        },
+        "follow_up": {
+          "error": false,
+          "events": 4
+        }
+      },
+      "judged": {
+        "R-1": "lost",
+        "R-3": "lost",
+        "R-5": "no_error_history_empty"
+      }
+    },
+    "sqlite": {
+      "observed": {
+        "before": {
+          "events": 4,
+          "task_found": true
+        },
+        "after_restart": {
+          "events": 4,
+          "task_found": true
+        },
+        "follow_up": {
+          "error": false,
+          "events": 8
+        }
+      },
+      "judged": {
+        "R-2": "kept",
+        "R-4": "kept",
+        "R-6": "history_continues"
+      }
+    }
+  }
+}

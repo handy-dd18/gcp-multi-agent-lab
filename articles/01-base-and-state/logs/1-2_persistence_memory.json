@@ -1,0 +1,22 @@
+{
+  "target": "memory",
+  "started_at": "2026-12-06T04:36:32.392760+00:00",
+  "memory": {
+    "en": {
+      "write": {
+        "written": true
+      },
+      "search_after_restart": {
+        "found": 0
+      }
+    },
+    "ja": {
+      "write": {
+        "written": true
+      },
+      "search_after_restart": {
+        "found": 0
+      }
+    }
+  }
+}
