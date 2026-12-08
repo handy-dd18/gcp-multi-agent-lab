@@ -26,6 +26,7 @@ PEOPLE = {
     for n, team, role in (
         ("A", "sales", "member"),
         ("C", "sales", "manager"),
+        ("D", "accounting", "member"),
         ("E", "accounting", "manager"),
     )
 }
